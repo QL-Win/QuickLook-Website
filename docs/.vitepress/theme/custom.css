@@ -284,26 +284,6 @@ html.ql-scrolled .VPNav .VPNavBar:not(.has-sidebar) .wrapper>.container {
   }
 }
 
-/* VitePress fades the bottom of the outline into a solid colour; that would hide the glow */
-.VPDoc .aside-curtain {
-  display: none;
-}
-
-/* Doc pages have no footer, so the same blue glow rises from the bottom edge, mirroring the header.
-   (The home page has its own glow behind the footer pill.) */
-.Layout:has(.VPDoc)::after {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 1200px;
-  pointer-events: none;
-  /* The glow is centred about 40% of the way up from the bottom edge, so it is a soft blob, not a strip on the edge */
-  background: radial-gradient(50% 44% at 50% 60%, color-mix(in srgb, var(--ql-glow) 80%, transparent), color-mix(in srgb, var(--ql-glow) 28%, transparent) 55%, transparent 100%);
-}
-
 ::selection {
   background: rgba(0, 99, 175, 0.35);
 }
