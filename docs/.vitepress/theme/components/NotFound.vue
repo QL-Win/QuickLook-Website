@@ -1,5 +1,5 @@
 <template>
-    <section class="nf">
+    <main class="nf">
         <div class="big" aria-hidden="true">404</div>
 
         <div class="msg">
@@ -52,7 +52,7 @@
                 <i><kbd>Esc</kbd> back to home</i>
             </div>
         </div>
-    </section>
+    </main>
 </template>
 
 <script setup lang="ts">

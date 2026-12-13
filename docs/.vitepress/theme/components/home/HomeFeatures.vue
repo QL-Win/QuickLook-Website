@@ -1,6 +1,8 @@
 <template>
   <!-- Titles and text come from index.md; the little picture on each card is chosen by its position -->
   <section class="wrap bento">
+    <!-- Invisible heading so the page goes h1 -> h2 -> h3 without skipping a level -->
+    <h2 class="sr-only">Highlights</h2>
     <article v-for="(f, i) in frontmatter.homeFeatures" :key="f.title" class="ql-card tile ql-reveal" :class="'t' + i">
       <div v-if="i === 0" class="vis rings">
         <i /><i /><i />
@@ -38,6 +40,19 @@ const { frontmatter } = useData()
 </script>
 
 <style scoped>
+/* Hidden from view, still read by screen readers */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
 .bento {
   display: grid;
   grid-template-columns: repeat(6, 1fr);

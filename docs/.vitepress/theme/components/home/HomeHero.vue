@@ -1,12 +1,13 @@
 <template>
-  <div class="ql-home">
+  <!-- <main> gives screen readers the "main content" landmark that the home page was missing -->
+  <main class="ql-home">
     <HomeDemo />
     <HomeStats />
     <HomeFeatures />
     <HomeSteps />
     <HomeFormats />
     <HomeCta />
-  </div>
+  </main>
 </template>
 
 <script setup lang="ts">
