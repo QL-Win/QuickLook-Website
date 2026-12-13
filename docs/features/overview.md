@@ -9,7 +9,7 @@ QuickLook brings powerful file preview capabilities to Windows with an intuitive
 
 ## Core Features
 
-### ⚡ Instant Preview
+### Instant Preview
 
 Press the spacebar to instantly preview files without opening them. QuickLook appears in milliseconds, making file browsing incredibly fast.
 
@@ -19,7 +19,7 @@ Press the spacebar to instantly preview files without opening them. QuickLook ap
 - Minimal system resource usage
 - Smooth animations and transitions
 
-### 🎨 Beautiful Interface
+### Beautiful Interface
 
 Clean, modern interface that matches Windows design language while providing powerful preview capabilities.
 
@@ -28,7 +28,7 @@ Clean, modern interface that matches Windows design language while providing pow
 - Multi-monitor aware with per-display DPI scaling
 - Resizable, draggable preview window
 
-### 📁 Advanced File Support
+### Advanced File Support
 
 Comprehensive support for virtually every file type you'll encounter.
 
