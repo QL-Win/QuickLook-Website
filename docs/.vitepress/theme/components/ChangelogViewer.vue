@@ -27,11 +27,22 @@ const renderedHtml = ref("");
 const RAW_URL =
   "https://raw.githubusercontent.com/QL-Win/QuickLook/master/CHANGELOG.md";
 
+// The changelog comes from another site, so any HTML inside it is turned into plain text
+// first. Only the tags we create ourselves below end up in the page.
+function escapeHtml(text: string): string {
+  return text
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
 function parseMarkdown(md: string): string {
   return (
-    md
-      // blockquotes first (before any other rules)
-      .replace(/^ *> ?(.*)$/gm, (_, content) =>
+    escapeHtml(md)
+      // blockquotes first (before any other rules); ">" is "&gt;" after escaping
+      .replace(/^ *&gt; ?(.*)$/gm, (_, content) =>
         content.trim() ? `<blockquote>${content}</blockquote>` : ''
       )
       // h3 before h2 before h1 (order matters)
@@ -44,8 +55,9 @@ function parseMarkdown(md: string): string {
       .replace(/`([^`]+)`/g, "<code>$1</code>")
       // links
       .replace(
-        /\[([^\]]+)\]\(([^)]+)\)/g,
-        '<a href="$2" target="_blank" rel="noopener">$1</a>',
+        // only http(s) links; javascript: and similar are left as plain text
+        /\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g,
+        '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>',
       )
       // unordered list items
       .replace(/^[-*] (.+)$/gm, "<li>$1</li>")
