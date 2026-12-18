@@ -5,12 +5,17 @@
             <span class="brand"><img :src="withBase('/favicon.webp')" alt="" />QuickLook</span>
             <span class="divider" aria-hidden="true" />
             <span class="credit">
-                © {{ year }} QL-Win · Designed by
-                <a href="https://github.com/adnan-bhaldar" target="_blank" rel="noopener">Adnan Bhaldar</a>
+                © {{ year }} QL-Win<span class="by"> · Designed by
+                    <a href="https://github.com/adnan-bhaldar" target="_blank" rel="noopener">Adnan Bhaldar</a></span>
             </span>
             <span class="divider" aria-hidden="true" />
             <span class="licence">GPL-3.0</span>
         </div>
+        <!-- Phones only: the credit moves out of the pill so the pill stays on one line -->
+        <p class="by-phone">
+            Designed by
+            <a href="https://github.com/adnan-bhaldar" target="_blank" rel="noopener">Adnan Bhaldar</a>
+        </p>
     </footer>
 </template>
 
@@ -25,7 +30,8 @@ const year = new Date().getFullYear()
 .site-footer {
     position: relative;
     display: flex;
-    justify-content: center;
+    flex-direction: column;
+    align-items: center;
     padding: 0 20px 44px;
     overflow: hidden;
 }
@@ -76,7 +82,12 @@ const year = new Date().getFullYear()
     background: var(--ql-line);
 }
 
-.credit a {
+.by-phone {
+    display: none;
+}
+
+.credit a,
+.by-phone a {
     color: var(--vp-c-text-1);
     text-decoration: underline;
     text-decoration-color: var(--ql-line);
@@ -84,23 +95,59 @@ const year = new Date().getFullYear()
     transition: color 0.2s, text-decoration-color 0.2s;
 }
 
-.credit a:hover {
+.credit a:hover,
+.by-phone a:hover {
     color: var(--vp-c-brand-1);
     text-decoration-color: currentColor;
 }
 
-/* Phones: the pill becomes a small stacked card */
+/* Phones: one slim pill on a single line, with the credit as a small line underneath */
 @media (max-width: 700px) {
-    .pill {
-        flex-direction: column;
-        gap: 12px;
-        padding: 20px 24px;
-        border-radius: 28px;
-        text-align: center;
+    .site-footer {
+        padding-bottom: 32px;
     }
 
-    .divider {
+    .pill {
+        width: 100%;
+        max-width: 420px;
+        height: 46px;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 0 16px;
+        font-size: 12.5px;
+        white-space: nowrap;
+    }
+
+    .brand {
+        gap: 7px;
+        font-size: 13.5px;
+    }
+
+    .brand img {
+        width: 20px;
+        height: 20px;
+    }
+
+    .divider,
+    .credit .by {
         display: none;
+    }
+
+    .licence {
+        color: var(--vp-c-text-3);
+    }
+
+    .by-phone {
+        position: relative;
+        display: block;
+        margin: 14px 0 0;
+        font-size: 12px;
+        color: var(--vp-c-text-3);
+    }
+
+    .by-phone a {
+        color: var(--vp-c-text-2);
+        white-space: nowrap;
     }
 }
 </style>
