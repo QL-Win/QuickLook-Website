@@ -61,7 +61,16 @@ export default defineConfig({
     ['link', { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' }],
     ['link', { href: 'https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap', rel: 'stylesheet' }],
     ['meta', { name: 'google-site-verification', content: 'MjSYSLZBMJL41aJfzFTW1eP8jC65mJ6yYx6e_9-Neq8' }],
-    ['meta', { name: 'theme-color', content: '#0063af' }],
+    // Colour of the phone browser bar. It matches the blue glow at the very top of the page, then changes to the
+    // plain page colour once you scroll away from it. The two media metas are the no-JavaScript fallback; the
+    // script keeps ONE tag in sync with the site's own light/dark switch (which can differ from the phone's).
+    ['meta', { name: 'theme-color', content: '#e6edf4', media: '(prefers-color-scheme: light)' }],
+    ['meta', { name: 'theme-color', content: '#021425', media: '(prefers-color-scheme: dark)' }],
+    [
+      'script',
+      {},
+      `(function(){var d=document,r=d.documentElement,m=null,last='';function set(){var dk=r.classList.contains('dark'),top=window.scrollY<320,c=dk?(top?'#021425':'#02060d'):(top?'#e6edf4':'#f5f6f9');if(c===last)return;last=c;if(!m){d.querySelectorAll('meta[name="theme-color"]').forEach(function(e){e.remove()});m=d.createElement('meta');m.name='theme-color';d.head.appendChild(m)}m.content=c}set();new MutationObserver(set).observe(r,{attributes:true,attributeFilter:['class']});window.addEventListener('scroll',set,{passive:true})})()`,
+    ],
     ['meta', { property: 'og:title', content: 'QuickLook - Instant File Previews for Windows' }],
     ['meta', { property: 'og:description', content: 'Bring macOS Quick Look to Windows. Press Space to instantly preview images, videos, PDFs, code, and 300+ file formats — no app needed.' }],
     ['meta', { property: 'og:image', content: 'https://quicklookapp.vercel.app/og-image.jpg' }],
