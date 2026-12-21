@@ -1,0 +1,42 @@
+import { onBeforeUnmount, onMounted } from 'vue'
+import type Lenis from 'lenis'
+
+// Smooth, eased mouse-wheel scrolling for the home page only.
+// Lenis takes over the wheel and moves the page itself a little each frame; everything else
+// (the scrollbar, keyboard, Ctrl+F, the "scrolled" navbar) keeps working because the page is
+// still scrolled natively. Docs pages never call this, so they keep normal scrolling.
+export function useSmoothScroll() {
+    let lenis: Lenis | null = null
+    let frame = 0
+
+    onMounted(async () => {
+        // Skip for people who asked for less motion, and on touch devices (already smooth)
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches
+        if (reduced || !finePointer) return
+
+        // Loaded only when needed, so docs pages never download it
+        const { default: LenisCtor } = await import('lenis')
+        lenis = new LenisCtor({
+            duration: 1.1,
+            // Ease out: fast at the start, settling gently at the end
+            easing: (t: number) => 1 - Math.pow(1 - t, 3.2),
+            wheelMultiplier: 1,
+            // These areas scroll on their own, so Lenis must leave the wheel alone there
+            prevent: (node: HTMLElement) =>
+                !!node.closest('.VPLocalSearchBox, .VPNavScreen, .VPMenu, .VPSidebar, pre, [data-lenis-prevent]'),
+        })
+
+        const raf = (time: number) => {
+            lenis?.raf(time)
+            frame = requestAnimationFrame(raf)
+        }
+        frame = requestAnimationFrame(raf)
+    })
+
+    onBeforeUnmount(() => {
+        cancelAnimationFrame(frame)
+        lenis?.destroy()
+        lenis = null
+    })
+}
