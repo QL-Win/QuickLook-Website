@@ -12,6 +12,7 @@ import SiteFooter from './components/SiteFooter.vue'
 import { useHeaderScroll } from './composables/useHeaderScroll'
 import { useMenuDismiss } from './composables/useMenuDismiss'
 import { usePointerGlow } from './composables/usePointerGlow'
+import { useSmoothScroll } from './composables/useSmoothScroll'
 import { useThemeSwitch } from './composables/useThemeSwitch'
 
 const { Layout } = DefaultTheme
@@ -20,5 +21,6 @@ const { Layout } = DefaultTheme
 useHeaderScroll() // tighter header after scrolling
 usePointerGlow() // soft highlight on cards that follows the pointer
 useMenuDismiss() // phone menu closes on outside tap / Esc
+useSmoothScroll() // eased mouse-wheel scrolling on every page
 useThemeSwitch() // light/dark with the ring animation
 </script>
