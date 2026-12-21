@@ -234,7 +234,7 @@ onBeforeUnmount(() => {
   flex-wrap: wrap;
   gap: 4px;
   padding: 5px;
-  border-radius: 24px;
+  border-radius: var(--ql-r-pill);
   background: var(--ql-chip);
   box-shadow: inset 0 0 0 1px var(--ql-line);
   margin-bottom: 14px;
@@ -265,7 +265,7 @@ onBeforeUnmount(() => {
   position: relative;
   z-index: 1;
   padding: 7px 18px;
-  border-radius: 99px;
+  border-radius: var(--ql-r-pill);
   font-size: 14px;
   font-weight: 500;
   color: var(--vp-c-text-2);
@@ -283,7 +283,7 @@ onBeforeUnmount(() => {
   top: 5px;
   bottom: 5px;
   left: 0;
-  border-radius: 99px;
+  border-radius: var(--ql-r-pill);
   background: #0063af;
   box-shadow: 0 4px 14px -4px rgba(0, 99, 175, 0.7);
 }
@@ -330,7 +330,7 @@ onBeforeUnmount(() => {
 .panel-icon {
   width: 48px;
   height: 48px;
-  border-radius: 14px;
+  border-radius: var(--ql-r-md);
 }
 
 .vp-doc .panel-title {
@@ -368,7 +368,7 @@ onBeforeUnmount(() => {
   width: 30px;
   height: 30px;
   flex-shrink: 0;
-  border-radius: 10px;
+  border-radius: var(--ql-r-sm);
   display: grid;
   place-items: center;
   background: var(--vp-c-brand-soft);
@@ -382,7 +382,7 @@ onBeforeUnmount(() => {
   align-items: center;
   gap: 8px;
   padding: 11px 24px;
-  border-radius: 99px;
+  border-radius: var(--ql-r-pill);
   font-size: 14px;
   font-weight: 500;
   cursor: pointer;
@@ -416,7 +416,7 @@ onBeforeUnmount(() => {
 
 .code-wrap {
   position: relative;
-  border-radius: 14px;
+  border-radius: var(--ql-r-md);
   padding: 15px 66px 15px 18px;
   background: #eef3fa;
   color: #1b2b44;
@@ -479,7 +479,7 @@ html.dark .ln b {
   height: 38px;
   display: grid;
   place-items: center;
-  border-radius: 12px;
+  border-radius: var(--ql-r-sm);
   cursor: pointer;
   color: #0b4f8a;
   background: linear-gradient(180deg, rgba(0, 120, 212, 0.22), rgba(0, 99, 175, 0.08));
@@ -522,7 +522,7 @@ html.dark .copy-btn:hover {
   bottom: calc(100% + 8px);
   right: 0;
   padding: 4px 10px;
-  border-radius: 8px;
+  border-radius: var(--ql-r-xs);
   font-size: 12px;
   font-weight: 600;
   line-height: 1.3;
@@ -666,7 +666,7 @@ html.dark .copy-btn.done:hover {
   padding: 12px 12px 12px 12px;
   min-width: 300px;
   max-width: calc(100vw - 32px);
-  border-radius: 20px;
+  border-radius: var(--ql-r-lg);
   color: #12294a;
   background: color-mix(in srgb, #fff 80%, transparent);
   -webkit-backdrop-filter: var(--ql-blur);
@@ -757,7 +757,7 @@ html.dark .ck {
   flex-shrink: 0;
   width: 28px;
   height: 28px;
-  border-radius: 9px;
+  border-radius: var(--ql-r-sm);
   display: grid;
   place-items: center;
   cursor: pointer;

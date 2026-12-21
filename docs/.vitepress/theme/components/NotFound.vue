@@ -231,7 +231,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
 
 .msg code {
     padding: 3px 9px;
-    border-radius: 8px;
+    border-radius: var(--ql-r-xs);
     background: var(--ql-chip);
     box-shadow: inset 0 0 0 1px var(--ql-line);
     color: var(--vp-c-text-1);
@@ -244,7 +244,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
     width: min(660px, 100%);
     margin-top: 44px;
     padding: 14px;
-    border-radius: 26px;
+    border-radius: var(--ql-r-xl);
     background: var(--ql-glass);
     --ql-blur: blur(40px) saturate(170%);
     -webkit-backdrop-filter: var(--ql-blur);
@@ -292,7 +292,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
     gap: 12px;
     height: 56px;
     padding: 0 16px;
-    border-radius: 18px;
+    border-radius: var(--ql-r-lg);
     background: var(--ql-chip);
     box-shadow: inset 0 0 0 1px var(--vp-c-brand-1), 0 0 0 4px var(--vp-c-brand-soft);
     color: var(--vp-c-brand-1);
@@ -320,7 +320,7 @@ kbd {
     place-items: center;
     min-width: 24px;
     padding: 3px 8px;
-    border-radius: 8px;
+    border-radius: var(--ql-r-xs);
     background: var(--ql-key);
     color: var(--vp-c-text-1);
     font-family: var(--vp-font-family-mono);
@@ -347,7 +347,7 @@ kbd {
     gap: 14px;
     height: 62px;
     padding: 0 14px;
-    border-radius: 16px;
+    border-radius: var(--ql-r-md);
     color: var(--vp-c-text-1);
     text-decoration: none;
     transition: background-color 0.2s var(--ql-ease), box-shadow 0.2s var(--ql-ease);
@@ -364,7 +364,7 @@ kbd {
     left: 0;
     right: 0;
     height: 62px;
-    border-radius: 16px;
+    border-radius: var(--ql-r-md);
     pointer-events: none;
     background: linear-gradient(90deg, var(--vp-c-brand-soft), transparent 88%);
     box-shadow: inset 0 0 0 1px var(--vp-c-brand-soft), inset 3px 0 var(--vp-c-brand-1);
@@ -379,7 +379,7 @@ kbd {
 .tag {
     margin-left: auto;
     padding: 3px 10px;
-    border-radius: 99px;
+    border-radius: var(--ql-r-pill);
     background: var(--vp-c-brand-soft);
     color: var(--vp-c-brand-1);
     font-size: 12px;
@@ -397,7 +397,7 @@ kbd {
     place-items: center;
     width: 38px;
     height: 38px;
-    border-radius: 12px;
+    border-radius: var(--ql-r-sm);
     background: var(--ql-chip);
     box-shadow: inset 0 0 0 1px var(--ql-line);
     color: var(--vp-c-brand-1);

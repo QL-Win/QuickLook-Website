@@ -35,7 +35,7 @@ import { formatChips } from '../../data/home'
   align-items: center;
   gap: 12px;
   padding: 15px 24px 15px 17px;
-  border-radius: 18px;
+  border-radius: var(--ql-r-lg);
   background: var(--ql-chip);
   box-shadow: inset 0 0 0 1px var(--ql-line);
   font-weight: 500;

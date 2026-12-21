@@ -88,7 +88,7 @@ useReveal('.ql-reveal', 0.08)
 .p-icon {
   width: 46px;
   height: 46px;
-  border-radius: 14px;
+  border-radius: var(--ql-r-md);
 }
 
 .p-icon svg {
@@ -150,7 +150,7 @@ useReveal('.ql-reveal', 0.08)
 .vp-doc .p-exts code {
   font-size: 11.5px;
   padding: 3px 9px;
-  border-radius: 8px;
+  border-radius: var(--ql-r-xs);
   color: var(--vp-c-text-2);
   background: var(--ql-chip);
   box-shadow: inset 0 0 0 1px var(--ql-line);

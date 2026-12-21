@@ -51,7 +51,7 @@ import { howItWorksSteps } from '../../data/home'
   max-width: 220px;
   height: 132px;
   object-fit: cover;
-  border-radius: 14px;
+  border-radius: var(--ql-r-md);
   box-shadow: 0 0 0 6px var(--ql-glass), var(--ql-shadow);
 }
 
@@ -65,7 +65,7 @@ import { howItWorksSteps } from '../../data/home'
   width: 100%;
   max-width: 220px;
   padding: 8px;
-  border-radius: 14px;
+  border-radius: var(--ql-r-md);
   background: var(--ql-glass);
   box-shadow: var(--ql-shadow);
   font-size: 12px;
@@ -76,7 +76,7 @@ import { howItWorksSteps } from '../../data/home'
   gap: 10px;
   align-items: center;
   padding: 7px 10px;
-  border-radius: 8px;
+  border-radius: var(--ql-r-xs);
 }
 
 .list .on {

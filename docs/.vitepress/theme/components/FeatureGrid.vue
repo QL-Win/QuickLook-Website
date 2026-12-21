@@ -70,7 +70,7 @@ useReveal('.ql-reveal')
   position: relative;
   width: 44px;
   height: 44px;
-  border-radius: 13px;
+  border-radius: var(--ql-r-md);
 }
 
 /* Thin ring around the icon */
@@ -78,7 +78,7 @@ useReveal('.ql-reveal')
   content: "";
   position: absolute;
   inset: -5px;
-  border-radius: 17px;
+  border-radius: calc(var(--ql-r-md) + 5px);
   box-shadow: 0 0 0 1px var(--ql-line);
 }
 

@@ -36,7 +36,7 @@ useReveal('.ql-reveal', 0.08)
   justify-content: space-between;
   gap: 12px;
   padding: 11px 14px 13px 20px;
-  border-radius: 15px;
+  border-radius: var(--ql-r-md);
   background: var(--ql-card);
   box-shadow: inset 0 0 0 1px var(--ql-line);
 }
@@ -49,7 +49,7 @@ useReveal('.ql-reveal', 0.08)
 .cap {
   min-height: 32px;
   padding: 0 13px;
-  border-radius: 9px;
+  border-radius: var(--ql-r-sm);
   font-size: 12.5px;
   transition: transform 0.15s, box-shadow 0.15s;
 }

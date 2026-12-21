@@ -44,6 +44,20 @@
   --ql-title: linear-gradient(180deg, #07101f 40%, #23416b);
   --ql-key: linear-gradient(180deg, #ffffff, #e9edf4);
   --ql-shadow: 0 40px 80px -35px rgba(15, 50, 100, 0.38), 0 0 0 1px rgba(20, 50, 100, 0.07);
+  /* One radius scale. Use these, not loose pixel values. Inner shapes use the outer radius minus the padding
+     between them (e.g. a 28px panel with 14px padding holds 14px items). */
+  --ql-r-xs: 6px;
+  /* tiny tags, key caps, small rows */
+  --ql-r-sm: 10px;
+  /* small buttons and icons, search items */
+  --ql-r-md: 14px;
+  /* inputs, medium icons, code boxes, list rows */
+  --ql-r-lg: 20px;
+  /* cards and panels */
+  --ql-r-xl: 28px;
+  /* big panels, search box, call-to-action */
+  --ql-r-pill: 999px;
+  /* pills and round-ended buttons */
   --ql-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --ql-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
 }
@@ -109,7 +123,7 @@ body {
   max-width: 1180px;
   height: 60px;
   padding: 0 16px;
-  border-radius: 999px;
+  border-radius: var(--ql-r-pill);
   background: var(--vp-nav-bg-color);
   --ql-blur: blur(24px) saturate(180%);
   -webkit-backdrop-filter: var(--ql-blur);
@@ -165,7 +179,7 @@ html.ql-scrolled .VPNav .VPNavBar:not(.has-sidebar) .wrapper>.container {
 .VPNav .VPNavBarTitle .logo {
   height: 30px;
   width: 30px;
-  border-radius: 9px;
+  border-radius: var(--ql-r-sm);
   transition: rotate 0.45s var(--ql-spring), scale 0.45s var(--ql-spring);
 }
 
@@ -185,7 +199,7 @@ html.ql-scrolled .VPNav .VPNavBar:not(.has-sidebar) .wrapper>.container {
   height: 34px;
   margin: 0 2px;
   padding: 0 14px;
-  border-radius: 999px;
+  border-radius: var(--ql-r-pill);
   line-height: 34px;
   transition: background-color 0.3s var(--ql-ease), color 0.3s var(--ql-ease);
 }
@@ -241,7 +255,7 @@ html.ql-scrolled .VPNav .VPNavBar:not(.has-sidebar) .wrapper>.container {
 .VPNavBarSearch .DocSearch-Button {
   height: 36px;
   padding: 0 8px 0 14px;
-  border-radius: 999px;
+  border-radius: var(--ql-r-pill);
   background: var(--ql-chip);
   box-shadow: inset 0 0 0 1px var(--ql-line);
 }
@@ -254,7 +268,7 @@ html.ql-scrolled .VPNav .VPNavBar:not(.has-sidebar) .wrapper>.container {
 
 .VPNavBar .VPMenu {
   background: var(--vp-c-bg-elv);
-  border-radius: 18px;
+  border-radius: var(--ql-r-lg);
   box-shadow: var(--ql-shadow);
 }
 
@@ -298,7 +312,7 @@ html.ql-scrolled .VPNav .VPNavBar:not(.has-sidebar) .wrapper>.container {
 
 .VPSidebar .VPSidebarItem.level-1>.item {
   position: relative;
-  border-radius: 10px;
+  border-radius: var(--ql-r-sm);
   padding: 0 12px;
   margin: 1px -12px;
   transition: background-color 0.3s var(--ql-ease), box-shadow 0.3s var(--ql-ease);
@@ -402,7 +416,7 @@ html.ql-scrolled .VPNav .VPNavBar:not(.has-sidebar) .wrapper>.container {
 
 .vp-doc blockquote {
   border: 0;
-  border-radius: 18px;
+  border-radius: var(--ql-r-lg);
   padding: 20px 24px;
   background: var(--ql-card);
   box-shadow: inset 3px 0 #0063af, inset 0 0 0 1px var(--ql-line);
@@ -413,7 +427,7 @@ html.ql-scrolled .VPNav .VPNavBar:not(.has-sidebar) .wrapper>.container {
   width: 100%;
   border-collapse: separate;
   border-spacing: 0;
-  border-radius: 18px;
+  border-radius: var(--ql-r-lg);
   overflow: hidden;
   background: var(--ql-card);
   box-shadow: inset 0 0 0 1px var(--ql-line);
@@ -443,7 +457,7 @@ html.ql-scrolled .VPNav .VPNavBar:not(.has-sidebar) .wrapper>.container {
 }
 
 .vp-doc .custom-block {
-  border-radius: 16px;
+  border-radius: var(--ql-r-md);
   padding: 18px 22px;
 }
 
@@ -467,7 +481,7 @@ html.ql-scrolled .VPNav .VPNavBar:not(.has-sidebar) .wrapper>.container {
 
 .VPDocFooter .pager-link {
   border: 0;
-  border-radius: 18px;
+  border-radius: var(--ql-r-lg);
   box-shadow: inset 0 0 0 1px var(--ql-line);
   transition: background-color 0.3s var(--ql-ease), transform 0.3s var(--ql-ease);
 }
@@ -514,7 +528,7 @@ body .VPLocalSearchBox .shell {
 @media (min-width: 768px) {
   body .VPLocalSearchBox .shell {
     margin: 88px auto;
-    border-radius: 28px;
+    border-radius: var(--ql-r-xl);
   }
 }
 
@@ -533,7 +547,7 @@ body .VPLocalSearchBox .shell {
 
 body .VPLocalSearchBox .search-bar {
   border: 0;
-  border-radius: 18px;
+  border-radius: var(--ql-r-lg);
   padding: 0 12px;
   background: var(--ql-chip);
   box-shadow: inset 0 0 0 1px var(--ql-line);
@@ -559,7 +573,7 @@ body .VPLocalSearchBox .search-input {
 }
 
 body .VPLocalSearchBox .search-actions button {
-  border-radius: 10px;
+  border-radius: var(--ql-r-sm);
   transition: background-color 0.25s var(--ql-ease), color 0.25s var(--ql-ease);
 }
 
@@ -573,7 +587,7 @@ body .VPLocalSearchBox .results {
 
 body .VPLocalSearchBox .result {
   border: 0;
-  border-radius: 16px;
+  border-radius: var(--ql-r-md);
   background: transparent;
   transition: background-color 0.25s var(--ql-ease), box-shadow 0.25s var(--ql-ease);
 }
@@ -606,7 +620,7 @@ body .VPLocalSearchBox .search-keyboard-shortcuts {
 
 body .VPLocalSearchBox .search-keyboard-shortcuts kbd {
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--ql-r-xs);
   padding: 4px 8px;
   background: var(--ql-key);
   box-shadow: inset 0 1px var(--ql-edge), inset 0 0 0 1px var(--ql-line), 0 2px 0 rgba(0, 20, 50, 0.2);
@@ -619,7 +633,7 @@ body .VPSwitchAppearance.VPSwitch {
   width: 40px;
   height: 40px;
   border: 0;
-  border-radius: 14px;
+  border-radius: var(--ql-r-md);
   background: var(--ql-chip);
   box-shadow: inset 0 0 0 1px var(--ql-line);
   transition: background-color 0.25s var(--ql-ease), box-shadow 0.25s var(--ql-ease), transform 0.35s var(--ql-spring) !important;
@@ -714,7 +728,7 @@ body .VPNavScreen .VPNavScreenAppearance {
 /* ── 5. Shared pieces used by the components ─────────────── */
 .ql-card {
   background: var(--ql-card);
-  border-radius: 22px;
+  border-radius: var(--ql-r-lg);
   box-shadow: inset 0 0 0 1px var(--ql-line);
   transition: opacity 0.6s var(--ql-ease), transform 0.6s var(--ql-ease),
     translate 0.35s var(--ql-ease), box-shadow 0.35s var(--ql-ease);
@@ -779,7 +793,7 @@ a.ql-card:hover {
 .ql-key {
   display: grid;
   place-items: center;
-  border-radius: 12px;
+  border-radius: var(--ql-r-sm);
   background: var(--ql-key);
   color: var(--vp-c-text-1);
   font-weight: 500;
@@ -941,7 +955,7 @@ body .VPBackdrop {
     width: auto;
     max-height: calc(100dvh - var(--vp-nav-height) - 22px);
     padding: 0;
-    border-radius: 28px;
+    border-radius: var(--ql-r-xl);
     background: var(--vp-c-bg-elv);
     height: auto;
     box-shadow: inset 0 0 0 1px var(--ql-line), inset 0 1px var(--ql-highlight), var(--ql-shadow);
@@ -971,7 +985,7 @@ body .VPBackdrop {
 
   body .VPNavScreen .VPNavScreenMenuLink {
     border: 0;
-    border-radius: 16px;
+    border-radius: var(--ql-r-md);
     padding: 14px 16px;
     font-size: 17px;
     letter-spacing: -0.01em;
@@ -990,7 +1004,7 @@ body .VPBackdrop {
   body .VPNavScreen .VPNavScreenMenuGroup {
     height: 52px;
     border: 0;
-    border-radius: 16px;
+    border-radius: var(--ql-r-md);
     transition: background-color 0.3s var(--ql-ease);
   }
 
@@ -1012,7 +1026,7 @@ body .VPBackdrop {
   }
 
   body .VPNavScreen .VPNavScreenMenuGroup .items .VPLink {
-    border-radius: 12px;
+    border-radius: var(--ql-r-sm);
     padding: 10px 16px;
     transition: background-color 0.25s var(--ql-ease);
   }
@@ -1024,7 +1038,7 @@ body .VPBackdrop {
   body .VPNavScreen .VPNavScreenAppearance {
     margin-top: 10px;
     padding: 14px 16px;
-    border-radius: 16px;
+    border-radius: var(--ql-r-md);
     background: var(--ql-chip);
     box-shadow: inset 0 0 0 1px var(--ql-line);
   }
@@ -1110,7 +1124,7 @@ body .VPBackdrop {
     width: auto;
     padding-top: 0;
     border: 0;
-    border-radius: 999px;
+    border-radius: var(--ql-r-pill);
     background: var(--ql-nav-solid) !important;
     --ql-blur: blur(24px) saturate(180%);
     -webkit-backdrop-filter: var(--ql-blur);
@@ -1136,7 +1150,7 @@ body .VPBackdrop {
     right: 0;
     left: 0;
     border: 0;
-    border-radius: 22px;
+    border-radius: var(--ql-r-lg);
     background: var(--vp-c-bg-elv);
     display: block;
     box-shadow: inset 0 0 0 1px var(--ql-line), var(--ql-shadow);
@@ -1166,7 +1180,7 @@ body .VPBackdrop {
     left: 10px;
     width: min(320px, calc(100vw - 48px));
     padding: 28px 22px 40px;
-    border-radius: 28px;
+    border-radius: var(--ql-r-xl);
     background: var(--vp-c-bg-elv);
     box-shadow: inset 0 0 0 1px var(--ql-line), var(--ql-shadow);
     transform: translateX(calc(-100% - 20px));
@@ -1194,7 +1208,7 @@ body .VPBackdrop {
 
 ::-webkit-scrollbar-thumb {
   border: 4px solid transparent;
-  border-radius: 99px;
+  border-radius: var(--ql-r-pill);
   background-clip: padding-box;
   background-image: linear-gradient(180deg, rgba(43, 149, 232, 0.55), rgba(0, 99, 175, 0.55));
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
@@ -1344,7 +1358,7 @@ body .VPHome.VPHome {
   position: relative;
   overflow: hidden;
   padding: 12px 26px;
-  border-radius: 99px;
+  border-radius: var(--ql-r-pill);
   font-size: 15px;
   font-weight: 500;
   transition: transform 0.25s var(--ql-ease);

@@ -93,7 +93,7 @@ body .fmt-card.fmt-card:hover {
 .fmt-icon {
   width: 38px;
   height: 38px;
-  border-radius: 11px;
+  border-radius: var(--ql-r-sm);
 }
 
 /* The count: quiet label, strong number. Video and audio only say "most formats". */
@@ -145,7 +145,7 @@ body .fmt-card.fmt-card:hover {
 .vp-doc .fmt-exts code {
   font-size: 11.5px;
   padding: 3px 9px;
-  border-radius: 8px;
+  border-radius: var(--ql-r-xs);
   color: var(--vp-c-text-2);
   background: var(--ql-chip);
   box-shadow: inset 0 0 0 1px var(--ql-line);
@@ -162,7 +162,7 @@ body .fmt-card.fmt-card:hover {
   font-size: 11.5px;
   font-weight: 600;
   padding: 3px 9px;
-  border-radius: 8px;
+  border-radius: var(--ql-r-xs);
   color: var(--ql-link);
 }
 

@@ -191,7 +191,7 @@ const { frontmatter } = useData()
   align-items: center;
   gap: 12px;
   padding: 11px 14px;
-  border-radius: 14px;
+  border-radius: var(--ql-r-md);
   background: var(--ql-chip);
   box-shadow: inset 0 0 0 1px var(--ql-line);
   font-size: 13px;
@@ -202,7 +202,7 @@ const { frontmatter } = useData()
   width: 30px;
   height: 30px;
   flex-shrink: 0;
-  border-radius: 9px;
+  border-radius: var(--ql-r-sm);
 }
 
 .plugins em {
@@ -217,7 +217,7 @@ const { frontmatter } = useData()
   position: absolute;
   inset: 44px 30px 34px;
   overflow: hidden;
-  border-radius: 14px;
+  border-radius: var(--ql-r-md);
   background: linear-gradient(105deg, #fff 50%, #0c1626 50%);
   box-shadow: var(--ql-shadow);
 }
@@ -255,7 +255,7 @@ const { frontmatter } = useData()
   width: 36%;
   height: 110px;
   object-fit: cover;
-  border-radius: 10px;
+  border-radius: var(--ql-r-sm);
 }
 
 .caps {

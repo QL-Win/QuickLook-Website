@@ -51,7 +51,7 @@ const year = new Date().getFullYear()
     align-items: center;
     gap: 18px;
     padding: 14px 24px;
-    border-radius: 99px;
+    border-radius: var(--ql-r-pill);
     font-size: 14px;
     color: var(--vp-c-text-2);
     background: var(--ql-glass);
@@ -72,7 +72,7 @@ const year = new Date().getFullYear()
 .brand img {
     width: 22px;
     height: 22px;
-    border-radius: 6px;
+    border-radius: var(--ql-r-xs);
     box-shadow: 0 4px 12px -3px #0063af;
 }
 

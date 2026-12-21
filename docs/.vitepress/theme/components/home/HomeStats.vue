@@ -19,7 +19,7 @@ import StatsBanner from '../StatsBanner.vue'
 }
 
 .panel {
-  border-radius: 32px;
+  border-radius: var(--ql-r-xl);
   padding: 14px 8px;
   background: var(--ql-card);
   box-shadow: inset 0 0 0 1px var(--ql-line), inset 0 1px 0 var(--ql-highlight);

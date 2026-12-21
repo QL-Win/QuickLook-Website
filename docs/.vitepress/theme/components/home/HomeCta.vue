@@ -34,7 +34,7 @@ onMounted(fetchRelease)
   isolation: isolate;
   text-align: center;
   padding: 84px 24px 76px;
-  border-radius: 36px;
+  border-radius: var(--ql-r-xl);
 }
 
 .cta>* {
@@ -109,7 +109,7 @@ onMounted(fetchRelease)
   content: "";
   position: absolute;
   inset: -7px;
-  border-radius: 33px;
+  border-radius: calc(var(--ql-r-xl) + 7px);
   padding: 2px;
   background: conic-gradient(from var(--ang), transparent 0 55%, rgba(43, 149, 232, 0.9) 80%, #cfe6ff 92%, transparent 100%);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
@@ -123,7 +123,7 @@ onMounted(fetchRelease)
   position: absolute;
   inset: 14px;
   z-index: -1;
-  border-radius: 30px;
+  border-radius: calc(var(--ql-r-xl) - 14px);
   background: #0b7bd0;
   filter: blur(34px);
   opacity: 0.55;
@@ -141,7 +141,7 @@ onMounted(fetchRelease)
   display: block;
   width: 108px;
   height: 108px;
-  border-radius: 27px;
+  border-radius: var(--ql-r-xl);
   box-shadow: inset 0 1px rgba(255, 255, 255, 0.3), 0 24px 50px -16px #0063af;
 }
 
