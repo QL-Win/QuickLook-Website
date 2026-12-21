@@ -95,15 +95,15 @@
             <div class="code-wrap">
               <pre><span v-for="(line, i) in pm.code.split('\n')" :key="i" class="ln"><span class="ps">$</span><b>{{ line.split(' ')[0] }}</b> {{ line.slice(line.indexOf(' ') + 1) }}</span></pre>
               <button @click="copy(pm.code, pm.n)" class="copy-btn" :class="{ done: copied === pm.n }"
-                :aria-label="`Copy ${pm.n} command`">
+                :aria-label="copied === pm.n ? `${pm.n} command copied` : `Copy ${pm.n} command`"
+                :data-tip="copied === pm.n ? 'Copied' : 'Copy'">
                 <!-- The two icons sit in the same spot and cross-fade, so the button never changes size -->
                 <span class="ic ic-copy">
-                  <Copy :size="14" :stroke-width="2" />
+                  <Copy :size="17" :stroke-width="1.9" />
                 </span>
                 <span class="ic ic-tick">
-                  <Check :size="14" :stroke-width="2.6" />
+                  <Check :size="18" :stroke-width="2.6" />
                 </span>
-                <span class="lbl"><span class="l-copy">Copy</span><span class="l-done">Copied</span></span>
               </button>
             </div>
           </div>
@@ -111,18 +111,34 @@
       </div>
     </Transition>
 
-    <!-- Toast -->
+    <!-- Toast: a ring around the check empties as the toast times out. Hovering pauses it; the X closes it. -->
     <Transition name="toast">
-      <div v-if="toastMsg" class="toast">
-        <CircleCheck :size="15" :stroke-width="2" color="#22c55e" />
-        {{ toastMsg }}
+      <div v-if="toastName" class="toast" :class="{ paused: toastPaused }" role="status" @mouseenter="pauseToast"
+        @mouseleave="resumeToast">
+        <!-- The key restarts the ring when you copy again while a toast is still showing -->
+        <span :key="toastKey" class="t-ring" aria-hidden="true">
+          <svg viewBox="0 0 44 44">
+            <circle class="trk" cx="22" cy="22" r="19" />
+            <circle class="prg" cx="22" cy="22" r="19" />
+          </svg>
+          <span class="ck">
+            <Check :size="18" :stroke-width="3" />
+          </span>
+        </span>
+        <span class="t-txt">
+          <b>Copied to clipboard</b>
+          <small>{{ toastName }} command</small>
+        </span>
+        <button class="t-x" aria-label="Dismiss" @click="closeToast">
+          <X :size="14" :stroke-width="2.4" />
+        </button>
       </div>
     </Transition>
   </div>
 </template>
 
 <script setup lang="ts">
-import { Check, CircleCheck, Copy, Download, ExternalLink, LoaderCircle, ShoppingBag, Terminal } from '@lucide/vue'
+import { Check, Copy, Download, ExternalLink, LoaderCircle, ShoppingBag, Terminal, X } from '@lucide/vue'
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRelease } from '../composables/useRelease'
 import { ghSteps, pms, storeSteps, tabs } from '../data/install'
@@ -133,7 +149,9 @@ const { release, loading, downloadState, fetchRelease, downloadLatest } = useRel
 const downloading = computed(() => downloadState.value === 'preparing')
 const active = ref('store') // which tab is open
 const copied = ref('') // name of the package manager whose command was just copied
-const toastMsg = ref('')
+const toastName = ref('') // e.g. "WinGet"; empty means no toast
+const toastKey = ref(0) // changes on every copy so the ring restarts
+const toastPaused = ref(false)
 
 function handleDownload() {
   downloadLatest()
@@ -161,18 +179,48 @@ onMounted(() => {
 })
 onBeforeUnmount(() => window.removeEventListener('resize', moveThumb))
 
-// Copies a command and shows a small "copied" message for a couple of seconds
+// The toast stays for TOAST_MS. Hovering it pauses the countdown (ring and timer together), leaving resumes it.
+const TOAST_MS = 2600
+let toastTimer: ReturnType<typeof setTimeout>
+let toastStart = 0
+let toastLeft = TOAST_MS
+function startToast(ms: number) {
+  clearTimeout(toastTimer)
+  toastStart = Date.now()
+  toastLeft = ms
+  toastTimer = setTimeout(closeToast, ms)
+}
+function pauseToast() {
+  clearTimeout(toastTimer)
+  toastLeft -= Date.now() - toastStart
+  toastPaused.value = true
+}
+function resumeToast() {
+  toastPaused.value = false
+  startToast(Math.max(toastLeft, 500))
+}
+function closeToast() {
+  clearTimeout(toastTimer)
+  toastPaused.value = false
+  toastName.value = ''
+}
+
+// Copies a command, turns the button green for a moment and shows the toast
 let timer: ReturnType<typeof setTimeout>
 function copy(code: string, name: string) {
   navigator.clipboard.writeText(code)
   copied.value = name
-  toastMsg.value = `${name} copied!`
+  toastName.value = name.replace(/^[^\p{L}]+/u, '') // drop the emoji from the label
+  toastKey.value++
+  toastPaused.value = false
+  startToast(TOAST_MS)
   clearTimeout(timer)
-  timer = setTimeout(() => {
-    copied.value = ''
-    toastMsg.value = ''
-  }, 2200)
+  timer = setTimeout(() => (copied.value = ''), 2200)
 }
+onBeforeUnmount(() => {
+  clearTimeout(timer)
+  clearTimeout(toastTimer)
+})
 </script>
 
 <style scoped>
@@ -369,7 +417,7 @@ function copy(code: string, name: string) {
 .code-wrap {
   position: relative;
   border-radius: 14px;
-  padding: 15px 108px 15px 18px;
+  padding: 15px 66px 15px 18px;
   background: #eef3fa;
   color: #1b2b44;
   box-shadow: inset 0 0 0 1px rgba(0, 60, 130, 0.12);
@@ -419,32 +467,35 @@ html.dark .ln b {
   user-select: none;
 }
 
-/* Copy button: always visible, with a label so it clearly reads as a button */
+/* Copy button: an icon-only glass key. A small tooltip says "Copy" on hover and "Copied" after a click.
+   It is centred vertically in the code box, so it looks balanced for one line and for two. */
 .copy-btn {
   position: absolute;
-  top: 10px;
-  right: 10px;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 11px 6px 9px;
-  border-radius: 9px;
-  font-size: 12px;
-  font-weight: 500;
+  top: 0;
+  bottom: 0;
+  right: 11px;
+  margin: auto 0;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
   cursor: pointer;
-  color: #36506f;
-  background: rgba(0, 99, 175, 0.09);
-  box-shadow: inset 0 0 0 1px rgba(0, 99, 175, 0.16);
-  transition: background-color 0.2s, color 0.2s, box-shadow 0.2s, transform 0.15s;
+  color: #0b4f8a;
+  background: linear-gradient(180deg, rgba(0, 120, 212, 0.22), rgba(0, 99, 175, 0.08));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), inset 0 0 0 1px rgba(0, 99, 175, 0.28), 0 4px 12px -6px rgba(0, 99, 175, 0.55);
+  transition: background 0.25s var(--ql-ease), color 0.25s var(--ql-ease), box-shadow 0.25s var(--ql-ease), transform 0.2s var(--ql-ease);
 }
 
 .copy-btn:hover {
-  background: rgba(0, 99, 175, 0.17);
-  color: #0063af;
+  color: #fff;
+  background: linear-gradient(180deg, #2f8fe6, #0063af);
+  transform: translateY(-1px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 0 0 1px rgba(0, 70, 140, 0.5), 0 8px 20px -6px rgba(0, 99, 175, 0.75);
 }
 
 .copy-btn:active {
-  transform: scale(0.95);
+  transform: translateY(0) scale(0.92);
 }
 
 .copy-btn:focus-visible {
@@ -453,14 +504,58 @@ html.dark .ln b {
 }
 
 html.dark .copy-btn {
-  color: #a9c4e6;
-  background: rgba(120, 170, 255, 0.1);
-  box-shadow: inset 0 0 0 1px rgba(150, 190, 255, 0.18);
+  color: #cfe3ff;
+  background: linear-gradient(180deg, rgba(90, 160, 255, 0.28), rgba(60, 120, 230, 0.1));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 0 0 1px rgba(130, 180, 255, 0.35), 0 6px 18px -8px rgba(40, 120, 255, 0.8);
 }
 
 html.dark .copy-btn:hover {
-  background: rgba(120, 170, 255, 0.2);
   color: #fff;
+  background: linear-gradient(180deg, #4a9bff, #1f64d6);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 0 0 1px rgba(160, 205, 255, 0.55), 0 8px 24px -6px rgba(50, 130, 255, 0.95);
+}
+
+/* Tooltip above the button (hover or keyboard focus; always shown right after copying) */
+.copy-btn::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  right: 0;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+  pointer-events: none;
+  color: #fff;
+  background: #12294a;
+  box-shadow: 0 6px 16px -6px rgba(0, 20, 60, 0.6);
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.18s, transform 0.2s var(--ql-ease);
+}
+
+html.dark .copy-btn::after {
+  background: #e8f1ff;
+  color: #0a1a33;
+}
+
+.copy-btn:hover::after,
+.copy-btn:focus-visible::after,
+.copy-btn.done::after {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (hover: none) {
+  .copy-btn:hover::after {
+    opacity: 0;
+  }
+
+  .copy-btn.done:hover::after {
+    opacity: 1;
+  }
 }
 
 .ic {
@@ -479,39 +574,41 @@ html.dark .copy-btn:hover {
 }
 
 .copy-btn .ic {
-  grid-area: auto;
-  position: relative;
-  width: 14px;
-  height: 14px;
-}
-
-.copy-btn .ic-tick {
-  position: absolute;
-  left: 9px;
-}
-
-.lbl {
-  display: inline-grid;
-}
-
-.l-copy,
-.l-done {
   grid-area: 1 / 1;
-  transition: opacity 0.2s;
 }
 
-.l-done {
-  opacity: 0;
+.copy-btn:hover .ic-copy {
+  transform: scale(1.08);
+}
+
+/* After copying: turns green and a ring ripples out once */
+.copy-btn.done,
+.copy-btn.done:hover {
+  color: #14693a;
+  background: linear-gradient(180deg, rgba(34, 197, 94, 0.3), rgba(34, 197, 94, 0.1));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 0 0 0 1px rgba(34, 197, 94, 0.5), 0 4px 14px -6px rgba(34, 197, 94, 0.7);
+  transform: none;
+}
+
+html.dark .copy-btn.done,
+html.dark .copy-btn.done:hover {
+  color: #7df0a5;
+  background: linear-gradient(180deg, rgba(34, 197, 94, 0.3), rgba(34, 197, 94, 0.1));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), inset 0 0 0 1px rgba(74, 222, 128, 0.5), 0 6px 18px -8px rgba(34, 197, 94, 0.8);
 }
 
 .copy-btn.done {
-  color: #15803d;
-  background: rgba(34, 197, 94, 0.14);
-  box-shadow: inset 0 0 0 1px rgba(34, 197, 94, 0.4);
+  animation: copy-ring 0.7s var(--ql-ease);
 }
 
-html.dark .copy-btn.done {
-  color: #4ade80;
+@keyframes copy-ring {
+  from {
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.55), inset 0 0 0 1px rgba(34, 197, 94, 0.5);
+  }
+
+  to {
+    box-shadow: 0 0 0 12px rgba(34, 197, 94, 0), inset 0 0 0 1px rgba(34, 197, 94, 0.5);
+  }
 }
 
 .copy-btn.done .ic-copy {
@@ -524,51 +621,221 @@ html.dark .copy-btn.done {
   transform: scale(1);
 }
 
-.copy-btn.done .l-copy {
-  opacity: 0;
-}
-
-.copy-btn.done .l-done {
-  opacity: 1;
+@media (prefers-reduced-motion: reduce) {
+  .copy-btn.done {
+    animation: none;
+  }
 }
 
 @media (max-width: 520px) {
   .code-wrap {
     padding-right: 18px;
-    padding-bottom: 52px;
+    padding-bottom: 56px;
   }
 
   .copy-btn {
     top: auto;
     bottom: 10px;
+    margin: 0;
+  }
+
+  .copy-btn::after {
+    bottom: 50%;
+    right: calc(100% + 8px);
+    margin-bottom: -12px;
+    transform: translateX(4px);
+  }
+
+  .copy-btn:hover::after,
+  .copy-btn:focus-visible::after,
+  .copy-btn.done::after {
+    transform: translateX(0);
   }
 }
 
+/* Toast: bottom-right on desktop, bottom-centre on phones. Frosted glass card with a ring that empties as it times out */
 .toast {
+  --ql-blur: blur(24px) saturate(180%);
   position: fixed;
-  bottom: 24px;
-  right: 24px;
+  right: 28px;
+  bottom: 28px;
   z-index: 999;
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 10px 18px;
-  border-radius: 14px;
-  font-size: 13px;
-  font-weight: 500;
-  background: var(--vp-c-bg-elv);
-  box-shadow: var(--ql-shadow);
+  gap: 13px;
+  padding: 12px 12px 12px 12px;
+  min-width: 300px;
+  max-width: calc(100vw - 32px);
+  border-radius: 20px;
+  color: #12294a;
+  background: color-mix(in srgb, #fff 80%, transparent);
+  -webkit-backdrop-filter: var(--ql-blur);
+  backdrop-filter: var(--ql-blur);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), inset 0 0 0 1px rgba(0, 99, 175, 0.18), 0 18px 40px -12px rgba(0, 60, 130, 0.4), 0 0 34px -10px rgba(34, 197, 94, 0.4);
+}
+
+html.dark .toast {
+  color: #e8f1ff;
+  background: color-mix(in srgb, #0d1b33 80%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), inset 0 0 0 1px rgba(130, 180, 255, 0.25), 0 18px 44px -12px rgba(0, 0, 0, 0.8), 0 0 38px -8px rgba(34, 197, 94, 0.35);
+}
+
+.t-ring {
+  position: relative;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  animation: t-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.t-ring>svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.trk {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  opacity: 0.12;
+}
+
+.prg {
+  fill: none;
+  stroke: #22c55e;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 119.4;
+  stroke-dashoffset: 0;
+  filter: drop-shadow(0 0 4px rgba(34, 197, 94, 0.55));
+  animation: t-run 2.6s linear forwards;
+}
+
+.toast.paused .prg {
+  animation-play-state: paused;
+}
+
+.ck {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #16a34a;
+}
+
+html.dark .ck {
+  color: #4ade80;
+}
+
+.ck svg {
+  animation: t-tick 0.4s 0.15s var(--ql-ease) both;
+}
+
+.t-txt {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  padding-right: 8px;
+}
+
+.t-txt b {
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.t-txt small {
+  font-size: 12px;
+  line-height: 1.3;
+  color: var(--vp-c-text-2);
+}
+
+.t-x {
+  margin-left: auto;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  color: var(--vp-c-text-2);
+  background: rgba(127, 127, 127, 0.1);
+  transition: background-color 0.2s, color 0.2s, transform 0.15s;
+}
+
+.t-x:hover {
+  background: rgba(127, 127, 127, 0.22);
+  color: var(--vp-c-text-1);
+}
+
+.t-x:active {
+  transform: scale(0.9);
+}
+
+.t-x:focus-visible {
+  outline: 2px solid #3b8cff;
+  outline-offset: 2px;
+}
+
+@keyframes t-pop {
+  from {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes t-tick {
+  from {
+    opacity: 0;
+    transform: scale(0.4) rotate(-20deg);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes t-run {
+  to {
+    stroke-dashoffset: 119.4;
+  }
+}
+
+@media (max-width: 640px) {
+  .toast {
+    right: auto;
+    left: 50%;
+    translate: -50% 0;
+    bottom: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .t-ring,
+  .ck svg {
+    animation: none;
+  }
 }
 
 .toast-enter-active,
 .toast-leave-active {
-  transition: opacity 0.3s var(--ql-ease), transform 0.3s var(--ql-ease);
+  transition: opacity 0.35s var(--ql-ease), transform 0.45s var(--ql-ease);
 }
 
 .toast-enter-from,
 .toast-leave-to {
   opacity: 0;
-  transform: translateY(10px);
+  transform: translateY(18px) scale(0.96);
 }
 
 .spin {
