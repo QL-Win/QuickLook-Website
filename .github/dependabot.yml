@@ -1,0 +1,26 @@
+# Dependabot opens a pull request when a dependency has a new version.
+# The "Lint and build" workflow then checks each one automatically.
+version: 2
+updates:
+  # npm packages (VitePress, Vue, Tailwind, Lenis, ESLint ...)
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "chore"
+    groups:
+      # Minor and patch updates arrive as one PR instead of many
+      minor-and-patch:
+        update-types: [minor, patch]
+
+  # The actions used in .github/workflows (checkout, setup-node, labeler)
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    commit-message:
+      prefix: "chore"

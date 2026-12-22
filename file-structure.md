@@ -19,6 +19,7 @@ quicklook-website/
 │   ├── workflows/lint.yml        # "Lint and build": runs lint + build on every PR and push to main
 │   ├── workflows/labeler.yml     # Adds labels to PRs automatically
 │   ├── labeler.yml               # Which changed files get which label
+│   ├── dependabot.yml            # Weekly update PRs for npm packages and GitHub Actions
 │   └── PULL_REQUEST_TEMPLATE.md  # PR checklist
 │
 └── docs/

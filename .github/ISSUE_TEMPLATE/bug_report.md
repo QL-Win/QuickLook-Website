@@ -1,50 +1,50 @@
 ---
-name: 🐛 Website Bug
+name: Website Bug
 about: Report a UI, layout, or functionality issue on the QuickLook docs site
 title: "[Bug]: "
 labels: bug
 ---
 
-## 🐛 Bug Description
-Describe the issue clearly.
+<!-- Thanks for reporting! The more detail you give, the faster it gets fixed. Screenshots help a lot. -->
 
----
+## What Went Wrong
 
-## 📍 Where Does It Occur?
-- Page URL:
-- Section / Component (if known):
+<!-- Describe the issue in one or two sentences. -->
 
----
+## Where It Happens
 
-## 🔁 Steps to Reproduce
-1. Go to page
-2. Perform action
-3. Observe issue
+| Field                   | Your answer             |
+| :---------------------- | :---------------------- |
+| **Page URL**            |                         |
+| **Section / component** | <!-- if you know it --> |
 
----
+## Steps to Reproduce
 
-## ✅ Expected Result
-What should happen?
+1. Go to …
+2. Click / scroll / type …
+3. See the problem
 
----
+## Expected vs Actual
 
-## ❌ Actual Result
-What actually happens?
+| Expected           | Actual               |
+| :----------------- | :------------------- |
+| What should happen | What happens instead |
 
----
+## Screenshots / Screen Recording
 
-## 📸 Screenshots / Screen Recording
-Attach visuals if possible (highly recommended for UI bugs).
+<!-- Drag and drop images or a short video here. Strongly recommended for UI bugs. -->
 
----
+## Environment
 
-## 💻 Environment
-- Device: Desktop / Mobile / Tablet
-- Screen size:
-- Browser:
-- OS:
+| Field                 | Your answer               |
+| :-------------------- | :------------------------ |
+| **Device**            | Desktop / Mobile / Tablet |
+| **Screen size**       |                           |
+| **Browser + version** |                           |
+| **OS**                |                           |
+| **Theme**             | Light / Dark              |
+| **Reduce motion on?** | Yes / No                  |
 
----
+## Additional Notes
 
-## 📝 Additional Notes
-Anything else that might help.
+<!-- Anything else that might help: console errors, how often it happens, a related issue. -->

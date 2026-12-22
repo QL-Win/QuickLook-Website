@@ -2,6 +2,13 @@ content:
   - changed-files:
       - any-glob-to-any-file: "docs/**/*.md"
 
+documentation:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "README.md"
+          - "CONTRIBUTING.md"
+          - "file-structure.md"
+
 theme:
   - changed-files:
       - any-glob-to-any-file: "docs/.vitepress/theme/**"
@@ -25,6 +32,12 @@ config:
           - "docs/.vitepress/config.ts"
           - "package.json"
           - "package-lock.json"
+
+tooling:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "eslint.config.js"
+          - ".github/workflows/**"
 
 github:
   - changed-files:
