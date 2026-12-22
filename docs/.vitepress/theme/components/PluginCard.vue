@@ -49,7 +49,7 @@ useReveal('.ql-reveal', 0.08)
 .vp-doc .plugin-card {
   /* VitePress gives every link `transition: color, opacity` which would switch off the hover animation, so it is set again here.
      The stagger delay only applies to the fade-in, never to hover. */
-  transition: opacity 0.6s var(--ql-ease) var(--d, 0s), transform 0.6s var(--ql-ease) var(--d, 0s), translate 0.35s var(--ql-ease), box-shadow 0.35s var(--ql-ease), color 0.25s;
+  transition: opacity 0.6s var(--ql-ease) var(--d, 0s), transform 0.6s var(--ql-ease) var(--d, 0s), translate 0.35s var(--ql-ease), box-shadow 0.35s var(--ql-ease), color 0.25s, scale 0.4s var(--ql-spring);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -57,6 +57,13 @@ useReveal('.ql-reveal', 0.08)
   color: inherit;
   font-weight: 400;
   box-shadow: inset 0 0 0 1px var(--ql-line), inset 0 1px 0 var(--ql-highlight);
+}
+
+/* Pressed: same list, but the scale part is quick (0.1s). The release above is the springy one. */
+@media (prefers-reduced-motion: no-preference) {
+  .vp-doc a.plugin-card:active {
+    transition: opacity 0.6s var(--ql-ease) var(--d, 0s), transform 0.6s var(--ql-ease) var(--d, 0s), translate 0.35s var(--ql-ease), box-shadow 0.35s var(--ql-ease), color 0.25s, scale 0.1s ease-out;
+  }
 }
 
 .plugin-card::before {
