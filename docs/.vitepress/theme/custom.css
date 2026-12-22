@@ -1430,3 +1430,50 @@ body .VPHome.VPHome {
     transform: translateX(400%) skewX(-18deg);
   }
 }
+
+/* ── Polish: focus, taps, text wrapping, numbers ─────────── */
+/* Keyboard focus ring. :focus-visible shows it for Tab/arrow keys only, never for mouse clicks.
+   :where() keeps the rule's specificity at zero, so a component can still style its own focus (InstallTabs does).
+   An outline follows the element's border-radius, so it hugs rounded glass shapes. */
+:where(a, button, summary, select, textarea, input, [role="button"], [tabindex]:not([tabindex="-1"])):focus-visible {
+  outline: 2px solid var(--ql-link);
+  outline-offset: 2px;
+}
+
+/* The search box already has its own focused look inside a framed panel */
+.VPLocalSearchBox :where(input):focus-visible {
+  outline: none;
+}
+
+/* Phones: no grey flash on tap (the rounded glass shapes make it look like a square patch) */
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Text wrapping: even headline lines, and no single word alone on a paragraph's last line.
+   Browsers without support ignore these two lines. */
+h1,
+h2,
+h3,
+h4,
+.ql-home h1,
+.ql-home h2,
+.ql-home h3 {
+  text-wrap: balance;
+}
+
+.vp-doc p,
+.vp-doc li,
+.ql-home p {
+  text-wrap: pretty;
+}
+
+/* Tabular numbers: every digit gets the same width, so counters, versions and tables do not jiggle */
+.stat .val,
+.cl-content .release h2,
+.vp-doc td,
+.vp-doc th,
+.ql-home .btn,
+.fmt-count b {
+  font-variant-numeric: tabular-nums;
+}
