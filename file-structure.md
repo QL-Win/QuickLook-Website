@@ -91,6 +91,7 @@ quicklook-website/
             │   ├── useScrollParallax.ts  # Scroll distance for the floating windows
             │   ├── useSpaceToggle.ts     # Space key behaviour of the home demo
             │   ├── useSmoothScroll.ts    # Lenis inertia scrolling (skipped for reduced motion / touch)
+            │   ├── useNavPill.ts         # Sliding highlight pill behind the active nav link
             │   ├── useHeaderScroll.ts    # Tighter header after scrolling
             │   ├── usePointerGlow.ts     # Soft highlight on cards under the pointer
             │   ├── useMenuDismiss.ts     # Phone menu closes on outside tap or Esc
@@ -107,22 +108,23 @@ quicklook-website/
 
 ## Where do I change…
 
-| I want to change                                                | Edit                                                                         |
-| --------------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| Text on a docs page                                             | The `.md` file in `docs/guide`, `docs/features` or `docs/resources`          |
-| Home page headline, tagline, feature card text                  | `docs/index.md`                                                              |
-| Home page wording in other sections                             | `theme/data/home.ts`                                                         |
-| Home page layout or design                                      | The matching file in `theme/components/home/`                                |
-| Plugins, file types, shortcuts, install steps                   | The matching file in `theme/data/`                                           |
-| Colours, corner radius, fonts, header, search, mobile menu      | `theme/custom.css`                                                           |
-| Navigation, sidebar, SEO tags, icon links, browser theme colour | `docs/.vitepress/config.ts`                                                  |
-| Favicon, app icons, web manifest                                | `docs/public/` (and the matching `<link>` lines in `config.ts`)              |
-| Copy button or "Copied" toast                                   | `theme/components/InstallTabs.vue`                                           |
-| The 404 page                                                    | `theme/components/NotFound.vue`                                              |
-| Smooth scrolling feel                                           | `theme/composables/useSmoothScroll.ts` (and the Lenis block in `custom.css`) |
-| Lint rules                                                      | `eslint.config.js`                                                           |
-| What CI checks on a PR                                          | `.github/workflows/lint.yml`                                                 |
-| Download or GitHub data behaviour                               | `theme/composables/useRelease.ts`, `useRepoStats.ts`, `fetchGithub.ts`       |
+| I want to change                                                | Edit                                                                           |
+| --------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| Text on a docs page                                             | The `.md` file in `docs/guide`, `docs/features` or `docs/resources`            |
+| Home page headline, tagline, feature card text                  | `docs/index.md`                                                                |
+| Home page wording in other sections                             | `theme/data/home.ts`                                                           |
+| Home page layout or design                                      | The matching file in `theme/components/home/`                                  |
+| Plugins, file types, shortcuts, install steps                   | The matching file in `theme/data/`                                             |
+| Colours, corner radius, fonts, header, search, mobile menu      | `theme/custom.css`                                                             |
+| Navigation, sidebar, SEO tags, icon links, browser theme colour | `docs/.vitepress/config.ts`                                                    |
+| Favicon, app icons, web manifest                                | `docs/public/` (and the matching `<link>` lines in `config.ts`)                |
+| Copy button or "Copied" toast                                   | `theme/components/InstallTabs.vue`                                             |
+| The 404 page                                                    | `theme/components/NotFound.vue`                                                |
+| Nav highlight pill (slides between links)                       | `theme/composables/useNavPill.ts` and the "Sliding pill" block in `custom.css` |
+| Smooth scrolling feel                                           | `theme/composables/useSmoothScroll.ts` (and the Lenis block in `custom.css`)   |
+| Lint rules                                                      | `eslint.config.js`                                                             |
+| What CI checks on a PR                                          | `.github/workflows/lint.yml`                                                   |
+| Download or GitHub data behaviour                               | `theme/composables/useRelease.ts`, `useRepoStats.ts`, `fetchGithub.ts`         |
 
 ## Rules of thumb
 

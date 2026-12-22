@@ -63,7 +63,7 @@
           </li>
         </ol>
         <button @click="handleDownload" :disabled="downloading || loading || downloadState === 'started'"
-          class="cta-link ql-pri">
+          class="cta-link ql-pri" :class="{ 'is-loading': downloading || loading }">
           <Download v-if="!downloading && !loading" :size="18" :stroke-width="2" />
           <LoaderCircle v-else class="spin" :size="18" :stroke-width="2" />
           {{
@@ -401,6 +401,33 @@ onBeforeUnmount(() => {
   opacity: 0.75;
   cursor: wait;
   transform: none;
+}
+
+/* While the latest version is being fetched: a band of light sweeps across the button */
+.cta-link.is-loading {
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-link.is-loading::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.3) 50%, transparent 70%);
+  transform: translateX(-100%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cta-link.is-loading::after {
+    animation: cta-sweep 1.3s ease-in-out infinite;
+  }
+}
+
+@keyframes cta-sweep {
+  to {
+    transform: translateX(100%);
+  }
 }
 
 .pm-list {

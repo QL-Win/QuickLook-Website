@@ -224,6 +224,47 @@ html.ql-scrolled .VPNav .VPNavBar:not(.has-sidebar) .wrapper>.container {
   color: var(--vp-c-text-1);
 }
 
+/* Sliding pill: useNavPill.ts measures the active link and sets --pill-x / --pill-w on the menu.
+   Once it is on, the pill draws the highlight, so the active link itself goes transparent.
+   Without JavaScript none of this applies and the old per-link highlight stays. */
+.VPNav .VPNavBarMenu {
+  position: relative;
+}
+
+.VPNav .VPNavBarMenu>* {
+  position: relative;
+}
+
+.VPNav .VPNavBarMenu::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  height: 34px;
+  width: var(--pill-w, 0);
+  margin: -17px 0 0;
+  transform: translateX(var(--pill-x, 0px));
+  border-radius: var(--ql-r-pill);
+  background: var(--vp-c-brand-soft);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.VPNav .VPNavBarMenu.ql-pill-on::before {
+  opacity: 1;
+}
+
+.VPNav .VPNavBarMenu.ql-pill-on .VPNavBarMenuLink.active,
+.VPNav .VPNavBarMenu.ql-pill-on .VPNavBarMenuGroup.active>.button {
+  background: transparent;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .VPNav .VPNavBarMenu.ql-pill-anim::before {
+    transition: transform 0.5s var(--ql-spring), width 0.5s var(--ql-spring), opacity 0.3s ease;
+  }
+}
+
 @media (min-width: 768px) {
 
   /* Search sits next to the logo; the links are pushed to the right */
