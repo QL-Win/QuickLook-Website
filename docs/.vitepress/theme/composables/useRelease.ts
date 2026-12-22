@@ -19,18 +19,29 @@ const error = ref('')
 // What a download button should show: nothing, "preparing" (looking up the file) or "started"
 const downloadState = ref<'idle' | 'preparing' | 'started'>('idle')
 
+// The parts of GitHub's "latest release" reply that we use
+interface GithubAsset {
+  name: string
+  browser_download_url: string
+}
+interface GithubRelease {
+  tag_name?: string
+  published_at?: string
+  assets?: GithubAsset[]
+}
+
 // Picks the installer we want out of GitHub's response.
 // Each release has several files (.exe, .msi, .zip, .7z, .appx); we want the .exe installer,
 // which is named like QuickLook-4.5.0.exe.
-function toRelease(data: any): Release {
-  const assets: any[] = data.assets ?? []
+function toRelease(data: GithubRelease): Release {
+  const assets = data.assets ?? []
   const exe =
     assets.find((a) => /^QuickLook-[\d.]+\.exe$/i.test(a.name)) ??
     assets.find((a) => a.name.toLowerCase().endsWith('.exe') && !a.name.toLowerCase().includes('arm'))
 
   if (!exe) throw new Error('No .exe asset in latest release')
 
-  const tag: string = data.tag_name ?? ''
+  const tag = data.tag_name ?? ''
   return {
     tag,
     version: tag.replace(/^v/, ''),
@@ -50,8 +61,8 @@ async function fetchRelease(): Promise<Release | null> {
     // If another component already asked, this waits for that same request
     release.value = await fetchGithub(GITHUB_API, toRelease, (r) => !!r?.url && !!r?.name)
     return release.value
-  } catch (e: any) {
-    error.value = e.message
+  } catch (e) {
+    error.value = e instanceof Error ? e.message : String(e)
     return null
   } finally {
     loading.value = false

@@ -33,7 +33,15 @@ function formatCount(n: number): FormattedStat {
   return { endVal: n, suffix: '', decimals: 0, display: String(n) }
 }
 
-function toStats(data: any): RepoStats {
+// The parts of GitHub's repository reply that we use
+interface GithubRepo {
+  stargazers_count?: number
+  forks_count?: number
+  open_issues_count?: number
+  subscribers_count?: number
+}
+
+function toStats(data: GithubRepo): RepoStats {
   const stars = data.stargazers_count ?? 0
   const forks = data.forks_count ?? 0
   return {
@@ -56,8 +64,8 @@ async function fetchRepoStats(): Promise<RepoStats | null> {
   try {
     stats.value = await fetchGithub(GITHUB_API, toStats, (s) => typeof s?.stars === 'number' && !!s?.starsFormatted)
     return stats.value
-  } catch (e: any) {
-    error.value = e.message
+  } catch (e) {
+    error.value = e instanceof Error ? e.message : String(e)
     return null
   } finally {
     loading.value = false

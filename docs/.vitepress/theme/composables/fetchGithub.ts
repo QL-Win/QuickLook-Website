@@ -39,7 +39,8 @@ function writeSaved<T>(key: string, data: T) {
  * `pick` returns later, answers saved by the old code fail this check and are thrown away,
  * so nobody gets stuck with an old, differently shaped answer (which shows up as `undefined`).
  */
-export function fetchGithub<T>(url: string, pick: (json: any) => T, isValid: (data: T) => boolean = () => true): Promise<T> {
+// `Raw` is the shape of GitHub's reply; each caller says what it expects through the type of its `pick` function.
+export function fetchGithub<Raw, T>(url: string, pick: (json: Raw) => T, isValid: (data: T) => boolean = () => true): Promise<T> {
   const key = `ql:${url}`
   const found = readSaved<T>(key)
   const saved = found && isValid(found.data) ? found : null
@@ -55,7 +56,7 @@ export function fetchGithub<T>(url: string, pick: (json: any) => T, isValid: (da
     try {
       const res = await fetch(url, { signal: controller.signal })
       if (!res.ok) throw new Error(`GitHub API returned ${res.status}`)
-      const data = pick(await res.json())
+      const data = pick((await res.json()) as Raw)
       writeSaved(key, data)
       return data
     } catch (e) {

@@ -1,5 +1,6 @@
 import { nextTick, provide } from 'vue'
 import { useData } from 'vitepress'
+import type { ViewTransitionDocument } from '../types'
 
 // The light/dark switch: a ring of light spreads out from the button (see custom.css, section 7).
 // VitePress's switch calls "toggle-appearance" instead of flipping the theme instantly, so we provide our own.
@@ -40,7 +41,7 @@ export function useThemeSwitch() {
     switching = true
 
     // The browser photographs the old theme, we switch, then CSS reveals the new one.
-    const transition = (document as any).startViewTransition(async () => {
+    const transition = (document as ViewTransitionDocument).startViewTransition!(async () => {
       isDark.value = !isDark.value
       await nextTick()
     })

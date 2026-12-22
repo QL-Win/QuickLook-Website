@@ -36,7 +36,8 @@ const CountUp = defineAsyncComponent(() =>
 const { stats: repoStats, fetchRepoStats } = useRepoStats();
 
 const cardRefs = ref<HTMLElement[]>([]);
-const countRefs = ref<any[]>([]);
+// The CountUp components; each one has a start() method that plays its count-up
+const countRefs = ref<{ start?: () => void }[]>([]);
 
 const statItems = computed(() => [
   {
