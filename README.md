@@ -29,13 +29,16 @@
 - Live GitHub data: latest release, stars, forks and a changelog
 - Download buttons that fetch the latest `.exe` installer
 - Light and dark themes with a spreading-ring switch animation
-- Smooth page transitions, and a layout that works from phone to desktop
+- Smooth page transitions and inertia scrolling (Lenis) on every page
+- A one-click copy button with a toast on the install commands
+- A custom 404 page, a full icon set and a web app manifest
+- A layout that works from phone to desktop
 
 ---
 
 ## 🚀 Getting Started
 
-You need **Node.js 20 or newer**.
+You need **Node.js 20.19 or newer** (the toolchain, ESLint 10, requires it). Node 24 or the current LTS is recommended; the CI check runs on Node 26.
 
 ```bash
 # Install dependencies
@@ -49,6 +52,9 @@ npm run docs:build
 
 # Preview the production build
 npm run docs:preview
+
+# Check the code with ESLint (must report 0 problems)
+npm run lint
 ```
 
 ---
@@ -61,16 +67,30 @@ In short: page text is in `docs/*.md`, the design is in `docs/.vitepress/theme/`
 
 ---
 
+## ✅ Quality checks
+
+Every pull request runs the **Lint and build** workflow (`.github/workflows/lint.yml`). It runs `npm run lint` with zero warnings allowed, then `npm run docs:build`. Run both yourself before you push:
+
+```bash
+npm run lint
+npm run docs:build
+```
+
+It shows a ✅ or ❌ on the PR with logs. It does not create a preview link; that comes from the hosting provider.
+
+---
+
 ## 🛠️ Tech Stack
 
-|                                                                                                 | Tool                                                               | Purpose               |
-| ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ | --------------------- |
-| <img src="https://vitepress.dev/vitepress-logo-mini.svg" width="20"/>                           | [VitePress](https://vitepress.dev)                                 | Static site generator |
-| <img src="https://vuejs.org/logo.svg" width="20"/>                                              | [Vue 3](https://vuejs.org)                                         | Component framework   |
-| <img src="https://tailwindcss.com/favicons/favicon-32x32.png" width="20"/>                      | [Tailwind CSS v4](https://tailwindcss.com)                         | Utility-first CSS     |
-| <img src="https://fonts.gstatic.com/s/i/productlogos/googleg/v6/24px.svg" width="20"/>          | [Geist](https://fonts.google.com/specimen/Geist)                   | UI font               |
-| <img src="https://fonts.gstatic.com/s/i/productlogos/googleg/v6/24px.svg" width="20"/>          | [JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono) | Code font             |
-| <img src="https://assets.vercel.com/image/upload/front/favicon/vercel/favicon.ico" width="20"/> | [Vercel](https://vercel.com)                                       | Hosting & deployment  |
+|                                                                                                 | Tool                                                               | Purpose                                            |
+| ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ | -------------------------------------------------- |
+| <img src="https://vitepress.dev/vitepress-logo-mini.svg" width="20"/>                           | [VitePress](https://vitepress.dev)                                 | Static site generator                              |
+| <img src="https://vuejs.org/logo.svg" width="20"/>                                              | [Vue 3](https://vuejs.org)                                         | Component framework                                |
+| <img src="https://tailwindcss.com/favicons/favicon-32x32.png" width="20"/>                      | [Tailwind CSS v4](https://tailwindcss.com)                         | Utility-first CSS                                  |
+| <img src="https://fonts.gstatic.com/s/i/productlogos/googleg/v6/24px.svg" width="20"/>          | [Geist](https://fonts.google.com/specimen/Geist)                   | UI font                                            |
+| <img src="https://fonts.gstatic.com/s/i/productlogos/googleg/v6/24px.svg" width="20"/>          | [JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono) | Code font                                          |
+| 🔍                                                                                              | [ESLint](https://eslint.org)                                       | Code checks (`npm run lint`, also run on every PR) |
+| <img src="https://assets.vercel.com/image/upload/front/favicon/vercel/favicon.ico" width="20"/> | [Vercel](https://vercel.com)                                       | Hosting & deployment                               |
 
 ---
 

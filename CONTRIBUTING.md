@@ -37,12 +37,12 @@ Thank you for your interest in contributing! This guide will help you get starte
 
 ## 🛠️ Development Setup
 
-| Requirement | Version        |
-| ----------- | -------------- |
-| Node.js     | 20.x or higher |
-| npm         | 9.x or higher  |
+| Requirement | Version                                       |
+| ----------- | --------------------------------------------- |
+| Node.js     | 20.19 or higher (24+ recommended; CI uses 26) |
+| npm         | 9.x or higher                                 |
 
-The site runs on **VitePress 1.6** + **Vue 3** + **Tailwind CSS v4**. Hot reload is on while the dev server runs.
+The site runs on **VitePress 1.6** + **Vue 3** + **Tailwind CSS v4**. Hot reload is on while the dev server runs. Code is checked with **ESLint** (no Prettier).
 
 New to the project? Read [file-structure.md](file-structure.md) first. It explains every folder and has a "Where do I change…" table.
 
@@ -56,9 +56,12 @@ New to the project? Read [file-structure.md](file-structure.md) first. It explai
 | Home page headline or feature card text                               | `docs/index.md`                                                     |
 | Lists: plugins, file types, shortcuts, install steps, home page lists | `docs/.vitepress/theme/data/`                                       |
 | How something looks or is laid out                                    | `docs/.vitepress/theme/components/` (home page: `components/home/`) |
-| Behaviour (keys, scrolling, GitHub data)                              | `docs/.vitepress/theme/composables/`                                |
-| Colours, fonts, header, search, mobile menu                           | `docs/.vitepress/theme/custom.css`                                  |
-| Navigation, sidebar, SEO                                              | `docs/.vitepress/config.ts`                                         |
+| Behaviour (keys, scrolling, smooth scroll, GitHub data)               | `docs/.vitepress/theme/composables/`                                |
+| Colours, radius, fonts, header, search, mobile menu                   | `docs/.vitepress/theme/custom.css`                                  |
+| Navigation, sidebar, SEO, icons, browser theme colour                 | `docs/.vitepress/config.ts`                                         |
+| Favicons, app icons, web manifest                                     | `docs/public/`                                                      |
+| The 404 page                                                          | `docs/.vitepress/theme/components/NotFound.vue`                     |
+| Lint rules                                                            | `eslint.config.js`                                                  |
 
 Please keep changes focused — one fix or feature per PR.
 
@@ -66,16 +69,22 @@ Please keep changes focused — one fix or feature per PR.
 
 ## ✅ Before You Open a Pull Request
 
-1. Build the site and make sure it finishes without errors
+1. Run the linter. It must report **0 problems**, because CI fails on warnings too
+   ```bash
+   npm run lint
+   ```
+2. Build the site and make sure it finishes without errors
    ```bash
    npm run docs:build
    ```
-2. Look at your change in the preview
+3. Look at your change in the preview
    ```bash
    npm run docs:preview
    ```
-3. Check **light and dark** themes, and a **phone-width** window (about 390px wide)
-4. If you touched animations, check that the page still works with "reduce motion" turned on in your system settings
+4. Check **light and dark** themes, and a **phone-width** window (about 390px wide)
+5. If you touched animations, check that the page still works with "reduce motion" turned on in your system settings
+
+When you open the PR, the **Lint and build** check runs the same lint and build steps (`.github/workflows/lint.yml`). A red ❌ means one of them failed; open its logs to see which.
 
 ---
 
@@ -113,6 +122,12 @@ Use the appropriate template when opening an issue:
 ## 🎨 Code Style
 
 - Use the VitePress and `--ql-*` CSS variables from `custom.css` instead of hardcoded colours
+- Use the radius scale instead of pixel values: `--ql-r-xs` (6px), `--ql-r-sm` (10px), `--ql-r-md` (14px), `--ql-r-lg` (20px), `--ql-r-xl` (28px), `--ql-r-pill`. For a rounded box inside another one, use the outer radius minus the padding between them
+- For glass blur, use the `--ql-blur` variable and write `-webkit-backdrop-filter: var(--ql-blur)` before `backdrop-filter: var(--ql-blur)`. The production minifier drops a plain `backdrop-filter`, and Safari needs the prefixed one
+- Do not name a custom class `ring`: Tailwind already has a `.ring` utility and it will draw an outline. Prefix your own names (for example `t-ring`)
+- Scrolling is smoothed site-wide by Lenis. A box that scrolls on its own (a menu, a code block) needs the `data-lenis-prevent` attribute, or it will not scroll with the wheel
+- Avoid `any` in TypeScript. Write the real type (see `theme/types.ts` for shared ones). Lint treats warnings as failures
+- Unused variables are warned about; start a name with `_` if it is unused on purpose
 - Keep each `.vue` file small. Put long lists in `data/` and logic in `composables/`
 - One component, one job. A page section gets its own file
 - Styles used by one component go in its `<style scoped>`; styles shared by several go in `custom.css`
