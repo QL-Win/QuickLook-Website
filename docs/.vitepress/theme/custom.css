@@ -1445,6 +1445,32 @@ body .VPHome.VPHome {
   outline: none;
 }
 
+/* An outline follows border-radius, so elements with square corners get a square ring. These get rounded corners to match their shape. */
+.VPNav .VPSocialLink {
+  border-radius: 50%;
+}
+
+.VPNav .VPNavBarTitle a {
+  border-radius: var(--ql-r-pill);
+}
+
+.VPNav .VPNavBarHamburger {
+  border-radius: 50%;
+}
+
+.VPDocAsideOutline .outline-link {
+  border-radius: var(--ql-r-xs);
+}
+
+.VPSidebar .VPSidebarItem .link {
+  border-radius: var(--ql-r-sm);
+}
+
+/* Every link gets a small default radius (zero specificity, so any component radius wins); this rounds the ring on inline links and heading "#" anchors */
+:where(a) {
+  border-radius: var(--ql-r-xs);
+}
+
 /* Phones: no grey flash on tap (the rounded glass shapes make it look like a square patch) */
 html {
   -webkit-tap-highlight-color: transparent;
