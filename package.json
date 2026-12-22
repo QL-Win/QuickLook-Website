@@ -6,11 +6,18 @@
     "scripts": {
         "docs:dev": "vitepress dev docs",
         "docs:build": "vitepress build docs",
-        "docs:preview": "vitepress preview docs"
+        "docs:preview": "vitepress preview docs",
+        "lint": "eslint docs/.vitepress/theme docs/.vitepress/config.ts"
     },
     "devDependencies": {
+        "@eslint/js": "^10.0.1",
         "@tailwindcss/vite": "^4.3.5",
+        "eslint": "^10.17.0",
+        "eslint-plugin-vue": "^10.14.0",
+        "globals": "^17.15.1",
         "tailwindcss": "^4.3.5",
+        "typescript": "^6.0.3",
+        "typescript-eslint": "^8.77.0",
         "vitepress": "^1.6.4"
     },
     "dependencies": {
