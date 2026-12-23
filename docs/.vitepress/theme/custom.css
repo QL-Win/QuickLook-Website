@@ -1584,3 +1584,15 @@ h4,
 .dark {
   --ql-flow-3: color-mix(in srgb, var(--vp-c-brand-2) 45%, #fff);
 }
+
+/* Homepage artwork (the preview photo, app icons) is decoration, not something to grab.
+   pointer-events: none means it can't be dragged out and the browser's "Open image in new tab" /
+   "Save image as" right-click menu no longer targets it. It is a deterrent only: the file is
+   still reachable through dev tools or its URL. */
+.ql-home img,
+.site-footer img {
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+}

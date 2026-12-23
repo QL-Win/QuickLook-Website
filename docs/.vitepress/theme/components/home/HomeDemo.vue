@@ -38,10 +38,10 @@
         </div>
         <div class="win main">
           <div class="bar">
-            <img :src="withBase('/favicon.webp')" alt="" />mountain-lake.jpg
+            <img draggable="false" :src="withBase('/favicon.webp')" alt="" />mountain-lake.jpg
             <span class="tools"><em>Open with Photos</em><span>⛶</span><span>✕</span></span>
           </div>
-          <img class="photo" :src="withBase('/preview.webp')"
+          <img class="photo" draggable="false" :src="withBase('/preview.webp')"
             alt="QuickLook previewing a photo of mountains and a lake" />
         </div>
         <div class="win side s3" aria-hidden="true">

@@ -2,7 +2,7 @@
     <!-- A small floating glass pill. Shown on the home page only. -->
     <footer v-if="frontmatter.layout === 'home'" class="site-footer">
         <div class="pill">
-            <span class="brand"><img :src="withBase('/favicon.webp')" alt="" />QuickLook</span>
+            <span class="brand"><img draggable="false" :src="withBase('/favicon.webp')" alt="" />QuickLook</span>
             <span class="divider" aria-hidden="true" />
             <span class="credit">
                 © {{ year }} QL-Win<span class="by"> · Designed by

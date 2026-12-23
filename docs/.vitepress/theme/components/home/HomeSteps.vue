@@ -10,7 +10,7 @@
             <div><s />report.pdf</div>
           </div>
           <span v-else-if="i === 1" class="ql-key big">Space</span>
-          <img v-else :src="withBase('/preview.webp')" alt="" loading="lazy" />
+          <img v-else draggable="false" :src="withBase('/preview.webp')" alt="" loading="lazy" />
         </div>
         <h3>{{ step.title }}</h3>
         <p>{{ step.desc }}</p>
