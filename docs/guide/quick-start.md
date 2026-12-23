@@ -36,6 +36,8 @@ A Settings panel (custom hotkeys, theme and plugin management) is not available 
 
 ## What's Next?
 
-- [See all supported formats →](/features/file-support)
-- [Browse plugins →](/features/plugins)
-- [System Requirements →](/resources/requirements)
+<LearnMore :links="[
+  { text: 'See all supported formats', href: '/features/file-support', icon: 'file' },
+  { text: 'Browse plugins', href: '/features/plugins', icon: 'puzzle' },
+  { text: 'System Requirements', href: '/resources/requirements', icon: 'requirements' },
+]" />

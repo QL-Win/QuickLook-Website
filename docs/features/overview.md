@@ -14,6 +14,7 @@ QuickLook brings powerful file preview capabilities to Windows with an intuitive
 Press the spacebar to instantly preview files without opening them. QuickLook appears in milliseconds, making file browsing incredibly fast.
 
 **Key Benefits:**
+
 - Zero wait time — previews appear instantly
 - No application launching overhead
 - Minimal system resource usage
@@ -68,21 +69,23 @@ The community is actively working on new features. Check the [GitHub Discussions
 
 ## Feature Comparison
 
-| Feature | QuickLook | Windows Preview Pane |
-|---|---|---|
-| Instant popup preview | ✅ | ❌ |
-| Video playback | ✅ | ❌ |
-| Audio playback | ✅ | ❌ |
-| PDF multi-page | ✅ | Limited |
-| Code syntax highlight | ✅ | ❌ |
-| 3D model viewer | ✅ | ❌ |
-| Plugin ecosystem | ✅ | ❌ |
-| Full screen mode | ✅ | ❌ |
-| Open source | ✅ | ❌ |
-| Free | ✅ | ✅ |
+| Feature               | QuickLook | Windows Preview Pane |
+| --------------------- | --------- | -------------------- |
+| Instant popup preview | ✅        | ❌                   |
+| Video playback        | ✅        | ❌                   |
+| Audio playback        | ✅        | ❌                   |
+| PDF multi-page        | ✅        | Limited              |
+| Code syntax highlight | ✅        | ❌                   |
+| 3D model viewer       | ✅        | ❌                   |
+| Plugin ecosystem      | ✅        | ❌                   |
+| Full screen mode      | ✅        | ❌                   |
+| Open source           | ✅        | ❌                   |
+| Free                  | ✅        | ✅                   |
 
 ## Learn More
 
-- [Supported File Formats →](/features/file-support)
-- [Plugins →](/features/plugins)
-- [Keyboard Shortcuts →](/guide/quick-start#keyboard-controls)
+<LearnMore :links="[
+  { text: 'Supported File Formats', href: '/features/file-support', icon: 'file' },
+  { text: 'Plugins', href: '/features/plugins', icon: 'puzzle' },
+  { text: 'Keyboard Shortcuts', href: '/guide/quick-start#keyboard-controls', icon: 'keyboard' },
+]" />

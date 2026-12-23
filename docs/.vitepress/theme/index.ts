@@ -12,6 +12,7 @@ import ShortcutRow from './components/ShortcutRow.vue'
 import StatsBanner from './components/StatsBanner.vue'
 import HomeHero from './components/home/HomeHero.vue'
 import ChangelogViewer from './components/ChangelogViewer.vue'
+import LearnMore from './components/LearnMore.vue'
 
 export default {
   extends: DefaultTheme,
@@ -27,5 +28,6 @@ export default {
     app.component('StatsBanner', StatsBanner)
     app.component('HomeHero', HomeHero)
     app.component('ChangelogViewer', ChangelogViewer)
+    app.component('LearnMore', LearnMore)
   },
 }
