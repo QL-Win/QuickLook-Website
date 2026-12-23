@@ -55,7 +55,7 @@ Comprehensive support for virtually every file type you'll encounter.
 
 QuickLook's open plugin architecture lets the community extend preview support to any file type. Plugins install with a double-click and appear instantly.
 
-[Browse the Plugin Gallery →](/features/plugins)
+<LearnMore :links="[{ text: 'Browse the Plugin Gallery', href: '/features/plugins', icon: 'puzzle' }]" />
 
 ## Upcoming Features
 

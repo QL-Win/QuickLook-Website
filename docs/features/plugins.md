@@ -30,4 +30,13 @@ Plugin management via a Settings panel is not yet available. To remove a plugin,
 :::
 
 **Resources:**
-- [Available Plugins](https://github.com/QL-Win/QuickLook/wiki/Available-Plugins)
+
+<LearnMore :links="[{ text: 'Available Plugins', href: 'https://github.com/QL-Win/QuickLook/wiki/Available-Plugins', icon: 'book' }]" />
+
+## Learn More
+
+<LearnMore :links="[
+  { text: 'Supported File Formats', href: '/features/file-support', icon: 'file' },
+  { text: 'Installation', href: '/guide/installation', icon: 'download' },
+  { text: 'Troubleshooting', href: '/resources/troubleshooting', icon: 'help' },
+]" />

@@ -35,8 +35,16 @@ If your format isn't listed, you have two options:
 1. **Check the Plugin Gallery** — a community plugin may already exist
 2. **Build your own plugin** — QuickLook's plugin SDK makes it straightforward
 
-[Browse Plugins →](/features/plugins)
+<LearnMore :links="[{ text: 'Browse Plugins', href: '/features/plugins', icon: 'puzzle' }]" />
 
 ::: tip HEIC Support
 HEIC/HEIF images require the **HEIF Image Extensions** codec from the Microsoft Store. QuickLook handles the rendering once the codec is installed.
 :::
+
+## Learn More
+
+<LearnMore :links="[
+  { text: 'Plugins', href: '/features/plugins', icon: 'puzzle' },
+  { text: 'Keyboard Shortcuts', href: '/guide/quick-start#keyboard-controls', icon: 'keyboard' },
+  { text: 'Troubleshooting', href: '/resources/troubleshooting', icon: 'help' },
+]" />
