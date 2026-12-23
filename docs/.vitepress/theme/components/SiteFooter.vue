@@ -6,7 +6,8 @@
             <span class="divider" aria-hidden="true" />
             <span class="credit">
                 © {{ year }} QL-Win<span class="by"> · Designed by
-                    <a href="https://github.com/adnan-bhaldar" target="_blank" rel="noopener">Adnan Bhaldar</a></span>
+                    <a href="https://github.com/adnan-bhaldar" target="_blank" rel="noopener"
+                        data-text="Adnan Bhaldar">Adnan Bhaldar</a></span>
             </span>
             <span class="divider" aria-hidden="true" />
             <span class="licence">GPL-3.0</span>
@@ -14,7 +15,8 @@
         <!-- Phones only: the credit moves out of the pill so the pill stays on one line -->
         <p class="by-phone">
             Designed by
-            <a href="https://github.com/adnan-bhaldar" target="_blank" rel="noopener">Adnan Bhaldar</a>
+            <a href="https://github.com/adnan-bhaldar" target="_blank" rel="noopener" data-text="Adnan Bhaldar">Adnan
+                Bhaldar</a>
         </p>
     </footer>
 </template>
@@ -86,19 +88,82 @@ const year = new Date().getFullYear()
     display: none;
 }
 
+/* The "Designed by" name: no underline, a bold name that fades into a flowing gradient on hover.
+   A gradient can't be transitioned from a plain colour, so the gradient lives on a copy of the
+   text (::after, read from data-text) that fades in while the real text fades out.
+   Colours: --ql-flow-1/2/3 in custom.css. */
 .credit a,
 .by-phone a {
+    position: relative;
+    display: inline-block;
     color: var(--vp-c-text-1);
-    text-decoration: underline;
-    text-decoration-color: var(--ql-line);
-    text-underline-offset: 4px;
-    transition: color 0.2s, text-decoration-color 0.2s;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.45s ease;
 }
 
-.credit a:hover,
-.by-phone a:hover {
+.credit a::after,
+.by-phone a::after {
+    content: attr(data-text) / "";
+    /* the "/ ''" keeps screen readers from reading the name twice */
+    position: absolute;
+    left: 0;
+    top: 0;
+    white-space: nowrap;
+    pointer-events: none;
+    background: linear-gradient(90deg, var(--ql-flow-1), var(--ql-flow-2) 20%, var(--ql-flow-3) 45%, var(--ql-flow-2) 70%, var(--ql-flow-1)) 0 0 / 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 10px color-mix(in srgb, var(--ql-flow-2) 40%, transparent));
+    opacity: 0;
+    transition: opacity 0.45s ease;
+}
+
+/* Touch screens have no hover, so a tap just turns the name blue */
+.credit a:active,
+.by-phone a:active {
     color: var(--vp-c-brand-1);
-    text-decoration-color: currentColor;
+}
+
+@media (hover: hover) {
+
+    .credit a:hover,
+    .credit a:focus-visible,
+    .by-phone a:hover,
+    .by-phone a:focus-visible {
+        color: transparent;
+    }
+
+    .credit a:hover::after,
+    .credit a:focus-visible::after,
+    .by-phone a:hover::after,
+    .by-phone a:focus-visible::after {
+        opacity: 1;
+    }
+
+    /* Only move the colours when the visitor allows motion; otherwise it stays a still gradient.
+     The animation is paused (not removed) on mouse-out, so the gradient fades out where it was instead of snapping back. */
+    @media (prefers-reduced-motion: no-preference) {
+
+        .credit a::after,
+        .by-phone a::after {
+            animation: ql-flow 2.4s linear infinite paused;
+        }
+
+        .credit a:hover::after,
+        .credit a:focus-visible::after,
+        .by-phone a:hover::after,
+        .by-phone a:focus-visible::after {
+            animation-play-state: running;
+        }
+    }
+}
+
+@keyframes ql-flow {
+    to {
+        background-position: -200% 0;
+    }
 }
 
 /* Phones: one slim pill on a single line, with the credit as a small line underneath */
