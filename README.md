@@ -100,6 +100,6 @@ Contributions are welcome! Read **[CONTRIBUTING.md](CONTRIBUTING.md)** first, th
 
 | Type               | Link                                                                                                                 |
 | ------------------ | -------------------------------------------------------------------------------------------------------------------- |
-| 🐛 Bug report      | [Report a bug](https://github.com/adnan-bhaldar/QuickLook-Website/issues/new?template=bug_report.md)                 |
-| 💡 Feature request | [Request a feature](https://github.com/adnan-bhaldar/QuickLook-Website/issues/new?template=feature_request.md)       |
-| 🎨 UI improvement  | [Suggest a UI improvement](https://github.com/adnan-bhaldar/QuickLook-Website/issues/new?template=ui_improvement.md) |
+| 🐛 Bug report      | [Report a bug](https://github.com/QL-Win/QuickLook-Website/issues/new?template=bug_report.md)                 |
+| 💡 Feature request | [Request a feature](https://github.com/QL-Win/QuickLook-Website/issues/new?template=feature_request.md)       |
+| 🎨 UI improvement  | [Suggest a UI improvement](https://github.com/QL-Win/QuickLook-Website/issues/new?template=ui_improvement.md) |

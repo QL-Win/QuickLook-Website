@@ -113,9 +113,9 @@ Use the appropriate template when opening an issue:
 
 | Type               | Template                                                                                                        |
 | ------------------ | --------------------------------------------------------------------------------------------------------------- |
-| 🐛 Bug report      | [bug_report.md](https://github.com/adnan-bhaldar/QuickLook-Website/issues/new?template=bug_report.md)           |
-| 💡 Feature request | [feature_request.md](https://github.com/adnan-bhaldar/QuickLook-Website/issues/new?template=feature_request.md) |
-| 🎨 UI improvement  | [ui_improvement.md](https://github.com/adnan-bhaldar/QuickLook-Website/issues/new?template=ui_improvement.md)   |
+| 🐛 Bug report      | [bug_report.md](https://github.com/QL-Win/QuickLook-Website/issues/new?template=bug_report.md)           |
+| 💡 Feature request | [feature_request.md](https://github.com/QL-Win/QuickLook-Website/issues/new?template=feature_request.md) |
+| 🎨 UI improvement  | [ui_improvement.md](https://github.com/QL-Win/QuickLook-Website/issues/new?template=ui_improvement.md)   |
 
 ---
 

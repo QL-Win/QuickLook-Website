@@ -136,7 +136,7 @@ export default defineConfig({
     ],
 
     socialLinks: [
-      { icon: 'github', link: 'https://github.com/adnan-bhaldar/QuickLook-Website' },
+      { icon: 'github', link: 'https://github.com/QL-Win/QuickLook-Website' },
     ],
 
     footer: {
@@ -145,7 +145,7 @@ export default defineConfig({
     },
 
     // editLink: {
-    //   pattern: 'https://github.com/adnan-bhaldar/QuickLook-Website/edit/main/docs/:path',
+    //   pattern: 'https://github.com/QL-Win/QuickLook-Website/edit/main/docs/:path',
     //   text: 'Edit this page on GitHub',
     // },
 
