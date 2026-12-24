@@ -307,12 +307,6 @@ html.ql-scrolled .VPNav .VPNavBar:not(.has-sidebar) .wrapper>.container {
   }
 }
 
-.VPNavBar .VPMenu {
-  background: var(--vp-c-bg-elv);
-  border-radius: var(--ql-r-lg);
-  box-shadow: var(--ql-shadow);
-}
-
 /* ── Ambient glow: starts behind the header, no hard edges ── */
 .Layout {
   position: relative;
@@ -1595,4 +1589,99 @@ h4,
   user-select: none;
   -webkit-user-select: none;
   -webkit-user-drag: none;
+}
+
+
+/* GitHub dropdown (nav): solid panel, bold titles with a short description, brand fade + arrow on hover.
+   The descriptions are matched by each link's address, so config.ts stays untouched; if the nav links change, update the four
+   rows at the end of this block. The arrow is a mask that replaces VitePress's own external-link icon. */
+.VPNavBar .VPMenu {
+  padding: 6px;
+  min-width: 214px;
+  border-radius: 16px;
+  background: var(--vp-c-bg-elv);
+  box-shadow: inset 0 0 0 1px var(--ql-line), 0 28px 56px -18px rgba(0, 10, 40, 0.6);
+}
+
+.VPNavBar .VPMenu .items {
+  padding: 0;
+}
+
+.VPNavBar .VPMenu .VPMenuLink a.link {
+  display: flex;
+  align-items: center;
+  padding: 8px 14px;
+  border-radius: 11px;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.25;
+  white-space: nowrap;
+  color: var(--vp-c-text-1);
+  transition: background 0.3s, color 0.3s;
+}
+
+.VPNavBar .VPMenu .VPMenuLink a.link span {
+  display: block;
+  flex: 1;
+}
+
+.VPNavBar .VPMenu .VPMenuLink a.link span::after {
+  display: block;
+  margin-top: 1px;
+  font-size: 11.5px;
+  font-weight: 400;
+  color: var(--vp-c-text-2);
+}
+
+.VPNavBar .VPMenu .VPMenuLink a.link::after {
+  content: "";
+  display: block;
+  flex: none;
+  width: 12px;
+  height: 12px;
+  margin: 0 0 0 auto;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272.4%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M7%2017L17%207M8%207h9v9%27%2F%3E%3C%2Fsvg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272.4%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M7%2017L17%207M8%207h9v9%27%2F%3E%3C%2Fsvg%3E") center / contain no-repeat;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+
+.VPNavBar .VPMenu .VPMenuLink a.link:hover,
+.VPNavBar .VPMenu .VPMenuLink a.link:focus-visible {
+  background: linear-gradient(90deg, var(--vp-c-brand-soft), transparent 90%);
+  color: var(--vp-c-brand-1);
+}
+
+.VPNavBar .VPMenu .VPMenuLink a.link:hover::after,
+.VPNavBar .VPMenu .VPMenuLink a.link:focus-visible::after {
+  opacity: 0.9;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .VPNavBar .VPMenu .VPMenuLink a.link::after {
+    transform: translate(-5px, 5px);
+    transition: opacity 0.25s, transform 0.4s var(--ql-spring);
+  }
+
+  .VPNavBar .VPMenu .VPMenuLink a.link:hover::after,
+  .VPNavBar .VPMenu .VPMenuLink a.link:focus-visible::after {
+    transform: none;
+  }
+}
+
+.VPNavBar .VPMenu .VPMenuLink a[href$="/QuickLook"] span::after {
+  content: "Source code";
+}
+
+.VPNavBar .VPMenu .VPMenuLink a[href$="/releases"] span::after {
+  content: "Download builds";
+}
+
+.VPNavBar .VPMenu .VPMenuLink a[href$="/issues"] span::after {
+  content: "Report a bug";
+}
+
+.VPNavBar .VPMenu .VPMenuLink a[href$="/discussions"] span::after {
+  content: "Ask and share ideas";
 }
