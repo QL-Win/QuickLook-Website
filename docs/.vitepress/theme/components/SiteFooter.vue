@@ -1,31 +1,54 @@
 <template>
-    <!-- A small floating glass pill. Shown on the home page only. -->
+    <!-- A small floating glass pill. Shown on the home page only. The text comes from `footer` in config.ts. -->
     <footer v-if="frontmatter.layout === 'home'" class="site-footer">
         <div class="pill">
             <span class="brand"><img draggable="false" :src="withBase('/favicon.webp')" alt="" />QuickLook</span>
             <span class="divider" aria-hidden="true" />
             <span class="credit">
-                © {{ year }} QL-Win<span class="by"> · Designed by
-                    <a href="https://github.com/adnan-bhaldar" target="_blank" rel="noopener"
-                        data-text="Adnan Bhaldar">Adnan Bhaldar</a></span>
+                {{ credit.owner }}<span v-if="credit.by" class="by"> · {{ credit.by }}
+                    <a v-if="credit.link" :href="credit.link.href" target="_blank" rel="noopener"
+                        :data-text="credit.link.text">{{ credit.link.text }}</a></span>
             </span>
             <span class="divider" aria-hidden="true" />
-            <span class="licence">GPL-3.0</span>
+            <span class="licence">{{ licence }}</span>
         </div>
         <!-- Phones only: the credit moves out of the pill so the pill stays on one line -->
-        <p class="by-phone">
-            Designed by
-            <a href="https://github.com/adnan-bhaldar" target="_blank" rel="noopener" data-text="Adnan Bhaldar">Adnan
-                Bhaldar</a>
+        <p v-if="credit.link" class="by-phone">
+            {{ credit.by }}
+            <a :href="credit.link.href" target="_blank" rel="noopener" :data-text="credit.link.text">{{ credit.link.text
+                }}</a>
         </p>
     </footer>
 </template>
 
 <script setup lang="ts">
+import { computed } from 'vue'
 import { useData, withBase } from 'vitepress'
 
-const { frontmatter } = useData()
-const year = new Date().getFullYear()
+const { frontmatter, theme } = useData()
+
+// One source of truth: `footer.message` and `footer.copyright` in config.ts.
+// The copyright is a small HTML string ("© 2026 QL-Win · Designed by <a href="…">Name</a>"),
+// so it is split into plain text parts here and the link is rebuilt as a real <a> (no v-html needed).
+const strip = (html: string) => html.replace(/<[^>]*>/g, '').trim()
+
+const credit = computed(() => {
+    const raw: string = theme.value.footer?.copyright ?? ''
+    const m = raw.match(/^(.*?)<a\s[^>]*href="([^"]+)"[^>]*>(.*?)<\/a>/s)
+    const text = strip(m ? m[1] : raw)
+    const [owner, by] = text.split('·').map((part) => part.trim())
+    return {
+        owner,
+        by: by ?? '',
+        link: m ? { href: m[2], text: strip(m[3]) } : null,
+    }
+})
+
+// "Released under the GPL-3.0 License." -> "GPL-3.0" (falls back to the whole message)
+const licence = computed(() => {
+    const msg: string = theme.value.footer?.message ?? ''
+    return msg.match(/[A-Za-z]+-\d+(?:\.\d+)?/)?.[0] ?? msg
+})
 </script>
 
 <style scoped>
