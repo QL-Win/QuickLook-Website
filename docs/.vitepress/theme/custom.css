@@ -445,8 +445,39 @@ html.ql-scrolled .VPNav .VPNavBar:not(.has-sidebar) .wrapper>.container {
   text-decoration: underline;
 }
 
+/* Inline code in text: a light brand pill. Tables use the stronger pill below. */
 .vp-doc :not(pre)>code {
-  box-shadow: inset 0 0 0 1px var(--ql-line);
+  font-family: var(--vp-font-family-base);
+  font-weight: 600;
+  font-size: 0.88em;
+  letter-spacing: 0.015em;
+  padding: 2px 9px;
+  border-radius: 14px;
+  color: var(--vp-c-brand-1);
+  display: inline-block;
+  line-height: 1.5;
+  /* long commands wrap inside one rounded box */
+  background: color-mix(in srgb, var(--vp-c-brand-1) 9%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--vp-c-brand-1) 26%, transparent);
+}
+
+/* Inline code inside any table (extensions, commands): small brand pills */
+.vp-doc td code {
+  font-family: var(--vp-font-family-base);
+  font-weight: 600;
+  font-size: 12.5px;
+  letter-spacing: 0.02em;
+  padding: 4px 11px;
+  border-radius: 14px;
+  color: var(--vp-c-brand-1);
+  /* Long commands wrap inside one rounded box on phones instead of splitting into two pills */
+  display: inline-block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+  vertical-align: middle;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--vp-c-brand-1) 16%, transparent), color-mix(in srgb, var(--vp-c-brand-1) 7%, transparent));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--vp-c-brand-1) 38%, transparent), 0 3px 10px -4px color-mix(in srgb, var(--vp-c-brand-1) 55%, transparent);
 }
 
 .vp-doc blockquote {

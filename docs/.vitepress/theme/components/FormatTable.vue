@@ -142,20 +142,57 @@ body .fmt-card.fmt-card:hover {
   border-top: 1px solid var(--ql-line);
 }
 
+/* Extension chips: slightly raised (soft gradient, 1px top highlight). On card hover they light up
+   brand blue one after another; the delay is only on hover-in, so they fade out together. */
 .vp-doc .fmt-exts code {
   font-size: 11.5px;
   padding: 3px 9px;
   border-radius: var(--ql-r-xs);
   color: var(--vp-c-text-2);
-  background: var(--ql-chip);
-  box-shadow: inset 0 0 0 1px var(--ql-line);
+  background: linear-gradient(180deg, color-mix(in srgb, #fff 6%, transparent), color-mix(in srgb, var(--vp-c-brand-1) 4%, transparent)), var(--ql-chip);
+  box-shadow: inset 0 0 0 1px var(--ql-line), inset 0 1px 0 var(--ql-edge), 0 1px 2px rgba(10, 30, 70, 0.1);
   transition: color 0.3s, box-shadow 0.3s;
 }
 
 .fmt-card:hover .fmt-exts code {
-  color: var(--vp-c-text-1);
+  color: var(--vp-c-brand-1);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--vp-c-brand-1) 45%, transparent), inset 0 1px 0 var(--ql-edge), 0 1px 2px rgba(10, 30, 70, 0.1);
+  transition-delay: calc(var(--n, 0) * 35ms);
 }
 
+.fmt-exts code:nth-child(1) {
+  --n: 0;
+}
+
+.fmt-exts code:nth-child(2) {
+  --n: 1;
+}
+
+.fmt-exts code:nth-child(3) {
+  --n: 2;
+}
+
+.fmt-exts code:nth-child(4) {
+  --n: 3;
+}
+
+.fmt-exts code:nth-child(5) {
+  --n: 4;
+}
+
+.fmt-exts code:nth-child(6) {
+  --n: 5;
+}
+
+.fmt-exts code:nth-child(7) {
+  --n: 6;
+}
+
+.fmt-exts code:nth-child(n+8) {
+  --n: 7;
+}
+
+/* "+24": a soft brand-tinted chip, so it reads as "more" and not as another file type */
 .fmt-more {
   display: inline-flex;
   align-items: center;
@@ -164,6 +201,8 @@ body .fmt-card.fmt-card:hover {
   padding: 3px 9px;
   border-radius: var(--ql-r-xs);
   color: var(--ql-link);
+  background: var(--vp-c-brand-soft);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--vp-c-brand-1) 22%, transparent);
 }
 
 @media (prefers-reduced-motion: reduce) {
