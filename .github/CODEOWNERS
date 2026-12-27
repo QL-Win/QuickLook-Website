@@ -1,2 +1,3 @@
-# Default owner for every file in the repo
+# Every change needs a code owner's approval before it reaches main
+# (enforced by the "Protect Main" ruleset).
 * @adnan-bhaldar @emako
