@@ -1,9 +1,9 @@
 # Temporary preview for the redesign. Delete once Cloudflare Pages is live.
+# Runs only when started by hand: Actions tab -> "Preview on GitHub Pages" -> Run workflow
+# (choose the Feat/Redesign branch).
 name: Preview on GitHub Pages
 
 on:
-  push:
-    branches: [Feat/Redesign]
   workflow_dispatch:
 
 permissions:
