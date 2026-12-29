@@ -40,6 +40,8 @@ QuickLook is built for anyone who browses files regularly:
 
 ## Next Steps
 
-- [Install QuickLook →](/guide/installation)
-- [Explore Features →](/features/overview)
-- [Browse Plugins →](/features/plugins)
+<LearnMore :links="[
+  { text: 'Install QuickLook', href: '/guide/installation', icon: 'download' },
+  { text: 'Explore Features', href: '/features/overview', icon: 'features' },
+  { text: 'Browse Plugins', href: '/features/plugins', icon: 'puzzle' },
+]" />

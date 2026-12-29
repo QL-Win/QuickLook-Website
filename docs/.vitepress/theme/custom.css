@@ -1,645 +1,1718 @@
-/* ============================================================
-   QuickLook – VitePress Custom Theme
-   Cobalt blue palette matched to the QuickLook logo
-   Tailwind CSS v4 – imported via @import
-   ============================================================ */
-
+/* QuickLook theme. Colours come from the logo:
+   blue #0063AF, steel #93A6C9, off-white #F8F8F8. */
 @import "tailwindcss";
 
-/* ── Google Fonts are loaded via head[] in config.ts ───────── */
-
-/* ── CSS Variables ─────────────────────────────────────────── */
+/* ── 1. Design tokens (light, then dark) ─────────────────── */
 :root {
-  /* Brand */
-  --vp-c-brand-1: #2563eb;
-  --vp-c-brand-2: #3b82f6;
-  --vp-c-brand-3: #60a5fa;
-  --vp-c-brand-soft: rgba(37, 99, 235, 0.12);
+  --vp-c-brand-1: #0063af;
+  --vp-c-brand-2: #0b7bd0;
+  --vp-c-brand-3: #0063af;
+  --vp-c-brand-soft: rgba(0, 99, 175, 0.12);
 
-  /* Fonts */
-  --vp-font-family-base: 'Sora', sans-serif;
-  --vp-font-family-mono: 'JetBrains Mono', monospace;
+  --vp-font-family-base: "Geist", system-ui, sans-serif;
+  --vp-font-family-mono: "JetBrains Mono", ui-monospace, monospace;
 
-  /* Background */
-  --vp-c-bg: #f0f5ff;
-  --vp-c-bg-soft: #e8effd;
-  --vp-c-bg-mute: #dce8fb;
-  --vp-c-bg-alt: #f5f8ff;
+  --vp-c-bg: #f5f6f9;
+  --vp-c-bg-alt: #eef1f6;
+  --vp-c-bg-soft: #eef1f7;
+  --vp-c-bg-elv: #ffffff;
+  --vp-c-text-1: #07101f;
+  --vp-c-text-2: #4a5772;
+  --vp-c-text-3: #6a7792;
+  --vp-c-divider: rgba(20, 50, 100, 0.1);
+  --vp-c-border: rgba(20, 50, 100, 0.14);
+  --vp-c-gutter: rgba(20, 50, 100, 0.09);
 
-  /* Text */
-  --vp-c-text-1: #0f172a;
-  --vp-c-text-2: #334155;
-  --vp-c-text-3: #64748b;
+  --vp-code-bg: rgba(0, 99, 175, 0.08);
+  --vp-code-color: #004f8d;
+  --vp-code-block-bg: #030a14;
+  --vp-nav-height: 76px;
+  --vp-nav-bg-color: rgba(255, 255, 255, 0.72);
+  --vp-sidebar-bg-color: #ffffff;
 
-  /* Borders */
-  --vp-c-divider: rgba(37, 99, 235, 0.13);
-  --vp-c-border: rgba(37, 99, 235, 0.16);
-  --vp-c-gutter: #e2ecff;
-
-  /* Nav */
-  --vp-nav-bg-color: rgba(240, 245, 255, 0.82);
-
-  /* Sidebar */
-  --vp-sidebar-bg-color: rgba(240, 245, 255, 0.88);
-
-  /* Buttons */
-  --vp-button-brand-bg: #2563eb;
-  --vp-button-brand-hover-bg: #1d4ed8;
-  --vp-button-brand-active-bg: #1e40af;
-  --vp-button-brand-border: transparent;
-  --vp-button-brand-text: #ffffff;
-
-  /* Home hero */
-  --vp-home-hero-name-color: transparent;
-  --vp-home-hero-name-background: linear-gradient(135deg, #1d4ed8, #3b82f6, #60a5fa);
-  --vp-home-hero-image-background-image: radial-gradient(ellipse 55% 50% at 50% 50%, rgba(37, 99, 235, 0.22) 0%, transparent 80%);
-  --vp-home-hero-image-filter: blur(44px);
-
-  /* Code */
-  --vp-code-block-bg: #1e293b;
-  --vp-code-bg: rgba(37, 99, 235, 0.08);
-  --vp-code-color: #2563eb;
-
-  /* Local glass vars */
-  --ql-glass-bg: rgba(255, 255, 255, 0.70);
-  --ql-glass-border: rgba(255, 255, 255, 0.58);
-  --ql-glass-shadow: 0 8px 32px rgba(30, 64, 175, 0.10);
+  --ql-link: #0063af;
+  --ql-nav-solid: rgba(255, 255, 255, 0.86);
+  --ql-highlight: rgba(255, 255, 255, 0.9);
+  --ql-hover: rgba(20, 50, 100, 0.06);
+  --ql-spot: rgba(0, 99, 175, 0.09);
+  --ql-card: linear-gradient(180deg, #ffffff, #fbfcfe);
+  --ql-glass: rgba(255, 255, 255, 0.72);
+  --ql-edge: rgba(255, 255, 255, 0.95);
+  --ql-line: rgba(20, 50, 100, 0.09);
+  --ql-chip: #ffffff;
+  --ql-glow: rgba(0, 99, 175, 0.2);
+  --ql-title: linear-gradient(180deg, #07101f 40%, #23416b);
+  --ql-key: linear-gradient(180deg, #ffffff, #e9edf4);
+  --ql-shadow: 0 40px 80px -35px rgba(15, 50, 100, 0.38), 0 0 0 1px rgba(20, 50, 100, 0.07);
+  /* One radius scale. Use these, not loose pixel values. Inner shapes use the outer radius minus the padding
+     between them (e.g. a 28px panel with 14px padding holds 14px items). */
+  --ql-r-xs: 6px;
+  /* tiny tags, key caps, small rows */
+  --ql-r-sm: 10px;
+  /* small buttons and icons, search items */
+  --ql-r-md: 14px;
+  /* inputs, medium icons, code boxes, list rows */
+  --ql-r-lg: 20px;
+  /* cards and panels */
+  --ql-r-xl: 28px;
+  /* big panels, search box, call-to-action */
+  --ql-r-pill: 999px;
+  /* pills and round-ended buttons */
+  --ql-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ql-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
 }
 
 .dark {
-  --vp-c-bg: #0d1117;
-  --vp-c-bg-soft: #161b22;
-  --vp-c-bg-mute: #1c2333;
-  --vp-c-bg-alt: #111827;
+  --vp-c-brand-1: #3d9be6;
+  --vp-c-brand-2: #62b0ee;
+  --vp-c-brand-3: #0063af;
+  --vp-c-brand-soft: rgba(0, 99, 175, 0.26);
 
-  --vp-c-text-1: #e2e8f0;
-  --vp-c-text-2: #94a3b8;
-  --vp-c-text-3: #64748b;
+  --vp-c-bg: #02060d;
+  --vp-c-bg-alt: #060d18;
+  --vp-c-bg-soft: #0b1524;
+  --vp-c-bg-elv: #0c1626;
+  --vp-c-text-1: #f5f8fc;
+  --vp-c-text-2: #93a3bc;
+  --vp-c-text-3: #7c8ca8;
+  --vp-c-divider: rgba(160, 190, 235, 0.13);
+  --vp-c-border: rgba(160, 190, 235, 0.17);
+  --vp-c-gutter: rgba(160, 190, 235, 0.1);
 
-  --vp-c-divider: rgba(59, 130, 246, 0.15);
-  --vp-c-border: rgba(59, 130, 246, 0.18);
-  --vp-c-gutter: #0d1117;
+  --vp-code-bg: rgba(147, 166, 201, 0.12);
+  --vp-code-color: #e3edf9;
+  --vp-nav-bg-color: rgba(17, 28, 46, 0.68);
 
-  --vp-nav-bg-color: rgba(13, 17, 23, 0.88);
-  --vp-sidebar-bg-color: rgba(13, 17, 23, 0.92);
-
-  --vp-code-bg: rgba(59, 130, 246, 0.10);
-  --vp-code-color: #60a5fa;
-
-  --ql-glass-bg: rgba(15, 23, 42, 0.64);
-  --ql-glass-border: rgba(255, 255, 255, 0.07);
-  --ql-glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.42);
+  --ql-link: #3d9be6;
+  --ql-nav-solid: rgba(11, 20, 35, 0.86);
+  --ql-highlight: rgba(190, 215, 255, 0.1);
+  --ql-hover: rgba(160, 190, 235, 0.09);
+  --ql-spot: rgba(61, 155, 230, 0.14);
+  --ql-card: linear-gradient(180deg, rgba(24, 40, 66, 0.55), rgba(8, 15, 27, 0.7));
+  --ql-glass: rgba(17, 28, 46, 0.66);
+  --ql-edge: rgba(190, 215, 255, 0.17);
+  --ql-line: rgba(160, 190, 235, 0.13);
+  --ql-chip: rgba(147, 166, 201, 0.09);
+  --ql-glow: rgba(0, 99, 175, 0.5);
+  --ql-title: linear-gradient(180deg, #ffffff 35%, #93a6c9);
+  --ql-key: linear-gradient(180deg, #1d2b43, #0e1829);
+  --ql-shadow: 0 50px 100px -30px rgba(0, 0, 0, 0.85);
 }
 
-/* ── Base ───────────────────────────────────────────────────── */
 body {
-  font-family: 'Sora', sans-serif !important;
-  background: var(--vp-c-bg);
-  transition: background-color 0.35s ease, color 0.35s ease;
+  -webkit-font-smoothing: antialiased;
 }
 
-/* Subtle noise texture */
-body::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+/* ── 2. Floating glass header ────────────────────────────── */
+/* !important beats VitePress's own scoped rule that paints a full-width bar on scroll */
+.VPNav .VPNavBar {
+  background: transparent !important;
+  height: var(--vp-nav-height);
+  padding: 14px 16px 0;
+  border: 0;
   pointer-events: none;
-  z-index: 10;
 }
 
-/* ── Nav glass ──────────────────────────────────────────────── */
-.VPNav {
-  backdrop-filter: blur(20px) saturate(160%) !important;
-  -webkit-backdrop-filter: blur(20px) saturate(160%) !important;
-  background: var(--vp-nav-bg-color) !important;
-  border-bottom: 2px solid var(--vp-c-border) !important;
+.VPNav .VPNavBar .wrapper {
+  padding: 0;
 }
 
-/* ── Sidebar glass ──────────────────────────────────────────── */
-.VPSidebar {
-  backdrop-filter: blur(16px) saturate(140%) !important;
-  -webkit-backdrop-filter: blur(16px) saturate(140%) !important;
-  background: var(--vp-sidebar-bg-color) !important;
-  border-right: 1px solid var(--vp-c-border) !important;
+.VPNav .VPNavBar .wrapper>.container {
+  position: relative;
+  pointer-events: auto;
+  max-width: 1180px;
+  height: 60px;
+  padding: 0 16px;
+  border-radius: var(--ql-r-pill);
+  background: var(--vp-nav-bg-color);
+  --ql-blur: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: var(--ql-blur);
+  backdrop-filter: var(--ql-blur);
+  box-shadow: inset 0 0 0 1px var(--ql-line), inset 0 1px 0 var(--ql-highlight), 0 8px 24px -18px rgba(0, 10, 30, 0.5);
+  transition: max-width 0.55s var(--ql-ease), box-shadow 0.4s var(--ql-ease), background-color 0.4s var(--ql-ease), translate 0.45s var(--ql-ease);
 }
 
-/* Sidebar section headers */
-.VPSidebarItem.level-0>.item>.text {
-  font-weight: 700 !important;
-  font-size: 0.78rem !important;
-  letter-spacing: 0.04em !important;
-  text-transform: uppercase !important;
-  color: var(--vp-c-text-3) !important;
+.VPNav .VPNavBar.has-sidebar .wrapper>.container {
+  max-width: 1376px;
 }
 
-/* Sidebar active link */
-.VPSidebarItem.is-active>.item>.link>.text {
-  color: var(--vp-c-brand-1) !important;
-  font-weight: 600 !important;
+html.ql-scrolled .VPNav .VPNavBar .wrapper>.container {
+  background: var(--ql-nav-solid);
+  translate: 0 -4px;
+  box-shadow: inset 0 0 0 1px var(--ql-line), inset 0 1px 0 var(--ql-highlight), 0 22px 44px -20px rgba(0, 8, 26, 0.55);
 }
 
-.VPSidebarItem .item .link {
-  transition: color 0.2s ease !important;
+html.ql-scrolled .VPNav .VPNavBar:not(.has-sidebar) .wrapper>.container {
+  max-width: 1040px;
 }
 
-.VPSidebarItem .item .link:hover .text {
-  color: var(--vp-c-brand-2) !important;
+.VPNav .VPNavBar .title {
+  height: 60px;
 }
 
-/* ── Local navigation (On this page) ───────────────────────── */
-.VPDocAsideOutline .title {
-  font-weight: 700 !important;
-  font-size: 0.78rem !important;
-  letter-spacing: 0.04em !important;
-  text-transform: uppercase !important;
-  color: var(--vp-c-text-3) !important;
+.VPNav .VPNavBar.has-sidebar .title {
+  position: static;
+  width: auto;
+  padding: 0;
 }
 
-/* ── Content typography ─────────────────────────────────────── */
-.vp-doc {
-  font-family: 'Sora', sans-serif !important;
+.VPNav .VPNavBar.has-sidebar .content {
+  padding: 0;
 }
 
-.vp-doc a {
-  text-decoration: none !important;
+.VPNav .VPNavBar .content-body {
+  height: 60px;
+  background: transparent !important;
 }
 
-.vp-doc h1,
-.vp-doc h2,
-.vp-doc h3,
-.vp-doc h4 {
-  font-family: 'Sora', sans-serif !important;
-  font-weight: 700 !important;
+.VPNav .VPNavBar .divider {
+  display: none;
+}
+
+.VPNav .VPNavBarTitle .title {
+  border: 0;
+  height: 60px;
+  font-size: 16px;
+  letter-spacing: -0.01em;
+}
+
+.VPNav .VPNavBarTitle .logo {
+  height: 30px;
+  width: 30px;
+  border-radius: var(--ql-r-sm);
+  transition: rotate 0.45s var(--ql-spring), scale 0.45s var(--ql-spring);
+}
+
+.VPNav .VPNavBarTitle .title:hover .logo {
+  rotate: -8deg;
+  scale: 1.08;
+}
+
+.VPNav .VPNavBarHamburger {
+  height: 60px;
+  align-items: center;
+  justify-content: center;
+}
+
+.VPNav .VPNavBarMenuLink,
+.VPNav .VPNavBarMenuGroup>.button {
+  height: 34px;
+  margin: 0 2px;
+  padding: 0 14px;
+  border-radius: var(--ql-r-pill);
+  line-height: 34px;
+  transition: background-color 0.3s var(--ql-ease), color 0.3s var(--ql-ease);
+}
+
+.VPNav .VPNavBarMenuGroup {
+  display: flex;
+  align-items: center;
+}
+
+.VPNav .VPNavBarMenuGroup>.button .text {
+  line-height: 34px;
+  padding: 0;
+}
+
+.VPNav .VPNavBarMenuLink:hover,
+.VPNav .VPNavBarMenuGroup>.button:hover {
+  background: var(--ql-hover);
+}
+
+.VPNav .VPNavBarMenuLink.active {
+  background: var(--vp-c-brand-soft);
+  color: var(--vp-c-text-1);
+}
+
+/* Sliding pill: useNavPill.ts measures the active link and sets --pill-x / --pill-w on the menu.
+   Once it is on, the pill draws the highlight, so the active link itself goes transparent.
+   Without JavaScript none of this applies and the old per-link highlight stays. */
+.VPNav .VPNavBarMenu {
+  position: relative;
+}
+
+.VPNav .VPNavBarMenu>* {
+  position: relative;
+}
+
+.VPNav .VPNavBarMenu::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  height: 34px;
+  width: var(--pill-w, 0);
+  margin: -17px 0 0;
+  transform: translateX(var(--pill-x, 0px));
+  border-radius: var(--ql-r-pill);
+  background: var(--vp-c-brand-soft);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.VPNav .VPNavBarMenu.ql-pill-on::before {
+  opacity: 1;
+}
+
+.VPNav .VPNavBarMenu.ql-pill-on .VPNavBarMenuLink.active,
+.VPNav .VPNavBarMenu.ql-pill-on .VPNavBarMenuGroup.active>.button {
+  background: transparent;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .VPNav .VPNavBarMenu.ql-pill-anim::before {
+    transition: transform 0.5s var(--ql-spring), width 0.5s var(--ql-spring), opacity 0.3s ease;
+  }
+}
+
+@media (min-width: 768px) {
+
+  /* Search sits next to the logo; the links are pushed to the right */
+  .VPNav .content-body>.VPNavBarSearch {
+    order: 1;
+    flex-grow: 0;
+    padding: 0;
+    margin: 0 0 0 16px;
+  }
+
+  .VPNav .content-body>.VPNavBarMenu {
+    order: 2;
+    margin: 0 8px 0 auto;
+  }
+
+  .VPNav .content-body>.VPNavBarAppearance {
+    order: 3;
+  }
+
+  .VPNav .content-body>.VPNavBarSocialLinks {
+    order: 4;
+  }
+
+  .VPNav .content-body>.VPNavBarExtra {
+    order: 5;
+  }
+}
+
+.VPNavBarSearch .DocSearch-Button {
+  height: 36px;
+  padding: 0 8px 0 14px;
+  border-radius: var(--ql-r-pill);
+  background: var(--ql-chip);
+  box-shadow: inset 0 0 0 1px var(--ql-line);
+}
+
+@media (max-width: 767px) {
+  .VPNavBarSearch .DocSearch-Button {
+    padding: 0;
+  }
+}
+
+/* ── Ambient glow: starts behind the header, no hard edges ── */
+.Layout {
+  position: relative;
+  isolation: isolate;
+}
+
+.Layout::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1100px;
+  pointer-events: none;
+  background:
+    radial-gradient(55% 62% at 50% 0%, color-mix(in srgb, var(--ql-glow) 75%, transparent), color-mix(in srgb, var(--ql-glow) 30%, transparent) 45%, transparent 100%),
+    radial-gradient(34% 30% at 50% 66%, color-mix(in srgb, var(--ql-glow) 80%, transparent), color-mix(in srgb, var(--ql-glow) 25%, transparent) 55%, transparent 100%);
+  animation: ql-glow-in 2s ease both;
+}
+
+@keyframes ql-glow-in {
+  from {
+    opacity: 0;
+  }
+}
+
+::selection {
+  background: rgba(0, 99, 175, 0.35);
+}
+
+/* ── 3. Sidebar and "On this page" ───────────────────────── */
+.VPSidebar .VPSidebarItem.level-0>.item>.text {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--vp-c-text-1);
+}
+
+.VPSidebar .VPSidebarItem.level-1>.item {
+  position: relative;
+  border-radius: var(--ql-r-sm);
+  padding: 0 12px;
+  margin: 1px -12px;
+  transition: background-color 0.3s var(--ql-ease), box-shadow 0.3s var(--ql-ease);
+}
+
+.VPSidebar .VPSidebarItem.level-1>.item:hover {
+  background: var(--ql-chip);
+}
+
+.VPSidebar .VPSidebarItem.level-1.is-active>.item {
+  background: linear-gradient(90deg, var(--vp-c-brand-soft), transparent);
+  box-shadow: inset 2px 0 var(--vp-c-brand-1);
+}
+
+.VPSidebar .VPSidebarItem.level-1.is-active>.item .text {
+  color: var(--vp-c-text-1);
+}
+
+.VPSidebar .VPSidebarItem .indicator {
+  display: none;
+}
+
+.VPSidebar .VPSidebarItem.level-0+.level-0,
+.VPSidebar .group+.group {
+  border-top: 0;
+}
+
+/* Solid drawer on phones; see-through column on desktop */
+.dark {
+  --vp-sidebar-bg-color: #0c1626;
+}
+
+@media (min-width: 960px) {
+
+  :root,
+  .dark {
+    --vp-sidebar-bg-color: transparent;
+  }
+}
+
+/* ── 4. Documentation pages ──────────────────────────────── */
+@media (min-width: 1280px) {
+  .VPDoc.has-aside .content-container {
+    max-width: 780px !important;
+  }
 }
 
 .vp-doc h1 {
-  font-size: 2rem !important;
-  font-weight: 800 !important;
+  font-size: clamp(2.1rem, 5vw, 3.1rem);
+  line-height: 1.12;
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  background: var(--ql-title);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-bottom: 6px;
+}
+
+.vp-doc h1 .header-anchor {
+  display: none;
 }
 
 .vp-doc h2 {
-  border-top: 1px solid var(--vp-c-divider) !important;
-  padding-top: 1.5rem !important;
-  font-size: 1.45rem !important;
+  border-top: 0;
+  margin-top: 48px;
+  font-size: 1.65rem;
+  letter-spacing: -0.025em;
 }
 
-.vp-doc p {
-  line-height: 1.75 !important;
+.vp-doc .ql-lead {
+  font-size: 1.12rem;
+  margin: 6px 0 30px;
+}
+
+.vp-doc .ql-badge {
+  display: none;
+}
+
+.vp-doc p,
+.vp-doc li {
   color: var(--vp-c-text-2);
 }
 
-/* ── Code ───────────────────────────────────────────────────── */
-:not(pre)>code {
-  font-family: 'JetBrains Mono', monospace !important;
-  font-size: 0.875em;
-  background: var(--vp-code-bg) !important;
-  color: var(--vp-code-color) !important;
-  border-radius: 0.4em;
-  padding: 0.12em 0.42em;
-  border: 1px solid rgba(37, 99, 235, 0.15);
+.vp-doc strong {
+  color: var(--vp-c-text-1);
 }
 
-.dark :not(pre)>code {
-  border-color: rgba(59, 130, 246, 0.18);
+.vp-doc a {
+  color: var(--ql-link);
+  text-decoration: none;
 }
 
-pre,
-pre code {
-  font-family: 'JetBrains Mono', monospace !important;
+.vp-doc a:hover {
+  text-decoration: underline;
 }
 
-/* ── Kbd ────────────────────────────────────────────────────── */
-kbd {
-  font-family: 'JetBrains Mono', monospace !important;
-  background: rgba(37, 99, 235, 0.08);
-  color: #2563eb;
-  border: 1px solid rgba(37, 99, 235, 0.22);
-  border-radius: 0.35rem;
-  padding: 0.1rem 0.45rem;
-  font-size: 0.82em;
-  box-shadow: 0 2px 0 rgba(37, 99, 235, 0.18);
+/* Inline code in text: a light brand pill. Tables use the stronger pill below. */
+.vp-doc :not(pre)>code {
+  font-family: var(--vp-font-family-base);
+  font-weight: 600;
+  font-size: 0.88em;
+  letter-spacing: 0.015em;
+  padding: 2px 9px;
+  border-radius: 14px;
+  color: var(--vp-c-brand-1);
+  display: inline-block;
+  line-height: 1.5;
+  /* long commands wrap inside one rounded box */
+  background: color-mix(in srgb, var(--vp-c-brand-1) 9%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--vp-c-brand-1) 26%, transparent);
 }
 
-.dark kbd {
-  background: rgba(59, 130, 246, 0.10);
-  color: #60a5fa;
-  border-color: rgba(59, 130, 246, 0.25);
-  box-shadow: 0 2px 0 rgba(59, 130, 246, 0.18);
+/* Inline code inside any table (extensions, commands): small brand pills */
+.vp-doc td code {
+  font-family: var(--vp-font-family-base);
+  font-weight: 600;
+  font-size: 12.5px;
+  letter-spacing: 0.02em;
+  padding: 4px 11px;
+  border-radius: 14px;
+  color: var(--vp-c-brand-1);
+  /* Long commands wrap inside one rounded box on phones instead of splitting into two pills */
+  display: inline-block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+  vertical-align: middle;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--vp-c-brand-1) 16%, transparent), color-mix(in srgb, var(--vp-c-brand-1) 7%, transparent));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--vp-c-brand-1) 38%, transparent), 0 3px 10px -4px color-mix(in srgb, var(--vp-c-brand-1) 55%, transparent);
 }
 
-/* ── Table ──────────────────────────────────────────────────── */
+.vp-doc blockquote {
+  border: 0;
+  border-radius: var(--ql-r-lg);
+  padding: 20px 24px;
+  background: var(--ql-card);
+  box-shadow: inset 3px 0 #0063af, inset 0 0 0 1px var(--ql-line);
+}
+
 .vp-doc table {
+  display: table;
   width: 100%;
-  border-radius: 0.875rem;
-  overflow: hidden;
-  border: 1px solid var(--vp-c-border);
   border-collapse: separate;
   border-spacing: 0;
-}
-
-.vp-doc th {
-  background: var(--ql-glass-bg) !important;
-  backdrop-filter: blur(8px);
-  font-family: 'Sora', sans-serif;
-  font-weight: 700;
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--vp-c-text-3);
-}
-
-.vp-doc td,
-.vp-doc th {
-  border-color: var(--vp-c-border) !important;
-}
-
-.vp-doc tr:hover td {
-  background: var(--vp-c-brand-soft);
-  transition: background 0.15s;
-}
-
-/* ── Buttons ────────────────────────────────────────────────── */
-.VPButton.brand {
-  background: linear-gradient(135deg, #1d4ed8, #3b82f6) !important;
-  border-color: transparent !important;
-  font-family: 'Sora', sans-serif !important;
-  font-weight: 600 !important;
-  border-radius: 0.75rem !important;
-  position: relative;
+  border-radius: var(--ql-r-lg);
   overflow: hidden;
-  transition: transform 0.2s, box-shadow 0.2s !important;
+  background: var(--ql-card);
+  box-shadow: inset 0 0 0 1px var(--ql-line);
+  font-size: 14px;
 }
 
-.VPButton.brand::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 60%;
+.vp-doc tr,
+.vp-doc tr:nth-child(2n) {
+  background: transparent;
+  border: 0;
+}
+
+.vp-doc th,
+.vp-doc td {
+  border: 0;
+  border-bottom: 1px solid var(--ql-line);
+  padding: 12px 18px;
+  background: transparent;
+}
+
+.vp-doc th {
+  color: var(--vp-c-text-1);
+}
+
+.vp-doc tr:last-child td {
+  border-bottom: 0;
+}
+
+.vp-doc .custom-block {
+  border-radius: var(--ql-r-md);
+  padding: 18px 22px;
+}
+
+.vp-doc .custom-block.tip,
+.vp-doc .custom-block.info {
+  background: rgba(0, 99, 175, 0.1);
+  border-color: rgba(43, 149, 232, 0.3);
+}
+
+.vp-doc .custom-block.warning {
+  background: rgba(214, 150, 40, 0.1);
+  border-color: rgba(214, 150, 40, 0.35);
+}
+
+@media (max-width: 640px) {
+  .vp-doc table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
+.VPDocFooter .pager-link {
+  border: 0;
+  border-radius: var(--ql-r-lg);
+  box-shadow: inset 0 0 0 1px var(--ql-line);
+  transition: background-color 0.3s var(--ql-ease), transform 0.3s var(--ql-ease);
+}
+
+.VPDocFooter .pager-link:hover {
+  background: var(--vp-c-brand-soft);
+  transform: translateY(-2px);
+}
+
+/* VitePress's own footer is replaced by components/SiteFooter.vue (home page only) */
+.VPFooter {
+  display: none !important;
+}
+
+/* ── Search box (VitePress's built-in local search) ───────── */
+/* "body" in front makes these rules stronger than the component's own styles */
+:root {
+  --vp-local-search-highlight-bg: var(--vp-c-brand-soft);
+  --vp-local-search-highlight-text: var(--vp-c-brand-1);
+}
+
+body .VPLocalSearchBox .backdrop {
+  background: rgba(20, 40, 80, 0.3);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  animation: ql-fade 0.3s ease both;
+}
+
+.dark body .VPLocalSearchBox .backdrop,
+.dark .VPLocalSearchBox .backdrop {
+  background: rgba(1, 4, 10, 0.6);
+}
+
+body .VPLocalSearchBox .shell {
+  padding: 14px;
+  background: var(--vp-c-bg-elv);
+  --ql-blur-strong: blur(40px) saturate(170%);
+  -webkit-backdrop-filter: var(--ql-blur-strong);
+  backdrop-filter: var(--ql-blur-strong);
+  box-shadow: inset 0 0 0 1px var(--ql-line), inset 0 1px var(--ql-highlight), var(--ql-shadow);
+  animation: ql-pop 0.4s var(--ql-spring) both;
+}
+
+@media (min-width: 768px) {
+  body .VPLocalSearchBox .shell {
+    margin: 88px auto;
+    border-radius: var(--ql-r-xl);
+  }
+}
+
+@keyframes ql-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes ql-pop {
+  from {
+    opacity: 0;
+    transform: translateY(-16px) scale(0.97);
+  }
+}
+
+body .VPLocalSearchBox .search-bar {
+  border: 0;
+  border-radius: var(--ql-r-lg);
+  padding: 0 12px;
+  background: var(--ql-chip);
+  box-shadow: inset 0 0 0 1px var(--ql-line);
+  transition: box-shadow 0.3s var(--ql-ease);
+}
+
+body .VPLocalSearchBox .search-bar:focus-within {
+  box-shadow: inset 0 0 0 1px var(--vp-c-brand-1), 0 0 0 4px var(--vp-c-brand-soft);
+}
+
+body .VPLocalSearchBox .search-icon {
+  color: var(--vp-c-brand-1);
+}
+
+/* Chrome adds its own clear (x) button to search inputs; VitePress already has one */
+body .VPLocalSearchBox .search-input::-webkit-search-cancel-button {
+  display: none;
+}
+
+body .VPLocalSearchBox .search-input {
+  padding: 16px 10px;
+  font-size: 17px;
+}
+
+body .VPLocalSearchBox .search-actions button {
+  border-radius: var(--ql-r-sm);
+  transition: background-color 0.25s var(--ql-ease), color 0.25s var(--ql-ease);
+}
+
+body .VPLocalSearchBox .search-actions button:not([disabled]):hover {
+  background: var(--ql-hover);
+}
+
+body .VPLocalSearchBox .results {
+  gap: 4px;
+}
+
+body .VPLocalSearchBox .result {
+  border: 0;
+  border-radius: var(--ql-r-md);
+  background: transparent;
+  transition: background-color 0.25s var(--ql-ease), box-shadow 0.25s var(--ql-ease);
+}
+
+body .VPLocalSearchBox .result.selected {
+  background: linear-gradient(90deg, var(--vp-c-brand-soft), transparent 85%);
+  box-shadow: inset 0 0 0 1px var(--vp-c-brand-soft), inset 3px 0 var(--vp-c-brand-1);
+}
+
+/* A soft fade on long excerpts instead of the default hard-coloured gradient */
+body .VPLocalSearchBox .excerpt-gradient-top,
+body .VPLocalSearchBox .excerpt-gradient-bottom {
+  display: none;
+}
+
+body .VPLocalSearchBox .excerpt {
+  -webkit-mask-image: linear-gradient(#000 70%, transparent);
+  mask-image: linear-gradient(#000 70%, transparent);
+}
+
+body .VPLocalSearchBox .no-results {
+  padding: 28px 12px;
+  color: var(--vp-c-text-2);
+}
+
+body .VPLocalSearchBox .search-keyboard-shortcuts {
+  padding: 2px 6px 0;
+  opacity: 0.8;
+}
+
+body .VPLocalSearchBox .search-keyboard-shortcuts kbd {
+  border: 0;
+  border-radius: var(--ql-r-xs);
+  padding: 4px 8px;
+  background: var(--ql-key);
+  box-shadow: inset 0 1px var(--ql-edge), inset 0 0 0 1px var(--ql-line), 0 2px 0 rgba(0, 20, 50, 0.2);
+}
+
+/* ── Theme button: a square icon button instead of VitePress's sliding switch ── */
+body .VPSwitchAppearance.VPSwitch {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: var(--ql-r-md);
+  background: var(--ql-chip);
+  box-shadow: inset 0 0 0 1px var(--ql-line);
+  transition: background-color 0.25s var(--ql-ease), box-shadow 0.25s var(--ql-ease), transform 0.35s var(--ql-spring) !important;
+}
+
+body .VPSwitchAppearance.VPSwitch:hover {
+  background: var(--ql-hover);
+  box-shadow: inset 0 0 0 1px var(--vp-c-brand-1);
+  transform: translateY(-1px);
+}
+
+body .VPSwitchAppearance.VPSwitch:active {
+  transform: scale(0.92);
+}
+
+/* The sliding knob is not needed: its box becomes the whole button */
+body .VPSwitchAppearance .check,
+.dark body .VPSwitchAppearance .check {
+  position: static;
+  width: 100%;
   height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
-  transition: left 0.5s ease;
+  border-radius: inherit;
+  background: transparent;
+  box-shadow: none;
+  transform: none !important;
 }
 
-.VPButton.brand:hover::before {
-  left: 140%;
+body .VPSwitchAppearance .icon {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  overflow: visible;
 }
 
-.VPButton.brand:hover {
-  transform: translateY(-2px) !important;
-  box-shadow: 0 10px 28px rgba(37, 99, 235, 0.35) !important;
+body .VPSwitchAppearance .icon [class^="vpi-"] {
+  top: 50%;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  margin: -10px 0 0 -10px;
+  color: var(--vp-c-brand-1);
+  transition: opacity 0.3s var(--ql-ease), transform 0.55s var(--ql-spring) !important;
 }
 
-.VPButton.alt {
-  border-color: var(--vp-c-brand-1) !important;
-  color: var(--vp-c-brand-1) !important;
-  font-family: 'Sora', sans-serif !important;
-  font-weight: 600 !important;
-  border-radius: 0.75rem !important;
-  transition: transform 0.2s, background 0.2s, box-shadow 0.2s !important;
+/* Light theme shows the sun; dark shows the moon. The other one turns away and shrinks. */
+body .VPSwitchAppearance .icon .sun {
+  opacity: 1;
+  transform: rotate(0) scale(1);
 }
 
-.VPButton.alt:hover {
-  background: var(--vp-c-brand-soft) !important;
-  transform: translateY(-2px) !important;
+body .VPSwitchAppearance .icon .moon {
+  opacity: 0;
+  transform: rotate(90deg) scale(0.3);
 }
 
-/* ── Home hero ──────────────────────────────────────────────── */
-.VPHero {
-  padding-bottom: 2rem !important;
+.dark body .VPSwitchAppearance .icon .sun {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.3);
 }
 
-.VPHero .name,
-.VPHero .text,
-.VPHero .tagline {
-  font-family: 'Sora', sans-serif !important;
+.dark body .VPSwitchAppearance .icon .moon {
+  opacity: 1;
+  transform: rotate(0) scale(1);
 }
 
-.VPHero .name {
-  font-weight: 800 !important;
-}
-
-.VPHero .tagline {
-  font-size: 1.1rem !important;
-  line-height: 1.7 !important;
-}
-
-/* Home features */
-.VPFeatures .VPFeature {
-  background: transparent !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-  border: 1px solid var(--vp-c-border) !important;
-  box-shadow: none !important;
-  border-radius: 1.125rem !important;
-  position: relative !important;
-  overflow: hidden !important;
-  transition: transform 0.3s cubic-bezier(.22, .68, 0, 1.2), box-shadow 0.3s ease !important;
-}
-
-.VPFeatures .VPFeature::before {
-  content: '';
-  position: absolute;
-  width: 120px;
-  height: 120px;
+/* In the navbar it is a plain icon, the same as the GitHub icon next to it */
+body .VPNavBar .VPSwitchAppearance.VPSwitch,
+body .VPNavBar .VPSwitchAppearance.VPSwitch:hover,
+body .VPNavBar .VPSwitchAppearance.VPSwitch:active {
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
-  background: rgba(59, 130, 246, 0.12);
-  filter: blur(35px);
-  top: -30px;
-  right: -20px;
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+}
+
+body .VPNavBar .VPSwitchAppearance .icon [class^="vpi-"] {
+  color: var(--vp-c-text-2);
+  transition: opacity 0.3s var(--ql-ease), transform 0.55s var(--ql-spring), color 0.25s !important;
+}
+
+body .VPNavBar .VPSwitchAppearance.VPSwitch:hover .icon [class^="vpi-"] {
+  color: var(--vp-c-text-1);
+}
+
+/* In the phone menu the button sits inside the Appearance row */
+body .VPNavScreen .VPNavScreenAppearance {
+  padding: 8px 8px 8px 16px;
+}
+
+/* ── 5. Shared pieces used by the components ─────────────── */
+.ql-card {
+  background: var(--ql-card);
+  border-radius: var(--ql-r-lg);
+  box-shadow: inset 0 0 0 1px var(--ql-line);
+  transition: opacity 0.6s var(--ql-ease), transform 0.6s var(--ql-ease),
+    translate 0.35s var(--ql-ease), box-shadow 0.35s var(--ql-ease), scale 0.4s var(--ql-spring);
+}
+
+.ql-card {
+  position: relative;
+}
+
+.ql-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
   pointer-events: none;
-  animation: floatOrb 7s ease-in-out infinite;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), var(--ql-spot), transparent 65%);
+  opacity: 0;
+  transition: opacity 0.45s var(--ql-ease);
 }
 
-.VPFeatures .VPFeature:hover {
-  transform: translateY(-5px) scale(1.013) !important;
-  box-shadow: 0 18px 44px rgba(37, 99, 235, 0.18) !important;
+.ql-card:hover::after {
+  opacity: 1;
 }
 
-.dark .VPFeatures .VPFeature:hover {
-  box-shadow: 0 18px 44px rgba(59, 130, 246, 0.20) !important;
+a.ql-card:hover {
+  translate: 0 -4px;
+  box-shadow: inset 0 0 0 1px var(--vp-c-brand-1), var(--ql-shadow);
 }
 
-.VPFeature .title {
-  font-family: 'Sora', sans-serif !important;
-  font-weight: 700 !important;
+.vp-doc .ql-card {
+  position: relative;
 }
 
-/* ── Scrollbar ──────────────────────────────────────────────── */
+.ql-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), var(--ql-spot), transparent 65%);
+  opacity: 0;
+  transition: opacity 0.45s var(--ql-ease);
+}
+
+.ql-card:hover::after {
+  opacity: 1;
+}
+
+a.ql-card:hover {
+  text-decoration: none;
+}
+
+.ql-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: linear-gradient(160deg, #2b95e8, #005494);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.35), 0 12px 22px -10px #0063af;
+}
+
+.ql-key {
+  display: grid;
+  place-items: center;
+  border-radius: var(--ql-r-sm);
+  background: var(--ql-key);
+  color: var(--vp-c-text-1);
+  font-weight: 500;
+  box-shadow: inset 0 1px var(--ql-edge), inset 0 0 0 1px var(--ql-line), 0 5px 0 rgba(0, 20, 50, 0.22);
+}
+
+.ql-pri {
+  background: linear-gradient(180deg, #0b7bd0, #005a9f);
+  color: #fff !important;
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.35), 0 14px 36px -10px rgba(0, 99, 175, 0.85);
+}
+
+.ql-reveal {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+.ql-reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ── 6. Page transition (old page fades, new one rises) ──── */
+html:not(.ql-theme) .VPNav .VPNavBar .wrapper>.container {
+  view-transition-name: ql-nav;
+}
+
+/* The sidebar stays put between guide pages instead of fading with the content */
+@media (min-width: 960px) {
+  html:not(.ql-theme) .VPSidebar {
+    view-transition-name: ql-side;
+  }
+}
+
+/* Only the page content animates: the old page slips up and fades, the new one rises in.
+   Nav, sidebar and the background stay still, so the change reads as a clean swap. */
+html:not(.ql-theme) .VPContent {
+  view-transition-name: ql-content;
+}
+
+html:not(.ql-theme)::view-transition-old(ql-content) {
+  animation: ql-out 0.22s cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+html:not(.ql-theme)::view-transition-new(ql-content) {
+  animation: ql-in 0.55s var(--ql-ease) 0.12s both;
+}
+
+@keyframes ql-out {
+  to {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes ql-in {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+    filter: blur(5px);
+  }
+}
+
+/* ── 7. Theme switch: a ring of light spreads from the toggle ── */
+/* @property tells the browser --ql-r is a length, so it can animate it */
+@property --ql-r {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+html.ql-theme::view-transition-old(root),
+html.ql-theme::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+html.ql-theme::view-transition-old(root) {
+  z-index: 1;
+}
+
+/* The new theme shows only inside a circle with a soft edge */
+html.ql-theme::view-transition-new(root) {
+  z-index: 2;
+  mask-image: radial-gradient(circle at var(--ql-x) var(--ql-y), #000 calc(var(--ql-r) - 160px), transparent var(--ql-r));
+  animation: ql-spread 1s cubic-bezier(0.45, 0, 0.15, 1) both;
+}
+
+.ql-ring {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  view-transition-name: ql-ring;
+  background: radial-gradient(circle at var(--ql-x) var(--ql-y),
+      transparent calc(var(--ql-r) - 190px),
+      rgba(28, 134, 224, 0.33) calc(var(--ql-r) - 100px),
+      rgba(190, 222, 255, 0.67) calc(var(--ql-r) - 80px),
+      rgba(28, 134, 224, 0.27) calc(var(--ql-r) - 55px),
+      transparent var(--ql-r));
+  animation: ql-spread 1s cubic-bezier(0.45, 0, 0.15, 1) both, ql-ring-fade 1s linear both;
+}
+
+::view-transition-group(ql-ring) {
+  z-index: 3;
+}
+
+::view-transition-old(ql-ring) {
+  display: none;
+}
+
+::view-transition-new(ql-ring) {
+  animation: none;
+}
+
+@keyframes ql-spread {
+  from {
+    --ql-r: 0px;
+  }
+
+  to {
+    --ql-r: var(--ql-max);
+  }
+}
+
+@keyframes ql-ring-fade {
+
+  0%,
+  65% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ── 9. Phones and tablets: the same glass design ───────── */
+:root {
+  --vp-backdrop-bg-color: rgba(20, 40, 80, 0.3);
+}
+
+.dark {
+  --vp-backdrop-bg-color: rgba(1, 4, 10, 0.62);
+}
+
+body .VPBackdrop {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* Menu opened with the hamburger: a floating card under the header pill */
+@media (max-width: 767px) {
+  body .VPNavScreen.VPNavScreen {
+    top: calc(var(--vp-nav-height) + 8px);
+    right: 16px;
+    bottom: auto;
+    left: 16px;
+    width: auto;
+    max-height: calc(100dvh - var(--vp-nav-height) - 22px);
+    padding: 0;
+    border-radius: var(--ql-r-xl);
+    background: var(--vp-c-bg-elv);
+    height: auto;
+    box-shadow: inset 0 0 0 1px var(--ql-line), inset 0 1px var(--ql-highlight), var(--ql-shadow);
+    transform-origin: 50% 0;
+  }
+
+  body .VPNavScreen.VPNavScreen.fade-enter-active,
+  body .VPNavScreen.VPNavScreen.fade-leave-active {
+    transition: opacity 0.25s, transform 0.45s var(--ql-spring);
+  }
+
+  body .VPNavScreen.VPNavScreen.fade-enter-from,
+  body .VPNavScreen.VPNavScreen.fade-leave-to {
+    opacity: 0;
+    transform: translateY(-14px) scale(0.96);
+  }
+
+  body .VPNavScreen .container {
+    max-width: none;
+    padding: 12px 12px 16px;
+  }
+
+  body .VPNavScreen .VPNavScreenMenu {
+    display: grid;
+    gap: 2px;
+  }
+
+  body .VPNavScreen .VPNavScreenMenuLink {
+    border: 0;
+    border-radius: var(--ql-r-md);
+    padding: 14px 16px;
+    font-size: 17px;
+    letter-spacing: -0.01em;
+    transition: background-color 0.25s var(--ql-ease), color 0.25s var(--ql-ease);
+  }
+
+  body .VPNavScreen .VPNavScreenMenuLink:hover {
+    background: var(--ql-hover);
+  }
+
+  body .VPNavScreen .VPNavScreenMenuLink.active {
+    background: var(--vp-c-brand-soft);
+    color: var(--vp-c-brand-1);
+  }
+
+  body .VPNavScreen .VPNavScreenMenuGroup {
+    height: 52px;
+    border: 0;
+    border-radius: var(--ql-r-md);
+    transition: background-color 0.3s var(--ql-ease);
+  }
+
+  body .VPNavScreen .VPNavScreenMenuGroup.open {
+    height: auto;
+    padding-bottom: 8px;
+    background: var(--ql-chip);
+    box-shadow: inset 0 0 0 1px var(--ql-line);
+  }
+
+  body .VPNavScreen .VPNavScreenMenuGroup .button {
+    padding: 14px 16px;
+    font-size: 17px;
+    letter-spacing: -0.01em;
+  }
+
+  body .VPNavScreen .VPNavScreenMenuGroup.open .button {
+    padding-bottom: 10px;
+  }
+
+  body .VPNavScreen .VPNavScreenMenuGroup .items .VPLink {
+    border-radius: var(--ql-r-sm);
+    padding: 10px 16px;
+    transition: background-color 0.25s var(--ql-ease);
+  }
+
+  body .VPNavScreen .VPNavScreenMenuGroup .items .VPLink:hover {
+    background: var(--ql-hover);
+  }
+
+  body .VPNavScreen .VPNavScreenAppearance {
+    margin-top: 10px;
+    padding: 14px 16px;
+    border-radius: var(--ql-r-md);
+    background: var(--ql-chip);
+    box-shadow: inset 0 0 0 1px var(--ql-line);
+  }
+
+  body .VPNavScreen .VPNavScreenAppearance .text {
+    font-size: 15px;
+  }
+
+  body .VPNavScreen .VPSocialLinks {
+    justify-content: center;
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  body .VPNavScreen .VPSocialLink {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: var(--ql-chip);
+    box-shadow: inset 0 0 0 1px var(--ql-line);
+  }
+
+  /* Rows slide up one after another each time the menu opens */
+  body .VPNavScreen .VPNavScreenMenu>*,
+  .VPNavScreen .VPNavScreenAppearance,
+  .VPNavScreen .VPSocialLinks {
+    animation: ql-up 0.5s var(--ql-ease) both;
+  }
+
+  body .VPNavScreen .VPNavScreenMenu> :nth-child(1) {
+    animation-delay: 60ms;
+  }
+
+  body .VPNavScreen .VPNavScreenMenu> :nth-child(2) {
+    animation-delay: 100ms;
+  }
+
+  body .VPNavScreen .VPNavScreenMenu> :nth-child(3) {
+    animation-delay: 140ms;
+  }
+
+  body .VPNavScreen .VPNavScreenMenu> :nth-child(4) {
+    animation-delay: 180ms;
+  }
+
+  body .VPNavScreen .VPNavScreenAppearance {
+    animation-delay: 230ms;
+  }
+
+  body .VPNavScreen .VPSocialLinks {
+    animation-delay: 270ms;
+  }
+}
+
+@keyframes ql-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+/* While the phone menu is open, the page behind it dims and blurs so it is clear where "outside" is.
+   It lives inside .Layout so the header and menu (z-index 30 in there) stay above it. */
+@media (max-width: 767px) {
+  .Layout:has(.VPNavBarHamburger[aria-expanded="true"])::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    pointer-events: none;
+    background: var(--vp-backdrop-bg-color);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    animation: ql-fade 0.3s ease both;
+  }
+}
+
+/* "Menu / On this page" bar: a second floating pill, like the header */
+@media (max-width: 959px) {
+  body .VPLocalNav.VPLocalNav {
+    top: 12px;
+    margin: 2px 16px 8px;
+    width: auto;
+    padding-top: 0;
+    border: 0;
+    border-radius: var(--ql-r-pill);
+    background: var(--ql-nav-solid) !important;
+    --ql-blur: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: var(--ql-blur);
+    backdrop-filter: var(--ql-blur);
+    box-shadow: inset 0 0 0 1px var(--ql-line), inset 0 1px var(--ql-highlight), 0 12px 28px -18px rgba(0, 10, 30, 0.5);
+  }
+
+  body .VPLocalNav .menu {
+    padding: 12px 8px 11px 22px;
+    font-size: 13px;
+  }
+
+  body .VPLocalNav .VPLocalNavOutlineDropdown {
+    padding: 12px 22px 11px 8px;
+  }
+
+  body .VPLocalNav .VPLocalNavOutlineDropdown button {
+    font-size: 13px;
+  }
+
+  body .VPLocalNav .VPLocalNavOutlineDropdown .items {
+    top: calc(100% + 10px);
+    right: 0;
+    left: 0;
+    border: 0;
+    border-radius: var(--ql-r-lg);
+    background: var(--vp-c-bg-elv);
+    display: block;
+    box-shadow: inset 0 0 0 1px var(--ql-line), var(--ql-shadow);
+  }
+
+  body .VPLocalNav .VPLocalNavOutlineDropdown .header,
+  body .VPLocalNav .VPLocalNavOutlineDropdown .outline {
+    background: transparent;
+    outline: 0;
+  }
+
+  body .VPLocalNav .VPLocalNavOutlineDropdown .header {
+    border-bottom: 1px solid var(--ql-line);
+    padding-bottom: 4px;
+  }
+
+  body .VPLocalNav .VPLocalNavOutlineDropdown .top-link {
+    padding: 4px 20px 0;
+  }
+}
+
+/* Documentation menu on phones and tablets: a floating panel that slides in */
+@media (max-width: 959px) {
+  body .VPSidebar.VPSidebar {
+    top: 10px;
+    bottom: 10px;
+    left: 10px;
+    width: min(320px, calc(100vw - 48px));
+    padding: 28px 22px 40px;
+    border-radius: var(--ql-r-xl);
+    background: var(--vp-c-bg-elv);
+    box-shadow: inset 0 0 0 1px var(--ql-line), var(--ql-shadow);
+    transform: translateX(calc(-100% - 20px));
+  }
+
+  body .VPSidebar.VPSidebar.open {
+    transform: none;
+  }
+}
+
+/* ── Scrollbar: slim, rounded, with a blue gradient thumb ──── */
+/* Chrome, Edge, Safari. The transparent border makes the thumb float inside the track. */
 ::-webkit-scrollbar {
-  width: 7px;
-  height: 7px;
+  width: 14px;
+  height: 14px;
 }
 
 ::-webkit-scrollbar-track {
   background: transparent;
 }
 
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
 ::-webkit-scrollbar-thumb {
-  background: #3b82f6;
-  border-radius: 4px;
+  border: 4px solid transparent;
+  border-radius: var(--ql-r-pill);
+  background-clip: padding-box;
+  background-image: linear-gradient(180deg, rgba(43, 149, 232, 0.55), rgba(0, 99, 175, 0.55));
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+  transition: background-color 0.2s;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #2563eb;
+  background-image: linear-gradient(180deg, #2b95e8, #0063af);
 }
 
-/* ── Custom callout blocks ──────────────────────────────────── */
-.custom-block {
-  border-radius: 0.875rem !important;
+::-webkit-scrollbar-thumb:active {
+  background-image: linear-gradient(180deg, #59b0f2, #1a7fcf);
 }
 
-.custom-block.tip {
-  border-color: var(--vp-c-brand-2) !important;
-  background: rgba(37, 99, 235, 0.06) !important;
+/* Small scrolling areas (code blocks, search results) get a thinner one */
+pre::-webkit-scrollbar,
+.VPLocalSearchBox .results::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
 }
 
-.custom-block.tip .custom-block-title {
-  color: var(--vp-c-brand-1) !important;
+/* Firefox */
+@supports (-moz-appearance: none) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(43, 149, 232, 0.6) transparent;
+  }
 }
 
-/* ── Glass card utility (used in Vue components) ────────────── */
-.ql-glass {
-  background: var(--ql-glass-bg);
-  backdrop-filter: blur(18px) saturate(160%);
-  -webkit-backdrop-filter: blur(18px) saturate(160%);
-  border: 1px solid var(--ql-glass-border);
-  box-shadow: var(--ql-glass-shadow);
+/* "On this page" links glide to the heading. VitePress snaps instantly for long jumps unless
+   the page itself asks for smooth scrolling (explicit scrollTo calls elsewhere stay instant). */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
-.ql-card {
-  background: var(--ql-glass-bg);
-  backdrop-filter: blur(16px) saturate(160%);
-  -webkit-backdrop-filter: blur(16px) saturate(160%);
-  border: 1px solid var(--ql-glass-border);
-  box-shadow: var(--ql-glass-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.3);
-  border-radius: 1.125rem;
-  transition: transform 0.3s cubic-bezier(.22, .68, 0, 1.2), box-shadow 0.3s ease;
+/* Lenis (home page smooth scrolling) needs these so it and the browser do not both animate the scroll */
+html.lenis,
+html.lenis body {
+  height: auto;
 }
 
-.ql-card:hover {
-  transform: translateY(-5px) scale(1.012);
-  box-shadow: 0 18px 44px rgba(37, 99, 235, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
 }
 
-.dark .ql-card:hover {
-  box-shadow: 0 18px 44px rgba(59, 130, 246, 0.20);
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
 }
 
-/* ── Gradient text ──────────────────────────────────────────── */
-.ql-gradient-text {
-  background: linear-gradient(135deg, #1d4ed8, #3b82f6, #60a5fa);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+.lenis.lenis-stopped {
+  overflow: clip;
 }
 
-.dark .ql-gradient-text {
-  background: linear-gradient(135deg, #60a5fa, #93c5fd, #bfdbfe);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
+/* ── 8. Respect "reduce motion" ──────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
 
-/* ── Badge ──────────────────────────────────────────────────── */
-.ql-badge {
-  display: inline-block;
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  color: var(--vp-c-brand-1);
-  background: var(--vp-c-brand-soft);
-  border: 1px solid rgba(37, 99, 235, 0.20);
-  padding: 0.2rem 0.65rem;
-  border-radius: 999px;
-  margin-bottom: 0.75rem;
-}
-
-/* ── Reveal animation ───────────────────────────────────────── */
-.ql-reveal {
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.6s ease, transform 0.6s ease;
-}
-
-.ql-reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* ── Page gradient accent line at top ──────────────────────── */
-.VPNav .container::after {
-  display: none;
-}
-
-.VPLocalNav {
-  border-bottom: 1px solid var(--vp-c-border) !important;
-  background: var(--vp-nav-bg-color) !important;
-  backdrop-filter: blur(12px) !important;
-}
-
-/* ── Content area link styles ───────────────────────────────── */
-.vp-doc a {
-  color: var(--vp-c-brand-1);
-  font-weight: 500;
-  text-decoration-color: rgba(37, 99, 235, 0.30);
-  transition: color 0.2s, text-decoration-color 0.2s;
-}
-
-.vp-doc a:hover {
-  color: var(--vp-c-brand-2);
-  text-decoration-color: rgba(59, 130, 246, 0.6);
-}
-
-/* ── Hero mesh background ───────────────────────────────────── */
-.VPHome {
-  background:
-    radial-gradient(ellipse 70% 55% at 70% 20%, rgba(59, 130, 246, 0.14) 0%, transparent 70%),
-    radial-gradient(ellipse 50% 40% at 10% 80%, rgba(29, 78, 216, 0.10) 0%, transparent 60%),
-    var(--vp-c-bg) !important;
-}
-
-.dark .VPHome {
-  background:
-    radial-gradient(ellipse 70% 55% at 70% 20%, rgba(59, 130, 246, 0.18) 0%, transparent 70%),
-    radial-gradient(ellipse 50% 40% at 10% 80%, rgba(96, 165, 250, 0.08) 0%, transparent 60%),
-    var(--vp-c-bg) !important;
-}
-
-/* ── Dividers in custom components ─────────────────────────── */
-.ql-divider {
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.3), transparent);
-  border: none;
-  margin: 2rem 0;
-}
-
-/* ── Mobile nav screen (VPNavScreen) ───────────────────────── */
-
-/* Plus icon rotates 45deg → becomes × when expanded */
-.VPNavScreenMenuGroup .button .vpi-plus {
-  transition: transform 0.25s ease !important;
-}
-
-.VPNavScreenMenuGroup .button[aria-expanded="true"] .vpi-plus {
-  transform: rotate(45deg) !important;
-}
-
-/* Group button hover */
-.VPNavScreenMenuGroup .button {
-  transition: color 0.2s ease !important;
-}
-
-.VPNavScreenMenuGroup .button:hover {
-  color: var(--vp-c-brand-1) !important;
-}
-
-/* Items slide-in when expanded */
-.VPNavScreenMenuGroup .button[aria-expanded="true"]~.items {
-  animation: screenMenuIn 0.25s cubic-bezier(0.22, 0.68, 0, 1.2) forwards;
-}
-
-@keyframes screenMenuIn {
-  from {
-    opacity: 0;
-    transform: translateY(-8px);
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
   }
 
-  to {
+  .ql-reveal {
     opacity: 1;
-    transform: translateY(0);
+    transform: none;
   }
 }
 
-/* Group link items hover */
-.VPNavScreen .VPNavScreenMenuGroupLink {
+/* ── 10. Home page: styles shared by the sections ───────────
+   The sections live in components/home/. Anything used by more than
+   one of them is here; the rest stays in each component. */
+.ql-home {
+  overflow-x: clip;
+}
+
+/* The last section sits close to the footer (VitePress adds its own 96px under the home page) */
+body .VPHome.VPHome {
+  margin-bottom: 0;
+}
+
+.ql-home>.wrap:last-child {
+  margin-bottom: 100px;
+}
+
+@media (max-width: 860px) {
+  .ql-home>.wrap:last-child {
+    margin-bottom: 72px;
+  }
+}
+
+/* Gradient headings */
+.ql-home h2,
+.ql-home .title {
+  background: var(--ql-title);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-weight: 600;
+  text-align: center;
+}
+
+.ql-home h2 {
+  font-size: clamp(2rem, 4.4vw, 3.25rem);
+  line-height: 1.15;
+  letter-spacing: -0.045em;
+  margin: 0 0 48px;
+  padding-bottom: 4px;
+}
+
+.ql-home h3 {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin: 0 0 6px;
+}
+
+.ql-home p {
+  color: var(--vp-c-text-2);
+}
+
+/* Page width and spacing between sections */
+.ql-home .wrap {
+  max-width: 1140px;
+  margin: 0 auto 120px;
+  padding: 0 20px;
+}
+
+@media (max-width: 860px) {
+  .ql-home .wrap {
+    margin-bottom: 80px;
+  }
+}
+
+/* Buttons (hero and call to action) */
+.ql-home .buttons {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+
+.ql-home .btn {
+  position: relative;
+  overflow: hidden;
+  padding: 12px 26px;
+  border-radius: var(--ql-r-pill);
+  font-size: 15px;
+  font-weight: 500;
+  transition: transform 0.25s var(--ql-ease), scale 0.4s var(--ql-spring);
+}
+
+.ql-home .btn:hover {
+  transform: translateY(-2px);
+}
+
+/* A single sheen sweeps across the main button on hover */
+.ql-home .btn.ql-pri::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  translate: -110% 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.28) 50%, transparent 65%);
+  transition: translate 0.7s var(--ql-ease);
+}
+
+.ql-home .btn.ql-pri:hover::after {
+  translate: 110% 0;
+}
+
+.ql-home .ghost {
+  background: var(--ql-glass);
+  color: var(--vp-c-text-1);
+  box-shadow: inset 0 0 0 1px var(--ql-line);
+}
+
+/* Small coloured file shapes (feature tiles and format chips) */
+.ql-home .c0 {
+  background: linear-gradient(160deg, #2b95e8, #005494);
+}
+
+.ql-home .c1 {
+  background: linear-gradient(160deg, #a9bbdc, #6a7fa8);
+}
+
+.ql-home .c2 {
+  background: linear-gradient(160deg, #35598c, #12294a);
+}
+
+.ql-home .c3 {
+  background: linear-gradient(160deg, #6cc0f0, #1f78bd);
+}
+
+/* Used by the Space key and the call-to-action logo: a light that travels around an edge.
+   --ang is a typed property so the browser can animate the angle. */
+@property --ang {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes home-spin {
+  to {
+    --ang: 360deg;
+  }
+}
+
+/* A soft band of light sweeping across a button */
+@keyframes home-sheen {
+  0% {
+    transform: translateX(-130%) skewX(-18deg);
+  }
+
+  38%,
+  100% {
+    transform: translateX(400%) skewX(-18deg);
+  }
+}
+
+/* ── Polish: focus, taps, text wrapping, numbers ─────────── */
+/* Keyboard focus ring. :focus-visible shows it for Tab/arrow keys only, never for mouse clicks.
+   :where() keeps the rule's specificity at zero, so a component can still style its own focus (InstallTabs does).
+   An outline follows the element's border-radius, so it hugs rounded glass shapes. */
+:where(a, button, summary, select, textarea, input, [role="button"], [tabindex]:not([tabindex="-1"])):focus-visible {
+  outline: 2px solid var(--ql-link);
+  outline-offset: 2px;
+}
+
+/* The search box already has its own focused look inside a framed panel */
+.VPLocalSearchBox :where(input):focus-visible {
+  outline: none;
+}
+
+/* An outline follows border-radius, so elements with square corners get a square ring. These get rounded corners to match their shape. */
+.VPNav .VPSocialLink {
+  border-radius: 50%;
+}
+
+.VPNav .VPNavBarTitle a {
+  border-radius: var(--ql-r-pill);
+}
+
+.VPNav .VPNavBarHamburger {
+  border-radius: 50%;
+}
+
+.VPDocAsideOutline .outline-link {
+  border-radius: var(--ql-r-xs);
+}
+
+.VPSidebar .VPSidebarItem .link {
+  border-radius: var(--ql-r-sm);
+}
+
+/* Every link gets a small default radius (zero specificity, so any component radius wins); this rounds the ring on inline links and heading "#" anchors */
+:where(a) {
+  border-radius: var(--ql-r-xs);
+}
+
+/* Phones: no grey flash on tap (the rounded glass shapes make it look like a square patch) */
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Text wrapping: even headline lines, and no single word alone on a paragraph's last line.
+   Browsers without support ignore these two lines. */
+h1,
+h2,
+h3,
+h4,
+.ql-home h1,
+.ql-home h2,
+.ql-home h3 {
+  text-wrap: balance;
+}
+
+.vp-doc p,
+.vp-doc li,
+.ql-home p {
+  text-wrap: pretty;
+}
+
+/* Tabular numbers: every digit gets the same width, so counters, versions and tables do not jiggle */
+.stat .val,
+.cl-content .release h2,
+.vp-doc td,
+.vp-doc th,
+.ql-home .btn,
+.fmt-count b {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Press feedback: things you can click sink a little while pressed, then spring back.
+   It uses the separate `scale` property, so it adds to the hover lift (transform / translate) instead of replacing it.
+   Only links and buttons do this; cards that cannot be clicked stay still.
+   Timing: the transition that runs is the one on the state being entered. The normal rule (release) has a springy
+   0.4s scale; the :active rule (press) repeats the element's other transitions and uses a quick 0.1s scale. */
+@media (prefers-reduced-motion: no-preference) {
+  a.ql-card:active {
+    scale: 0.98;
+  }
+
+  .ql-home .btn:active {
+    scale: 0.96;
+    transition: transform 0.25s var(--ql-ease), scale 0.1s ease-out;
+  }
+
+  .VPNav .VPNavBarMenuLink,
+  .VPNav .VPNavBarSearch button,
+  .VPNav .VPSocialLink {
+    transition: background-color 0.3s var(--ql-ease), color 0.3s var(--ql-ease), border-color 0.25s ease, scale 0.4s var(--ql-spring);
+  }
+
+  .VPNav .VPNavBarMenuLink:active,
+  .VPNav .VPNavBarSearch button:active,
+  .VPNav .VPSocialLink:active {
+    scale: 0.96;
+    transition: background-color 0.3s var(--ql-ease), color 0.3s var(--ql-ease), border-color 0.25s ease, scale 0.1s ease-out;
+  }
+}
+
+/* Colours for the flowing gradient on the footer credit (SiteFooter.vue): the site's own brand blues plus a lighter tint of them for the glint */
+:root {
+  --ql-flow-1: var(--vp-c-brand-1);
+  --ql-flow-2: var(--vp-c-brand-2);
+  --ql-flow-3: color-mix(in srgb, var(--vp-c-brand-2) 70%, #fff);
+}
+
+.dark {
+  --ql-flow-3: color-mix(in srgb, var(--vp-c-brand-2) 45%, #fff);
+}
+
+/* Homepage artwork (the preview photo, app icons) is decoration, not something to grab.
+   pointer-events: none means it can't be dragged out and the browser's "Open image in new tab" /
+   "Save image as" right-click menu no longer targets it. It is a deterrent only: the file is
+   still reachable through dev tools or its URL. */
+.ql-home img,
+.site-footer img {
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+}
+
+
+/* GitHub dropdown (nav): solid panel, bold titles with a short description, brand fade + arrow on hover.
+   The descriptions are matched by each link's address, so config.ts stays untouched; if the nav links change, update the four
+   rows at the end of this block. The arrow is a mask that replaces VitePress's own external-link icon. */
+.VPNavBar .VPMenu {
+  padding: 6px;
+  min-width: 214px;
+  border-radius: 16px;
+  background: var(--vp-c-bg-elv);
+  box-shadow: inset 0 0 0 1px var(--ql-line), 0 28px 56px -18px rgba(0, 10, 40, 0.6);
+}
+
+.VPNavBar .VPMenu .items {
+  padding: 0;
+}
+
+.VPNavBar .VPMenu .VPMenuLink a.link {
+  display: flex;
+  align-items: center;
+  padding: 8px 14px;
+  border-radius: 11px;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.25;
+  white-space: nowrap;
+  color: var(--vp-c-text-1);
+  transition: background 0.3s, color 0.3s;
+}
+
+.VPNavBar .VPMenu .VPMenuLink a.link span {
   display: block;
-  transition: color 0.2s ease, padding-left 0.2s ease, background 0.2s ease !important;
-  border-radius: 0.5rem;
-  padding-left: 0.75rem;
+  flex: 1;
 }
 
-.VPNavScreen .VPNavScreenMenuGroupLink:hover {
-  color: var(--vp-c-brand-1) !important;
-  padding-left: 1.25rem !important;
-  background: var(--vp-c-brand-soft) !important;
+.VPNavBar .VPMenu .VPMenuLink a.link span::after {
+  display: block;
+  margin-top: 1px;
+  font-size: 11.5px;
+  font-weight: 400;
+  color: var(--vp-c-text-2);
 }
 
-/* Top-level screen links (Home, Features, Installation) */
-.VPNavScreen .VPNavScreenMenuLink {
-  transition: color 0.2s ease !important;
+.VPNavBar .VPMenu .VPMenuLink a.link::after {
+  content: "";
+  display: block;
+  flex: none;
+  width: 12px;
+  height: 12px;
+  margin: 0 0 0 auto;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272.4%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M7%2017L17%207M8%207h9v9%27%2F%3E%3C%2Fsvg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272.4%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M7%2017L17%207M8%207h9v9%27%2F%3E%3C%2Fsvg%3E") center / contain no-repeat;
+  opacity: 0;
+  transition: opacity 0.25s;
 }
 
-.VPNavScreen .VPNavScreenMenuLink:hover {
-  color: var(--vp-c-brand-1) !important;
+.VPNavBar .VPMenu .VPMenuLink a.link:hover,
+.VPNavBar .VPMenu .VPMenuLink a.link:focus-visible {
+  background: linear-gradient(90deg, var(--vp-c-brand-soft), transparent 90%);
+  color: var(--vp-c-brand-1);
 }
 
-/* ── Fix mobile nav screen height ───────────────────────────── */
-#VPNavScreen {
-  height: 100dvh !important;
-  min-height: 100dvh !important;
+.VPNavBar .VPMenu .VPMenuLink a.link:hover::after,
+.VPNavBar .VPMenu .VPMenuLink a.link:focus-visible::after {
+  opacity: 0.9;
 }
 
-/* ── Fix table overflow in content ──────────────────────────── */
-.vp-doc table {
-  display: table !important;
-  width: 100% !important;
+@media (prefers-reduced-motion: no-preference) {
+  .VPNavBar .VPMenu .VPMenuLink a.link::after {
+    transform: translate(-5px, 5px);
+    transition: opacity 0.25s, transform 0.4s var(--ql-spring);
+  }
+
+  .VPNavBar .VPMenu .VPMenuLink a.link:hover::after,
+  .VPNavBar .VPMenu .VPMenuLink a.link:focus-visible::after {
+    transform: none;
+  }
 }
 
-/* ── Prev/Next page buttons ──────────────────────────────────── */
-.VPDocFooter .pager-link {
-  border: 1px solid var(--vp-c-border) !important;
-  border-radius: 1rem !important;
-  padding: 1rem 1.25rem !important;
-  background: var(--ql-glass-bg) !important;
-  backdrop-filter: blur(12px) !important;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease !important;
+.VPNavBar .VPMenu .VPMenuLink a[href$="/QuickLook"] span::after {
+  content: "Source code";
 }
 
-.VPDocFooter .pager-link:hover {
-  border-color: var(--vp-c-brand-1) !important;
-  box-shadow: 0 8px 24px rgba(37, 99, 235, 0.18) !important;
+.VPNavBar .VPMenu .VPMenuLink a[href$="/releases"] span::after {
+  content: "Download builds";
 }
 
-.VPDocFooter .pager-link .title {
-  color: var(--vp-c-brand-1) !important;
-  font-weight: 600 !important;
-  font-size: 0.95rem !important;
+.VPNavBar .VPMenu .VPMenuLink a[href$="/issues"] span::after {
+  content: "Report a bug";
 }
 
-.VPDocFooter .pager-link .desc {
-  font-size: 0.75rem !important;
-  color: var(--vp-c-text-3) !important;
-  text-transform: uppercase !important;
-  letter-spacing: 0.05em !important;
-  font-weight: 600 !important;
-}
-
-/* ── Search bar visibility in light mode ─────────────────────── */
-.VPNavBarSearch .DocSearch-Button {
-  background: rgba(255, 255, 255, 0.8) !important;
-  border: 1px solid rgba(37, 99, 235, 0.25) !important;
-  border-radius: 0.6rem !important;
-  box-shadow: 0 1px 4px rgba(37, 99, 235, 0.08) !important;
-}
-
-.dark .VPNavBarSearch .DocSearch-Button {
-  background: rgba(255, 255, 255, 0.05) !important;
-  border: 1px solid rgba(59, 130, 246, 0.2) !important;
-  box-shadow: none !important;
-}
-
-/* ── Footer link ─────────────────────────────────────────────── */
-.VPFooter a {
-  text-decoration: none !important;
-}
-
-.dark .VPFooter a:hover {
-  color: #ffffff !important;
-}
-
-.VPFooter a:hover {
-  color: var(--vp-c-brand-1) !important;
+.VPNavBar .VPMenu .VPMenuLink a[href$="/discussions"] span::after {
+  content: "Ask and share ideas";
 }

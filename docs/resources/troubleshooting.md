@@ -68,9 +68,9 @@ Install the **HEIF Image Extensions** from the Microsoft Store:
 
 ## Office files (.docx, .xlsx) don't preview
 
-Office file preview requires the **QL-Office plugin**:
-1. Download from [github.com/QL-Win/QuickLook.Plugin.Office](https://github.com/QL-Win/QuickLook.Plugin.OfficeViewer/releases)
-2. Press `space` on `.qlplugin` file to install
+Office file preview requires the **OfficeViewer plugin**:
+1. Download it from the [Available Plugins](https://github.com/QL-Win/QuickLook/wiki/Available-Plugins) page
+2. Select the `.qlplugin` file, press `Space` and click **Install**
 ---
 
 ## A plugin isn't working after install

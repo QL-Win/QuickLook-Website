@@ -5,19 +5,24 @@
         if (el) cardRefs[i] = el as HTMLElement;
       }
         ">
-      <div class="val ql-gradient-text">
-        <ClientOnly>
-          <CountUp v-if="s.numeric && s.raw > 0" :endVal="s.raw" :duration="2.2" :options="{
-            separator: ',',
-            suffix: s.suffix,
-            decimalPlaces: s.decimals,
-          }" :ref="(el) => {
-            if (el) countRefs[i] = el;
-          }
-            " />
-          <template #fallback>{{ s.v }}</template>
-        </ClientOnly>
-        <span v-if="!s.numeric">{{ s.v }}</span>
+      <div class="val">
+        <!-- While GitHub answers: a shimmering block in the shape of a number, never "..." -->
+        <span v-if="s.loading" class="sk" role="status" aria-label="Loading" />
+        <span v-else class="val-in">
+          <ClientOnly>
+            <CountUp v-if="s.numeric && s.raw > 0" :endVal="s.raw" :duration="2.2" :options="{
+              separator: ',',
+              suffix: s.suffix,
+              decimalPlaces: s.decimals,
+            }" :ref="(el) => {
+              if (el) countRefs[i] = el;
+            }
+              " />
+            <span v-else-if="s.numeric">{{ s.v }}</span>
+            <template #fallback>{{ s.v }}</template>
+          </ClientOnly>
+          <span v-if="!s.numeric">{{ s.v }}</span>
+        </span>
       </div>
       <div class="lbl">{{ s.l }}</div>
     </div>
@@ -32,14 +37,19 @@ const CountUp = defineAsyncComponent(() =>
   import('vue-countup-v3').then(m => m.ICountUp ?? m.default ?? m)
 )
 
-const { stats: repoStats, fetchRepoStats } = useRepoStats();
+const { stats: repoStats, error: statsError, fetchRepoStats } = useRepoStats();
+
+// True until GitHub has answered (or failed). Only the two GitHub numbers can be in this state.
+const waiting = computed(() => !repoStats.value && !statsError.value);
 
 const cardRefs = ref<HTMLElement[]>([]);
-const countRefs = ref<any[]>([]);
+// The CountUp components; each one has a start() method that plays its count-up
+const countRefs = ref<{ start?: () => void }[]>([]);
 
 const statItems = computed(() => [
   {
-    v: repoStats.value?.starsFormatted.display ?? "...",
+    v: repoStats.value?.starsFormatted.display ?? "—",
+    loading: waiting.value,
     raw: repoStats.value?.starsFormatted.endVal ?? 0,
     suffix: repoStats.value?.starsFormatted.suffix ?? "k",
     decimals: repoStats.value?.starsFormatted.decimals ?? 1,
@@ -47,7 +57,8 @@ const statItems = computed(() => [
     l: "GitHub Stars",
   },
   {
-    v: repoStats.value?.forksFormatted.display ?? "...",
+    v: repoStats.value?.forksFormatted.display ?? "—",
+    loading: waiting.value,
     raw: repoStats.value?.forksFormatted.endVal ?? 0,
     suffix: repoStats.value?.forksFormatted.suffix ?? "k",
     decimals: repoStats.value?.forksFormatted.decimals ?? 1,
@@ -55,8 +66,9 @@ const statItems = computed(() => [
     l: "Forks",
   },
   {
-    v: "50+",
-    raw: 50,
+    v: "300+",
+    loading: false,
+    raw: 300,
     suffix: "+",
     decimals: 0,
     numeric: true,
@@ -64,6 +76,7 @@ const statItems = computed(() => [
   },
   {
     v: "Free",
+    loading: false,
     raw: 0,
     suffix: "",
     decimals: 0,
@@ -98,32 +111,68 @@ onMounted(async () => {
 .stats-wrap {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 0.875rem;
+  gap: 14px;
   margin: 1.5rem 0;
 }
 
-@media (min-width: 540px) {
+@media (min-width: 640px) {
   .stats-wrap {
     grid-template-columns: repeat(4, 1fr);
   }
 }
 
 .stat {
-  padding: 1.25rem;
+  padding: 20px 12px;
   text-align: center;
 }
 
 .val {
-  font-size: 1.65rem;
-  font-weight: 800;
-  margin-bottom: 0.25rem;
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.25;
+  color: var(--vp-c-text-1);
 }
 
 .lbl {
-  font-size: 0.7rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--vp-c-text-3);
+  font-size: 12.5px;
+  color: var(--vp-c-text-2);
+}
+
+/* Loading placeholder: a soft block that shimmers, sized from the number's own font size so nothing jumps */
+.sk {
+  display: inline-block;
+  width: 3.4ch;
+  height: 0.78em;
+  vertical-align: -0.04em;
+  border-radius: var(--ql-r-xs);
+  background: linear-gradient(100deg, color-mix(in srgb, var(--vp-c-text-3) 16%, transparent) 30%, color-mix(in srgb, var(--vp-c-text-3) 34%, transparent) 50%, color-mix(in srgb, var(--vp-c-text-3) 16%, transparent) 70%) 100% 0 / 250% 100%;
+}
+
+.val-in {
+  display: inline-block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sk {
+    animation: sk-shimmer 1.4s linear infinite;
+  }
+
+  .val-in {
+    animation: val-in 0.5s var(--ql-ease) both;
+  }
+}
+
+@keyframes sk-shimmer {
+  to {
+    background-position: -150% 0;
+  }
+}
+
+@keyframes val-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
 }
 </style>

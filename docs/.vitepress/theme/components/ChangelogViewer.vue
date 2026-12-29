@@ -1,47 +1,15 @@
 <template>
   <div class="changelog-wrap">
     <div v-if="loading" class="cl-loading">
-      <svg
-        class="spin"
-        xmlns="http://www.w3.org/2000/svg"
-        width="24"
-        height="24"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-      >
-        <path d="M21 12a9 9 0 1 1-6.219-8.56" />
-      </svg>
+      <LoaderCircle class="spin" :size="24" :stroke-width="2" />
       <span>Loading changelog...</span>
     </div>
 
     <div v-else-if="error" class="cl-error ql-card">
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        width="20"
-        height="20"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-      >
-        <circle cx="12" cy="12" r="10" />
-        <line x1="12" y1="8" x2="12" y2="12" />
-        <line x1="12" y1="16" x2="12.01" y2="16" />
-      </svg>
-      <span
-        >Failed to load changelog.
-        <a
-          href="https://github.com/QL-Win/QuickLook/blob/master/CHANGELOG.md"
-          target="_blank"
-          >View on GitHub →</a
-        ></span
-      >
+      <CircleAlert :size="20" :stroke-width="2" />
+      <span>Failed to load changelog.
+        <a :href="githubUrl" target="_blank" rel="noopener noreferrer">View on GitHub
+          →</a></span>
     </div>
 
     <div v-else class="cl-content vp-doc" v-html="renderedHtml" />
@@ -49,20 +17,100 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from "vue";
+import { CircleAlert, LoaderCircle } from '@lucide/vue'
+import { computed, ref, onMounted } from "vue";
 
 const loading = ref(true);
 const error = ref(false);
 const renderedHtml = ref("");
 
-const RAW_URL =
-  "https://raw.githubusercontent.com/QL-Win/QuickLook/master/CHANGELOG.md";
+// Only show what has actually been released. The changelog on the "master" branch gets new entries
+// (for example a 4.6.1 section) before that version is published, so we ask GitHub for the latest
+// release and read the changelog as it was at that release's tag. Entries newer than the release are
+// also hidden, in case the tag's file already lists an unreleased version.
+const REPO = "QL-Win/QuickLook";
+const CACHE_KEY = "ql-latest-release";
+const CACHE_MS = 5 * 60 * 1000; // GitHub allows 60 API calls an hour per visitor, so remember the answer briefly
+
+// Where the text was read from: the release tag (such as "4.6.0"), or "master" if GitHub could not be asked.
+// The "View on GitHub" link points at the same place.
+const sourceRef = ref("master");
+const githubUrl = computed(
+  () => `https://github.com/${REPO}/blob/${encodeURIComponent(sourceRef.value)}/CHANGELOG.md`,
+);
+
+async function fetchLatestTag(): Promise<string | null> {
+  try {
+    const cached = JSON.parse(sessionStorage.getItem(CACHE_KEY) ?? "null");
+    if (cached && Date.now() - cached.at < CACHE_MS && typeof cached.tag === "string") return cached.tag;
+  } catch {
+    // storage unavailable (private window, blocked): just ask GitHub
+  }
+  try {
+    const res = await fetch(`https://api.github.com/repos/${REPO}/releases/latest`, {
+      headers: { Accept: "application/vnd.github+json" },
+    });
+    if (!res.ok) return null;
+    const tag = (await res.json()).tag_name;
+    if (typeof tag !== "string" || !tag) return null;
+    try {
+      sessionStorage.setItem(CACHE_KEY, JSON.stringify({ tag, at: Date.now() }));
+    } catch {
+      // not being able to cache is fine
+    }
+    return tag;
+  } catch {
+    return null;
+  }
+}
+
+// "v4.6.0" → [4, 6, 0]; anything that is not a version number → null
+function parseVersion(text: string): number[] | null {
+  const m = /^v?(\d+(?:\.\d+)*)/.exec(text.trim());
+  return m ? m[1].split(".").map(Number) : null;
+}
+
+// > 0 when a is newer than b ("4.10.0" is newer than "4.9.0")
+function compareVersions(a: number[], b: number[]): number {
+  for (let i = 0; i < Math.max(a.length, b.length); i++) {
+    const diff = (a[i] ?? 0) - (b[i] ?? 0);
+    if (diff !== 0) return diff;
+  }
+  return 0;
+}
+
+// Drops every "## x.y.z" section that is newer than the latest release; older ones are kept
+function hideUnreleased(md: string, released: number[]): string {
+  return md
+    .split(/(?=^## )/m)
+    .filter((part) => {
+      const version = part.startsWith("## ") ? parseVersion(part.slice(3)) : null;
+      return !version || compareVersions(version, released) <= 0;
+    })
+    .join("");
+}
+
+async function fetchChangelog(ref: string): Promise<string | null> {
+  const res = await fetch(`https://raw.githubusercontent.com/${REPO}/${encodeURIComponent(ref)}/CHANGELOG.md`);
+  return res.ok ? res.text() : null;
+}
+
+// The changelog comes from another site, so any HTML inside it is turned into plain text
+// first. Only the tags we create ourselves below end up in the page.
+function escapeHtml(text: string): string {
+  return text
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
 
 function parseMarkdown(md: string): string {
   return (
-    md
-      // blockquotes first (before any other rules)
-      .replace(/^ *> ?(.*)$/gm, (_, content) =>
+    escapeHtml(md)
+      // blockquotes first (before any other rules); ">" is "&gt;" after escaping
+      .replace(/^ *&gt; ?(.*)$/gm, (_, content) =>
         content.trim() ? `<blockquote>${content}</blockquote>` : ''
       )
       // h3 before h2 before h1 (order matters)
@@ -75,8 +123,9 @@ function parseMarkdown(md: string): string {
       .replace(/`([^`]+)`/g, "<code>$1</code>")
       // links
       .replace(
-        /\[([^\]]+)\]\(([^)]+)\)/g,
-        '<a href="$2" target="_blank" rel="noopener">$1</a>',
+        // only http(s) links; javascript: and similar are left as plain text
+        /\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g,
+        '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>',
       )
       // unordered list items
       .replace(/^[-*] (.+)$/gm, "<li>$1</li>")
@@ -93,10 +142,25 @@ function parseMarkdown(md: string): string {
 
 onMounted(async () => {
   try {
-    const res = await fetch(RAW_URL);
-    if (!res.ok) throw new Error("Failed to fetch");
-    const text = await res.text();
-    renderedHtml.value = parseMarkdown(text);
+    const tag = await fetchLatestTag();
+    let text: string | null = null;
+    if (tag) {
+      text = await fetchChangelog(tag);
+      if (text !== null) sourceRef.value = tag;
+    }
+    // No tag (GitHub unreachable) or the tag has no changelog file: use "master" instead
+    if (text === null) text = await fetchChangelog("master");
+    if (text === null) throw new Error("Failed to fetch");
+    // Hide anything newer than the latest release (older entries all stay)
+    const released = tag ? parseVersion(tag) : null;
+    if (released) text = hideUnreleased(text, released);
+    // Wrap each release (everything from one "##" to the next) in a card
+    renderedHtml.value = parseMarkdown(text)
+      .split(/(?=<h2>)/)
+      .map((part) =>
+        part.startsWith("<h2>") ? `<section class="release">${part}</section>` : part,
+      )
+      .join("");
   } catch {
     error.value = true;
   } finally {
@@ -108,6 +172,32 @@ onMounted(async () => {
 <style scoped>
 .changelog-wrap {
   margin: 1.5rem 0;
+}
+
+/* Timeline: :deep() reaches the HTML added with v-html */
+.cl-content :deep(.release) {
+  position: relative;
+  margin-left: 6px;
+  padding: 0 0 20px 28px;
+  border-left: 1px solid var(--ql-line);
+}
+
+.cl-content :deep(.release)::before {
+  content: "";
+  position: absolute;
+  left: -6px;
+  top: 28px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #2b95e8;
+  box-shadow: 0 0 14px #2b95e8;
+}
+
+.cl-content :deep(.release) h2 {
+  margin: 0 0 8px;
+  padding-top: 16px;
+  font-size: 1.25rem;
 }
 
 .cl-loading {
@@ -142,6 +232,7 @@ onMounted(async () => {
   from {
     transform: rotate(0deg);
   }
+
   to {
     transform: rotate(360deg);
   }

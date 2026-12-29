@@ -1,0 +1,16 @@
+{
+  // Cloudflare Workers config: serves the built VitePress site as static assets.
+  // "name" must match the Worker's name in the Cloudflare dashboard.
+  "name": "quicklook",
+  "compatibility_date": "2026-12-17",
+  // Builds the site before Wrangler uploads it, so it works even when the dashboard's build command is empty.
+  "build": {
+    "command": "npm run docs:build"
+  },
+  "assets": {
+    "directory": "./docs/.vitepress/dist"
+  },
+  // Needed by `npx wrangler preview` (branch and PR previews). An empty block is enough;
+  // the assets and compatibility settings above are reused.
+  "previews": {}
+}

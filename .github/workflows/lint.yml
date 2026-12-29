@@ -1,0 +1,39 @@
+name: Lint and build
+
+# Runs on every pull request, and on pushes to main, so a broken change is caught before it is merged.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# Only the newest run for a branch matters; a new push cancels the older one
+concurrency:
+  group: lint-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 26
+          cache: npm
+
+      # `npm ci` installs exactly what package-lock.json says, so CI uses the same versions as your computer
+      - name: Install dependencies
+        run: npm ci
+
+      # --max-warnings 0 makes warnings fail the check too, so the code stays at "0 problems"
+      - name: Lint
+        run: npm run lint -- --max-warnings 0
+
+      # Also proves the site still builds
+      - name: Build site
+        run: npm run docs:build

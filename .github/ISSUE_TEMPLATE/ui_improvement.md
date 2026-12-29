@@ -1,45 +1,69 @@
 ---
-name: 🎨 UI / UX Improvement
+name: UI / UX Improvement
 about: Suggest visual, layout, or user-experience improvements to the QuickLook docs site
 title: "[UI]: "
 labels: ui, enhancement
 ---
 
-## ✨ What Needs Improvement?
-Describe the UI/UX problem or limitation.
+<!-- Thanks for helping the site look and feel better! Screenshots or references make this much easier to act on. -->
 
----
+## What Needs Improvement
 
-## 🎯 Why Is This Needed?
-Explain how this improves usability, clarity, or aesthetics.
+<!-- Describe the UI/UX problem or limitation. -->
 
----
+## Why It Matters
 
-## 🧩 Affected Component
+<!-- How does this improve usability, clarity, or looks? -->
+
+## Affected Component
+
+**Layout**
+
 - [ ] Navigation bar
 - [ ] Sidebar
-- [ ] Homepage hero
+- [ ] Footer
+- [ ] 404 page
+- [ ] Mobile / Tablet layout
+
+**Home page**
+
+- [ ] Hero
 - [ ] Stats / CountUp section
-- [ ] Install tabs
-- [ ] Plugin cards
 - [ ] Format chips
 - [ ] CTA section
-- [ ] Mobile / Tablet layout
+
+**Components**
+
+- [ ] Install tabs
+- [ ] Copy button / toast
+- [ ] Plugin cards
+- [ ] Docs code blocks
+- [ ] Search
+- [ ] Theme switch
+- [ ] Changelog page
+- [ ] Loading states
+
+**Theme**
+
+- [ ] Light mode
 - [ ] Dark mode
-- [ ] Footer
-- [ ] Other: ___
 
----
+**Other**
 
-## 🧠 Suggested Solution
-Describe your idea or approach.
+- [ ] Other: \_\_\_
 
----
+## Suggested Solution
 
-## 📸 References / Mockups
-Screenshots, Figma links, examples from other websites, etc.
+<!-- Describe your idea or approach. -->
 
----
+## References / Mockups
 
-## 📝 Additional Context
-Optional notes or constraints.
+<!-- Screenshots, Figma links, examples from other websites. -->
+
+| Current | Idea |
+| :-----: | :--: |
+|         |      |
+
+## Additional Context
+
+<!-- Optional notes or constraints. -->

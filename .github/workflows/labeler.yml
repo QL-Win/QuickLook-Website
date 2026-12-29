@@ -2,7 +2,8 @@ name: Auto Label Pull Requests
 
 on:
   pull_request:
-    types: [opened, synchronize]
+    # Only when the PR is opened. "synchronize" (every new push) is left out on purpose.
+    types: [opened]
 
 jobs:
   label:

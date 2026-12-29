@@ -1,49 +1,64 @@
-## 📌 Summary
-Brief explanation of what this PR changes on the QuickLook docs site.
+<!--
+Thanks for contributing to the QuickLook docs site!
+Fill in what applies and delete what does not. Screenshots are required for any visual change.
+-->
 
----
+## Summary
 
-## 🎯 Type of Change
+<!-- One or two sentences: what changes, and why. -->
+
+## Type of Change
+
 - [ ] UI / UX update
 - [ ] Bug fix
 - [ ] Content update (page, section, wording)
 - [ ] New page added
 - [ ] Performance improvement
 - [ ] Accessibility improvement
+- [ ] Refactor / code cleanup
+- [ ] Tooling / CI (lint, workflows, templates)
 - [ ] Dependency update
 - [ ] Config change
 
----
+## What Changed
 
-## 🔍 What Was Changed?
--
--
--
+<!-- Short bullet list. Name the files or components if it helps the reviewer. -->
 
----
+- …
+- …
+- …
 
-## 🧪 Testing Checklist
-- [ ] Site runs locally without errors (`npm run docs:dev`)
-- [ ] Build passes (`npm run docs:build`)
-- [ ] No console warnings/errors
-- [ ] Responsive on mobile, tablet, desktop
-- [ ] Dark theme verified
-- [ ] Animations smooth and intentional
-- [ ] Links and navigation work correctly
+## Testing
 
----
+**Required** (CI runs the first two on every PR)
 
-## 📸 Screenshots / Recordings
-**Required for UI changes**
+- [ ] `npm run lint` reports **0 problems** (warnings fail the check)
+- [ ] `npm run docs:build` passes
+- [ ] The site runs locally without console errors (`npm run docs:dev`)
 
----
+**For UI changes**
 
-## 📂 Related Issues
-Closes #issue-number (if applicable)
+- [ ] Checked in **light** and **dark** theme
+- [ ] Checked on **phone**, **tablet** and **desktop** widths
+- [ ] Animations still work, and the page is fine with **reduce motion** turned on
+- [ ] Keyboard focus (Tab) looks right on anything new
+- [ ] Uses the `--ql-*` colour variables and the radius scale (no hardcoded colours or pixel radii)
+- [ ] Links and navigation work
 
----
+## Screenshots / Recordings
 
-## ✅ Final Checklist
-- [ ] Code follows project structure
-- [ ] No unnecessary files or changes
-- [ ] Self-reviewed before submitting
+**Required for UI changes.** Show both themes if the change is visual.
+
+| Before | After |
+| :----: | :---: |
+|        |       |
+
+## Related Issues
+
+<!-- Closes #123 -->
+
+## Final Checklist
+
+- [ ] Follows the project structure (see `file-structure.md`)
+- [ ] No unnecessary files or unrelated changes
+- [ ] I reviewed my own changes before submitting

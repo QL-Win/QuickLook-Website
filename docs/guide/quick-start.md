@@ -26,42 +26,18 @@ A preview window appears instantly. That's it!
 
 ---
 
-## Customising QuickLook
+## Tray icon
+
+**Right-click the tray icon** to quit QuickLook or restart it after installing a plugin.
 
 ::: warning Still in Development
-The Settings panel is not yet available. This feature is currently being worked on and will be included in a future release.
-:::
-
-**Right-click the tray icon** to access:
-
-| Option | Description |
-|---|---|
-| **Settings** | Remap hotkeys, change UI theme, manage plugins |
-| **Pause** | Temporarily disable the Space hotkey |
-| **Plugins** | View, enable/disable or remove installed plugins |
-| **About** | Version info and links |
-
-## Changing the Hotkey
-
-::: warning Still in Development
-The Settings panel is not yet available. This feature is currently being worked on and will be included in a future release.
-:::
-
-If `Space` conflicts with another app:
-
-1. Right-click the tray icon → **Settings**
-2. Click the key binding under **Hotkey**
-3. Press your preferred key or combination (e.g. `Alt+Space`)
-4. Click **Save**
-
-::: tip Popular alternatives
-`Alt+Space` — avoids conflicts with most apps  
-`Ctrl+Space` — common in developer tools  
-`Q` — minimalist, single-key approach
+A Settings panel (custom hotkeys, theme and plugin management) is not available yet. It is planned for a future release.
 :::
 
 ## What's Next?
 
-- [See all supported formats →](/features/file-support)
-- [Browse plugins →](/features/plugins)
-- [System Requirements →](/resources/requirements)
+<LearnMore :links="[
+  { text: 'See all supported formats', href: '/features/file-support', icon: 'file' },
+  { text: 'Browse plugins', href: '/features/plugins', icon: 'puzzle' },
+  { text: 'System Requirements', href: '/resources/requirements', icon: 'requirements' },
+]" />

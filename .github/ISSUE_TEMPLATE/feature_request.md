@@ -1,34 +1,32 @@
 ---
-name: 💡 Docs Feature Request
+name: Docs Feature Request
 about: Request a new page, section, interaction, or website feature for the QuickLook docs
 title: "[Feature]: "
 labels: enhancement
 ---
 
-## 💡 Feature Summary
-Briefly describe the feature or addition.
+<!-- Thanks for the idea! A clear use case makes it much easier to plan. -->
 
----
+## Feature Summary
 
-## 🎯 Use Case
-Who is this for and why is it useful?
+<!-- One or two sentences: what should be added? -->
 
----
+## Use Case
 
-## 📄 Relevant Page(s)
-Which page(s) does this affect, or should a new page be created?
+<!-- Who is this for, and what problem does it solve? -->
 
----
+## Relevant Page(s)
 
-## 🧩 Proposed Implementation
-How should it work on the website?
+<!-- Which pages does it affect, or should a new page be created? -->
 
----
+## Proposed Implementation
 
-## 📐 Design Ideas (Optional)
-Mockups, sketches, or references.
+<!-- How should it work on the website? -->
 
----
+## Design Ideas _(optional)_
 
-## 📝 Extra Notes
-Anything else to consider.
+<!-- Mockups, sketches, or links to sites that do it well. -->
+
+## Extra Notes
+
+<!-- Anything else to consider. -->
