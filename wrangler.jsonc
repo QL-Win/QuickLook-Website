@@ -5,5 +5,8 @@
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./docs/.vitepress/dist"
-  }
+  },
+  // Needed by `npx wrangler preview` (branch and PR previews). An empty block is enough;
+  // the assets and compatibility settings above are reused.
+  "previews": {}
 }
