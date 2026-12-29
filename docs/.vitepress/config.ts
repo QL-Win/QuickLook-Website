@@ -8,7 +8,7 @@ export default defineConfig({
   cleanUrls: true,
 
   sitemap: {
-    hostname: 'https://quicklookapp.vercel.app',
+    hostname: 'https://quicklook.fluenteam.app',
   },
 
   transformPageData(pageData) {
@@ -29,7 +29,7 @@ export default defineConfig({
     const path = pageData.relativePath
       .replace(/(^|\/)index\.md$/, '$1')
       .replace(/\.md$/, '')
-    const canonicalUrl = `https://quicklookapp.vercel.app/${path}`
+    const canonicalUrl = `https://quicklook.fluenteam.app/${path}`
 
     pageData.frontmatter.head ??= []
     pageData.frontmatter.head.push([
@@ -77,11 +77,11 @@ export default defineConfig({
     ],
     ['meta', { property: 'og:title', content: 'QuickLook - Instant File Previews for Windows' }],
     ['meta', { property: 'og:description', content: 'Bring macOS Quick Look to Windows. Press Space to instantly preview images, videos, PDFs, code, and 300+ file formats — no app needed.' }],
-    ['meta', { property: 'og:image', content: 'https://quicklookapp.vercel.app/og-image.jpg' }],
-    ['meta', { property: 'og:url', content: 'https://quicklookapp.vercel.app' }],
+    ['meta', { property: 'og:image', content: 'https://quicklook.fluenteam.app/og-image.jpg' }],
+    ['meta', { property: 'og:url', content: 'https://quicklook.fluenteam.app' }],
     ['meta', { property: 'og:type', content: 'website' }],
     ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
-    ['meta', { name: 'twitter:image', content: 'https://quicklookapp.vercel.app/og-image.jpg' }],
+    ['meta', { name: 'twitter:image', content: 'https://quicklook.fluenteam.app/og-image.jpg' }],
   ],
 
   themeConfig: {

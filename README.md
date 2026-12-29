@@ -8,14 +8,14 @@
 
 <br/>
 
-[![Live Site](https://img.shields.io/badge/🌐%20Live%20Site-quicklookapp.vercel.app-2563eb?style=for-the-badge&logoColor=white)](https://quicklookapp.vercel.app)
+[![Live Site](https://img.shields.io/badge/🌐%20Live%20Site-quicklook.fluenteam.app-2563eb?style=for-the-badge&logoColor=white)](https://quicklook.fluenteam.app)
 
 <br/>
 
 [![VitePress](https://img.shields.io/badge/VitePress-1.6-646cff?style=for-the-badge&logo=vite&logoColor=white)](https://vitepress.dev)
 [![Vue](https://img.shields.io/badge/Vue-3-42b883?style=for-the-badge&logo=vue.js&logoColor=white)](https://vuejs.org)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-v4-38bdf8?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
-[![Vercel](https://img.shields.io/badge/Vercel-Deployed-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://vercel.com)
+[![Cloudflare Pages](https://img.shields.io/badge/Cloudflare%20Pages-Deployed-f38020?style=for-the-badge&logo=cloudflare&logoColor=white)](https://pages.cloudflare.com)
 [![License](https://img.shields.io/badge/License-GPL--3.0-22c55e?style=for-the-badge&logo=opensourceinitiative&logoColor=white)](https://github.com/QL-Win/QuickLook?tab=GPL-3.0-1-ov-file)
 
 </div>
@@ -82,15 +82,15 @@ It shows a ✅ or ❌ on the PR with logs. It does not create a preview link; th
 
 ## 🛠️ Tech Stack
 
-|                                                                                                 | Tool                                                               | Purpose                                            |
-| ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ | -------------------------------------------------- |
-| <img src="https://vitepress.dev/vitepress-logo-mini.svg" width="20"/>                           | [VitePress](https://vitepress.dev)                                 | Static site generator                              |
-| <img src="https://vuejs.org/logo.svg" width="20"/>                                              | [Vue 3](https://vuejs.org)                                         | Component framework                                |
-| <img src="https://tailwindcss.com/favicons/favicon-32x32.png" width="20"/>                      | [Tailwind CSS v4](https://tailwindcss.com)                         | Utility-first CSS                                  |
-| <img src="https://fonts.gstatic.com/s/i/productlogos/googleg/v6/24px.svg" width="20"/>          | [Geist](https://fonts.google.com/specimen/Geist)                   | UI font                                            |
-| <img src="https://fonts.gstatic.com/s/i/productlogos/googleg/v6/24px.svg" width="20"/>          | [JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono) | Code font                                          |
-| 🔍                                                                                              | [ESLint](https://eslint.org)                                       | Code checks (`npm run lint`, also run on every PR) |
-| <img src="https://assets.vercel.com/image/upload/front/favicon/vercel/favicon.ico" width="20"/> | [Vercel](https://vercel.com)                                       | Hosting & deployment                               |
+|                                                                                        | Tool                                                               | Purpose                                            |
+| -------------------------------------------------------------------------------------- | ------------------------------------------------------------------ | -------------------------------------------------- |
+| <img src="https://vitepress.dev/vitepress-logo-mini.svg" width="20"/>                  | [VitePress](https://vitepress.dev)                                 | Static site generator                              |
+| <img src="https://vuejs.org/logo.svg" width="20"/>                                     | [Vue 3](https://vuejs.org)                                         | Component framework                                |
+| <img src="https://tailwindcss.com/favicons/favicon-32x32.png" width="20"/>             | [Tailwind CSS v4](https://tailwindcss.com)                         | Utility-first CSS                                  |
+| <img src="https://fonts.gstatic.com/s/i/productlogos/googleg/v6/24px.svg" width="20"/> | [Geist](https://fonts.google.com/specimen/Geist)                   | UI font                                            |
+| <img src="https://fonts.gstatic.com/s/i/productlogos/googleg/v6/24px.svg" width="20"/> | [JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono) | Code font                                          |
+| 🔍                                                                                     | [ESLint](https://eslint.org)                                       | Code checks (`npm run lint`, also run on every PR) |
+| ☁️                                                                                     | [Cloudflare Pages](https://pages.cloudflare.com)                   | Hosting & deployment                               |
 
 ---
 

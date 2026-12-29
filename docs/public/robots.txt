@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://quicklookapp.vercel.app/sitemap.xml
+Sitemap: https://quicklook.fluenteam.app/sitemap.xml
