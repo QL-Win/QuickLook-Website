@@ -1,0 +1,7 @@
+# Keep the free workers.dev addresses out of search results, so Google only indexes quicklook.fluenteam.app.
+# The custom domain does not match these rules, so it stays indexable.
+https://quicklook.mccoy39082.workers.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.:subdomain.workers.dev/*
+  X-Robots-Tag: noindex

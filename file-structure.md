@@ -9,7 +9,7 @@ quicklook-website/
 │                                 #   (VitePress, Tailwind, Lenis, lucide icons, countup, ESLint tools)
 ├── package-lock.json             # Exact dependency versions (commit this)
 ├── eslint.config.js              # ESLint rules (JS, TypeScript and Vue files)
-├── vercel.json                   # Vercel settings (clean URLs)
+├── wrangler.jsonc                # Cloudflare Workers config (serves docs/.vitepress/dist)
 ├── README.md                     # Project overview and quick start
 ├── CONTRIBUTING.md               # How to contribute
 ├── file-structure.md             # This file
@@ -50,6 +50,7 @@ quicklook-website/
     │   ├── site.webmanifest      # Web app manifest (name, colours, icons)
     │   ├── preview.webp          # The photo shown in the demo and cards
     │   ├── og-image.jpg          # Link preview image (1200x630)
+    │   ├── _headers              # Cloudflare headers: noindex on the workers.dev addresses
     │   └── robots.txt
     │
     └── .vitepress/
