@@ -64,7 +64,7 @@ export default defineConfig({
     ['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
     ['link', { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' }],
     ['link', { href: 'https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap', rel: 'stylesheet' }],
-    ['meta', { name: 'google-site-verification', content: 'MjSYSLZBMJL41aJfzFTW1eP8jC65mJ6yYx6e_9-Neq8' }],
+    ['meta', { name: 'google-site-verification', content: 'l0niT5ag7cEyBXdJxI1W86455TB776vSRfNSepwSp_Q' }],
     // Colour of the phone browser bar. It matches the blue glow at the very top of the page, then changes to the
     // plain page colour once you scroll away from it. The two media metas are the no-JavaScript fallback; the
     // script keeps ONE tag in sync with the site's own light/dark switch (which can differ from the phone's).
