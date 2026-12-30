@@ -82,6 +82,33 @@ export default defineConfig({
     ['meta', { property: 'og:type', content: 'website' }],
     ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
     ['meta', { name: 'twitter:image', content: 'https://quicklook.fluenteam.app/og-image.jpg' }],
+    // Structured data: tells Google the site name and links the site to the QuickLook software.
+    [
+      'script',
+      { type: 'application/ld+json' },
+      JSON.stringify({
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'WebSite',
+            name: 'QuickLook',
+            url: 'https://quicklook.fluenteam.app/',
+          },
+          {
+            '@type': 'SoftwareApplication',
+            name: 'QuickLook',
+            description: 'Press Space to instantly preview files on Windows, like macOS Quick Look.',
+            operatingSystem: 'Windows',
+            applicationCategory: 'UtilitiesApplication',
+            url: 'https://quicklook.fluenteam.app/',
+            downloadUrl: 'https://github.com/QL-Win/QuickLook/releases',
+            license: 'https://www.gnu.org/licenses/gpl-3.0.html',
+            offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+            sameAs: ['https://github.com/QL-Win/QuickLook'],
+          },
+        ],
+      }),
+    ],
   ],
 
   themeConfig: {
