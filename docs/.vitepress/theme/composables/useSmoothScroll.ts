@@ -5,8 +5,20 @@ import type Lenis from 'lenis'
 // Lenis takes over the wheel and moves the page itself a little each frame; everything else
 // (the scrollbar, keyboard, Ctrl+F, the "scrolled" navbar) keeps working because the page is
 // still scrolled natively.
+// Kept outside the function so scrollToTop() below can use it too. It stays null on the server,
+// on touch devices and for people who asked for less motion.
+let lenis: Lenis | null = null
+
+export function scrollToTop() {
+    if (lenis) {
+        lenis.scrollTo(0)
+        return
+    }
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' })
+}
+
 export function useSmoothScroll() {
-    let lenis: Lenis | null = null
     let frame = 0
 
     onMounted(async () => {
