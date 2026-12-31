@@ -42,7 +42,8 @@ quicklook-website/
     │   └── troubleshooting.md    # Common problems and fixes
     │
     ├── public/                   # Served as-is from the site root
-    │   ├── favicon.ico / favicon.webp / logo.svg   # logo.svg is the official icon (homepage call-to-action)
+    │   ├── favicon.ico / favicon.webp / logo.svg   # logo.svg is the official icon (call-to-action)
+    │   ├── logo-flat.svg         # The earlier flat blue icon, used in the navbar and footer
     │   ├── favicon-16.png / favicon-32.png   # Browser tab icons
     │   ├── apple-touch-icon.png  # iPhone/iPad home screen icon (180x180)
     │   ├── icon-192.png / icon-512.png       # App icons used by the manifest

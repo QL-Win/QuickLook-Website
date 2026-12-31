@@ -112,7 +112,7 @@ export default defineConfig({
   ],
 
   themeConfig: {
-    logo: '/favicon.webp',
+    logo: '/logo-flat.svg',
     siteTitle: 'QuickLook',
 
     search: {

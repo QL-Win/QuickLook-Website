@@ -2,7 +2,7 @@
     <!-- A small floating glass pill. Shown on the home page only. The text comes from `footer` in config.ts. -->
     <footer v-if="frontmatter.layout === 'home'" class="site-footer">
         <div class="pill">
-            <span class="brand"><img draggable="false" :src="withBase('/favicon.webp')" alt="" />QuickLook</span>
+            <span class="brand"><img draggable="false" :src="withBase('/logo-flat.svg')" alt="" />QuickLook</span>
             <span class="divider" aria-hidden="true" />
             <span class="credit">
                 {{ credit.owner }}<span v-if="credit.by" class="by"> · {{ credit.by }}
@@ -15,8 +15,8 @@
         <!-- Phones only: the credit moves out of the pill so the pill stays on one line -->
         <p v-if="credit.link" class="by-phone">
             {{ credit.by }}
-            <a :href="credit.link.href" target="_blank" rel="noopener" :data-text="credit.link.text">{{ credit.link.text
-                }}</a>
+            <a :href="credit.link.href" target="_blank" rel="noopener"
+                :data-text="credit.link.text">{{ credit.link.text }}</a>
         </p>
     </footer>
 </template>
