@@ -2,7 +2,7 @@
   <section class="wrap">
     <div class="ql-card cta ql-reveal">
       <div class="cta-bg" aria-hidden="true"><i /><i /></div>
-      <div class="cta-logo"><img :src="withBase('/logo.webp')" alt="" /></div>
+      <div class="cta-logo"><img :src="withBase('/logo.svg')" alt="" /></div>
       <h2>Ready to speed up your workflow?</h2>
       <p>Join thousands of developers and power users. Free, always.</p>
       <div class="buttons">
@@ -137,10 +137,16 @@ onMounted(fetchRelease)
   }
 }
 
+/* The icon has a transparent background, so the glass tile shows behind it.
+   The padding centres it: its artwork sits close to the top and bottom edges and leans left (the door is heavy),
+   so there is a little more space on the left than on the right. */
 .cta img {
   display: block;
   width: 108px;
   height: 108px;
+  box-sizing: border-box;
+  padding: 8px 5px 8px 11px;
+  object-fit: contain;
   border-radius: var(--ql-r-xl);
   box-shadow: inset 0 1px rgba(255, 255, 255, 0.3), 0 24px 50px -16px #0063af;
 }
