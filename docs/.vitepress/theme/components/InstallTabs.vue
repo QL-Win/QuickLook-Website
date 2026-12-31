@@ -113,8 +113,8 @@
 
     <!-- Toast: a ring around the check empties as the toast times out. Hovering pauses it; the X closes it. -->
     <Transition name="toast">
-      <div v-if="toastName" class="toast" :class="{ paused: toastPaused }" role="status" @mouseenter="pauseToast"
-        @mouseleave="resumeToast">
+      <div v-if="toastName" class="toast" :class="{ paused: toastPaused, failed: copyFailed }" role="status"
+        @mouseenter="pauseToast" @mouseleave="resumeToast">
         <!-- The key restarts the ring when you copy again while a toast is still showing -->
         <span :key="toastKey" class="t-ring" aria-hidden="true">
           <svg viewBox="0 0 44 44">
@@ -122,12 +122,13 @@
             <circle class="prg" cx="22" cy="22" r="19" />
           </svg>
           <span class="ck">
-            <Check :size="18" :stroke-width="3" />
+            <X v-if="copyFailed" :size="18" :stroke-width="3" />
+            <Check v-else :size="18" :stroke-width="3" />
           </span>
         </span>
         <span class="t-txt">
-          <b>Copied to clipboard</b>
-          <small>{{ toastName }} command</small>
+          <b>{{ copyFailed ? "Couldn't copy" : 'Copied to clipboard' }}</b>
+          <small>{{ copyFailed ? 'Select the command and copy it by hand' : `${toastName} command` }}</small>
         </span>
         <button class="t-x" aria-label="Dismiss" @click="closeToast">
           <X :size="14" :stroke-width="2.4" />
@@ -152,6 +153,7 @@ const copied = ref('') // name of the package manager whose command was just cop
 const toastName = ref('') // e.g. "WinGet"; empty means no toast
 const toastKey = ref(0) // changes on every copy so the ring restarts
 const toastPaused = ref(false)
+const copyFailed = ref(false) // true when the browser refused to copy
 
 function handleDownload() {
   downloadLatest()
@@ -205,11 +207,16 @@ function closeToast() {
   toastName.value = ''
 }
 
-// Copies a command, turns the button green for a moment and shows the toast
+// Copies a command and shows the toast. The button only turns green if the copy really worked.
 let timer: ReturnType<typeof setTimeout>
-function copy(code: string, name: string) {
-  navigator.clipboard.writeText(code)
-  copied.value = name
+async function copy(code: string, name: string) {
+  try {
+    await navigator.clipboard.writeText(code)
+    copyFailed.value = false
+  } catch {
+    copyFailed.value = true // blocked by the browser, or no clipboard support
+  }
+  copied.value = copyFailed.value ? '' : name
   toastName.value = name.replace(/^[^\p{L}]+/u, '') // drop the emoji from the label
   toastKey.value++
   toastPaused.value = false
@@ -749,6 +756,15 @@ html.dark .toast {
   display: grid;
   place-items: center;
   color: #16a34a;
+}
+
+/* Copy failed: red instead of green */
+.toast.failed .prg {
+  stroke: #ef4444;
+}
+
+.toast.failed .ck {
+  color: #dc2626;
 }
 
 html.dark .ck {

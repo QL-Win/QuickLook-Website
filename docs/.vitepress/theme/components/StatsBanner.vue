@@ -1,6 +1,6 @@
 <template>
   <div class="stats-wrap">
-    <div class="ql-card stat ql-reveal" v-for="(s, i) in statItems" :key="i"
+    <div v-for="(s, i) in statItems" :key="i" class="ql-card stat ql-reveal" :class="{ visible: shown[i] }"
       :style="{ transitionDelay: i * 0.08 + 's' }" :ref="(el) => {
         if (el) cardRefs[i] = el as HTMLElement;
       }
@@ -10,14 +10,12 @@
         <span v-if="s.loading" class="sk" role="status" aria-label="Loading" />
         <span v-else class="val-in">
           <ClientOnly>
-            <CountUp v-if="s.numeric && s.raw > 0" :endVal="s.raw" :duration="2.2" :options="{
+            <!-- Created only once the card is on screen; it starts counting as soon as it appears -->
+            <CountUp v-if="shown[i] && s.numeric && s.raw > 0" :endVal="s.raw" :duration="2.2" :options="{
               separator: ',',
               suffix: s.suffix,
               decimalPlaces: s.decimals,
-            }" :ref="(el) => {
-              if (el) countRefs[i] = el;
-            }
-              " />
+            }" />
             <span v-else-if="s.numeric">{{ s.v }}</span>
             <template #fallback>{{ s.v }}</template>
           </ClientOnly>
@@ -30,7 +28,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, onMounted, defineAsyncComponent } from "vue";
+import { ref, computed, onMounted, onBeforeUnmount, defineAsyncComponent } from "vue";
 import { useRepoStats } from "../composables/useRepoStats.ts";
 
 const CountUp = defineAsyncComponent(() =>
@@ -43,8 +41,9 @@ const { stats: repoStats, error: statsError, fetchRepoStats } = useRepoStats();
 const waiting = computed(() => !repoStats.value && !statsError.value);
 
 const cardRefs = ref<HTMLElement[]>([]);
-// The CountUp components; each one has a start() method that plays its count-up
-const countRefs = ref<{ start?: () => void }[]>([]);
+// shown[i] turns true the first time card i scrolls into view
+const shown = ref<boolean[]>([]);
+let observer: IntersectionObserver | undefined;
 
 const statItems = computed(() => [
   {
@@ -85,26 +84,24 @@ const statItems = computed(() => [
   },
 ]);
 
-onMounted(async () => {
-  await fetchRepoStats();
-
-  const obs = new IntersectionObserver(
+onMounted(() => {
+  // Start the fade-in first, so the cards never wait for GitHub
+  observer = new IntersectionObserver(
     (entries) =>
       entries.forEach((e) => {
-        if (e.isIntersecting) {
-          e.target.classList.add("visible");
-          const idx = cardRefs.value.indexOf(e.target as HTMLElement);
-          if (idx !== -1) {
-            // small delay so CountUp has mounted before we call start
-            setTimeout(() => countRefs.value[idx]?.start?.(), 150);
-          }
-          obs.unobserve(e.target);
-        }
+        if (!e.isIntersecting) return;
+        shown.value[cardRefs.value.indexOf(e.target as HTMLElement)] = true;
+        observer?.unobserve(e.target);
       }),
     { threshold: 0.3 },
   );
-  cardRefs.value.forEach((el) => el && obs.observe(el));
+  cardRefs.value.forEach((el) => el && observer!.observe(el));
+
+  // Not awaited: the GitHub numbers fill in when they arrive
+  fetchRepoStats();
 });
+
+onBeforeUnmount(() => observer?.disconnect());
 </script>
 
 <style scoped>
