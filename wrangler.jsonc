@@ -8,7 +8,10 @@
     "command": "npm run docs:build"
   },
   "assets": {
-    "directory": "./docs/.vitepress/dist"
+    "directory": "./docs/.vitepress/dist",
+    // For addresses that don't exist, send the site's own 404.html with a 404 status
+    // (without this, Cloudflare returns an empty 404 and the browser shows its own error page).
+    "not_found_handling": "404-page"
   },
   // Needed by `npx wrangler preview` (branch and PR previews). An empty block is enough;
   // the assets and compatibility settings above are reused.
