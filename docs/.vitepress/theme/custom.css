@@ -1716,3 +1716,10 @@ h4,
 .VPNavBar .VPMenu .VPMenuLink a[href$="/discussions"] span::after {
   content: "Ask and share ideas";
 }
+
+/* Hide VitePress's own "Return to top" (in the phone and tablet "On this page" bar);
+   BackToTop.vue replaces it. The second rule is for pages with no headings, such as the Changelog. */
+body .VPLocalNavOutlineDropdown .header,
+body .VPLocalNavOutlineDropdown>button:not(:has(.menu-text)) {
+  display: none;
+}

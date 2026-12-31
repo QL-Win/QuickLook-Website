@@ -80,6 +80,7 @@ quicklook-website/
             │   ├── FeatureGrid.vue       # Features overview cards
             │   ├── FormatTable.vue       # File type groups
             │   ├── InstallTabs.vue       # Store / GitHub / WinGet tabs, copy button and toast
+            │   ├── BackToTop.vue         # Floating back-to-top button (docs pages only)
             │   ├── NotFound.vue          # Custom 404 page (shown through the not-found slot)
             │   ├── LearnMore.vue         # Pill links used for "Learn more" / "Next steps" at the end of a docs page
             │   ├── PluginCard.vue        # Plugin cards

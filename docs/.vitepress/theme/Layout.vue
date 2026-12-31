@@ -1,12 +1,16 @@
 <template>
   <Layout>
     <template #not-found><NotFound /></template>
-    <template #layout-bottom><SiteFooter /></template>
+    <template #layout-bottom>
+      <SiteFooter />
+      <BackToTop />
+    </template>
   </Layout>
 </template>
 
 <script setup lang="ts">
 import DefaultTheme from 'vitepress/theme'
+import BackToTop from './components/BackToTop.vue'
 import NotFound from './components/NotFound.vue'
 import SiteFooter from './components/SiteFooter.vue'
 import { useHeaderScroll } from './composables/useHeaderScroll'
