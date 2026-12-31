@@ -80,6 +80,7 @@ export default defineConfig({
     ['meta', { property: 'og:image', content: 'https://quicklook.fluenteam.app/og-image.jpg' }],
     ['meta', { property: 'og:url', content: 'https://quicklook.fluenteam.app' }],
     ['meta', { property: 'og:type', content: 'website' }],
+    ['meta', { property: 'og:site_name', content: 'QuickLook' }],
     ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
     ['meta', { name: 'twitter:image', content: 'https://quicklook.fluenteam.app/og-image.jpg' }],
     // Structured data: tells Google the site name and links the site to the QuickLook software.
