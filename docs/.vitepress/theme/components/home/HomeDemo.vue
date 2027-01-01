@@ -2,13 +2,13 @@
   <section class="hero" :style="{ '--scroll': scroll }">
     <div class="grid-lines" aria-hidden="true" />
     <h1 class="title">
-      {{ titleTop }}<br />{{ titleBottom }}
+      {{ t('hero.title1') }}<template v-if="t('hero.title2')"><br />{{ t('hero.title2') }}</template>
     </h1>
-    <p class="tagline">{{ frontmatter.homeHero.tagline }}</p>
+    <p class="tagline">{{ t('hero.tagline') }}</p>
     <div class="buttons">
-      <DownloadButton class="btn ql-pri">{{ frontmatter.homeHero.actions[0].text }}</DownloadButton>
-      <a class="btn ghost" :href="withBase(frontmatter.homeHero.actions[1].link)">
-        {{ frontmatter.homeHero.actions[1].text }}
+      <DownloadButton class="btn ql-pri">{{ t('hero.download') }}</DownloadButton>
+      <a class="btn ghost" :href="withBase('/guide/introduction')">
+        {{ t('hero.getStarted') }}
       </a>
     </div>
 
@@ -39,10 +39,9 @@
         <div class="win main">
           <div class="bar">
             <img draggable="false" :src="withBase('/favicon.webp')" alt="" />mountain-lake.jpg
-            <span class="tools"><em>Open with Photos</em><span>⛶</span><span>✕</span></span>
+            <span class="tools"><em>{{ t('demo.openWith') }}</em><span>⛶</span><span>✕</span></span>
           </div>
-          <img class="photo" draggable="false" :src="withBase('/preview.webp')"
-            alt="QuickLook previewing a photo of mountains and a lake" />
+          <img class="photo" draggable="false" :src="withBase('/preview.webp')" :alt="t('demo.photoAlt')" />
         </div>
         <div class="win side s3" aria-hidden="true">
           <div class="bar">interview.mp3<span class="tools">2:14</span></div>
@@ -53,12 +52,12 @@
         <div class="win side s4" aria-hidden="true">
           <div class="bar">assets.zip<span class="tools">12 MB</span></div>
           <div class="zip">
-            <div><s />icons<em>18 items</em></div>
+            <div><s />icons<em>{{ t('demo.items', { n: 18 }) }}</em></div>
             <div><s />logo.webp<em>5 KB</em></div>
             <div><s />og-image.png<em>64 KB</em></div>
           </div>
         </div>
-        <button class="ql-key space" type="button" :aria-pressed="open" aria-label="Open or close the demo preview"
+        <button class="ql-key space" type="button" :aria-pressed="open" :aria-label="t('demo.spaceLabel')"
           @click="toggle">
           <span v-if="pulse" :key="pulse" class="ripple" aria-hidden="true" />
           <span class="shine" aria-hidden="true" />
@@ -66,8 +65,10 @@
         </button>
         <!-- Tells visitors the key works: keyboard on desktop, tap on touch screens -->
         <p class="hint" aria-live="polite">
-          <span class="hint-key">Press <b>Space</b></span><span class="hint-tap">Tap the key</span>
-          to {{ open ? 'close' : 'open' }} the preview
+          <span
+            class="hint-key">{{ t('demo.pressBefore') }}<b>{{ t('demo.pressKey') }}</b>{{ t('demo.pressAfter') }}</span><span
+            class="hint-tap">{{ t('demo.hintTap') }}</span>
+          {{ open ? t('demo.hintClose') : t('demo.hintOpen') }}
         </p>
       </div>
     </div>
@@ -75,18 +76,17 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue'
-import { useData, withBase } from 'vitepress'
+import { ref } from 'vue'
+import { withBase } from 'vitepress'
+import { useT } from '../../composables/useT'
 import { useSpaceToggle } from '../../composables/useSpaceToggle'
 import { useScrollParallax } from '../../composables/useScrollParallax'
 import { pdfChartBars, pdfLineWidths, waveBars } from '../../data/home'
 import DownloadButton from '../DownloadButton.vue'
 
-const { frontmatter } = useData()
-
-// "macOS Quick Look for Windows" split over two balanced lines
-const titleTop = computed(() => frontmatter.value.homeHero.text.split(' for ')[0])
-const titleBottom = computed(() => 'for ' + frontmatter.value.homeHero.text.split(' for ')[1])
+// t('key') gives the text in this page's language (docs/.vitepress/locales/*/messages.json).
+// The title is two lines: hero.title1 and hero.title2 (a language can leave the second one empty).
+const { t } = useT()
 
 // The demo: the Space key logic is in composables/useSpaceToggle.ts
 const stage = ref<HTMLElement | null>(null)

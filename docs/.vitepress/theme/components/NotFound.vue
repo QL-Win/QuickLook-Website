@@ -3,9 +3,9 @@
         <div class="big" aria-hidden="true">404</div>
 
         <div class="msg">
-            <h1>That page isn't here.</h1>
+            <h1>{{ t('nf.heading') }}</h1>
             <p>
-                Nothing at <code>{{ shownPath }}</code>. Search for what you wanted instead.
+                {{ t('nf.before') }}<code>{{ shownPath }}</code>{{ t('nf.after') }}
             </p>
         </div>
 
@@ -13,8 +13,8 @@
         <div class="pal" role="search">
             <label class="field">
                 <Search :size="20" :stroke-width="1.8" aria-hidden="true" />
-                <input ref="input" v-model="query" type="text" placeholder="Search the docs…" autocomplete="off"
-                    spellcheck="false" role="combobox" aria-label="Search the docs" aria-expanded="true"
+                <input ref="input" v-model="query" type="text" :placeholder="t('nf.placeholder')" autocomplete="off"
+                    spellcheck="false" role="combobox" :aria-label="t('nf.label')" aria-expanded="true"
                     aria-controls="nf-results" :aria-activedescendant="results.length ? 'nf-r-' + active : undefined"
                     @keydown="onInputKey" />
                 <kbd aria-hidden="true">Esc</kbd>
@@ -32,24 +32,24 @@
                             <component :is="r.icon" :size="18" :stroke-width="1.8" />
                         </span>
                         <span class="t">
-                            <b>{{ r.title }}</b>
-                            <span>{{ r.note }}</span>
+                            <b>{{ t(`nf.${r.id}.title`) }}</b>
+                            <span>{{ t(`nf.${r.id}.note`) }}</span>
                         </span>
-                        <em v-if="i === 0 && closest" class="tag">Closest match</em>
+                        <em v-if="i === 0 && closest" class="tag">{{ t('nf.closest') }}</em>
                         <kbd v-if="i === active" aria-hidden="true">
                             <CornerDownLeft :size="12" :stroke-width="2.2" />
                         </kbd>
                     </a>
                 </li>
             </ul>
-            <p v-else class="none">No page matches “{{ query }}”. Try another word.</p>
+            <p v-else class="none">{{ t('nf.none', { query }) }}</p>
 
             <div class="foot" aria-hidden="true">
-                <i><kbd>↑</kbd><kbd>↓</kbd> move</i>
+                <i><kbd>↑</kbd><kbd>↓</kbd> {{ t('nf.move') }}</i>
                 <i><kbd>
                         <CornerDownLeft :size="12" :stroke-width="2.2" />
-                    </kbd> open</i>
-                <i><kbd>Esc</kbd> back to home</i>
+                    </kbd> {{ t('nf.open') }}</i>
+                <i><kbd>Esc</kbd> {{ t('nf.back') }}</i>
             </div>
         </div>
     </main>
@@ -70,7 +70,9 @@ import {
 } from '@lucide/vue'
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter, withBase } from 'vitepress'
+import { useT } from '../composables/useT'
 
+const { t, homePath } = useT()
 const route = useRoute()
 const router = useRouter()
 const input = ref<HTMLInputElement | null>(null)
@@ -87,17 +89,19 @@ const shownPath = computed(() => {
     }
 })
 
+// `id` is the name of the text in the locales files (nf.<id>.title and nf.<id>.note).
+// The links stay English because the documentation is English only; Home goes to this language's home page.
 const pages = [
-    { title: 'Home', note: 'Back to the start', path: '/', icon: House },
-    { title: 'Installation', note: 'Download and set up QuickLook', path: '/guide/installation', icon: Download },
-    { title: 'Introduction', note: 'What QuickLook is', path: '/guide/introduction', icon: BookOpen },
-    { title: 'Quick Start', note: 'Your first preview in a minute', path: '/guide/quick-start', icon: BookOpen },
-    { title: 'Features overview', note: 'Everything it can preview', path: '/features/overview', icon: LayoutGrid },
-    { title: 'Plugins', note: 'Add support for more file types', path: '/features/plugins', icon: Puzzle },
-    { title: 'File support', note: '300+ supported formats', path: '/features/file-support', icon: FileSearch },
-    { title: 'Changelog', note: 'What changed in each release', path: '/resources/changelog', icon: History },
-    { title: 'System requirements', note: 'What your PC needs', path: '/resources/requirements', icon: Wrench },
-    { title: 'Troubleshooting', note: 'Fix common problems', path: '/resources/troubleshooting', icon: Wrench },
+    { id: 'home', title: 'Home', note: 'Back to the start', path: homePath(), icon: House },
+    { id: 'installation', title: 'Installation', note: 'Download and set up QuickLook', path: '/guide/installation', icon: Download },
+    { id: 'introduction', title: 'Introduction', note: 'What QuickLook is', path: '/guide/introduction', icon: BookOpen },
+    { id: 'quickstart', title: 'Quick Start', note: 'Your first preview in a minute', path: '/guide/quick-start', icon: BookOpen },
+    { id: 'overview', title: 'Features overview', note: 'Everything it can preview', path: '/features/overview', icon: LayoutGrid },
+    { id: 'plugins', title: 'Plugins', note: 'Add support for more file types', path: '/features/plugins', icon: Puzzle },
+    { id: 'filesupport', title: 'File support', note: '300+ supported formats', path: '/features/file-support', icon: FileSearch },
+    { id: 'changelog', title: 'Changelog', note: 'What changed in each release', path: '/resources/changelog', icon: History },
+    { id: 'requirements', title: 'System requirements', note: 'What your PC needs', path: '/resources/requirements', icon: Wrench },
+    { id: 'troubleshooting', title: 'Troubleshooting', note: 'Fix common problems', path: '/resources/troubleshooting', icon: Wrench },
 ]
 
 const words = (s: string) => s.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean)
@@ -114,7 +118,9 @@ const ranked = computed(() => [...pages].sort((a, b) => scoreOf(b) - scoreOf(a))
 const results = computed(() => {
     const q = query.value.trim().toLowerCase()
     if (q) {
-        return pages.filter((p) => (p.title + ' ' + p.note).toLowerCase().includes(q)).slice(0, 5)
+        return pages
+            .filter((p) => (t(`nf.${p.id}.title`) + ' ' + t(`nf.${p.id}.note`) + ' ' + p.title).toLowerCase().includes(q))
+            .slice(0, 5)
     }
     const best = ranked.value[0]
     const rest = pages.filter((p) => p !== best)
@@ -151,7 +157,7 @@ function onKey(e: KeyboardEvent) {
     if (e.key !== 'Escape' || e.ctrlKey || e.metaKey || e.altKey) return
     if (document.querySelector('.VPLocalSearchBox')) return
     if (query.value) return
-    open('/')
+    open(homePath())
 }
 
 onMounted(async () => {

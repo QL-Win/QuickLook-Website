@@ -13,7 +13,7 @@
         <svg v-else-if="downloadState === 'started'" class="tick" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M5 12.5l4.5 4.5L19 7.5" />
         </svg>
-        {{ downloadState === 'preparing' ? 'Preparing…' : downloadState === 'started' ? 'Download started' : '' }}
+        {{ downloadState === 'preparing' ? t('download.preparing') : downloadState === 'started' ? t('download.started') : '' }}
       </span>
     </span>
   </a>
@@ -21,6 +21,9 @@
 
 <script setup lang="ts">
 import { useRelease } from '../composables/useRelease'
+import { useT } from '../composables/useT'
+
+const { t } = useT()
 
 const { downloadLatest, downloadState } = useRelease()
 </script>

@@ -1,21 +1,23 @@
 <template>
   <div class="stats-wrap">
-    <div v-for="(s, i) in statItems" :key="i" class="ql-card stat ql-reveal" :class="{ visible: shown[i] }"
+    <div class="ql-card stat ql-reveal" v-for="(s, i) in statItems" :key="i"
       :style="{ transitionDelay: i * 0.08 + 's' }" :ref="(el) => {
         if (el) cardRefs[i] = el as HTMLElement;
       }
         ">
       <div class="val">
         <!-- While GitHub answers: a shimmering block in the shape of a number, never "..." -->
-        <span v-if="s.loading" class="sk" role="status" aria-label="Loading" />
+        <span v-if="s.loading" class="sk" role="status" :aria-label="t('stats.loading')" />
         <span v-else class="val-in">
           <ClientOnly>
-            <!-- Created only once the card is on screen; it starts counting as soon as it appears -->
-            <CountUp v-if="shown[i] && s.numeric && s.raw > 0" :endVal="s.raw" :duration="2.2" :options="{
+            <CountUp v-if="s.numeric && s.raw > 0" :endVal="s.raw" :duration="2.2" :options="{
               separator: ',',
               suffix: s.suffix,
               decimalPlaces: s.decimals,
-            }" />
+            }" :ref="(el) => {
+              if (el) countRefs[i] = el;
+            }
+              " />
             <span v-else-if="s.numeric">{{ s.v }}</span>
             <template #fallback>{{ s.v }}</template>
           </ClientOnly>
@@ -28,8 +30,11 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, onMounted, onBeforeUnmount, defineAsyncComponent } from "vue";
+import { ref, computed, onMounted, defineAsyncComponent } from "vue";
 import { useRepoStats } from "../composables/useRepoStats.ts";
+import { useT } from "../composables/useT";
+
+const { t } = useT();
 
 const CountUp = defineAsyncComponent(() =>
   import('vue-countup-v3').then(m => m.ICountUp ?? m.default ?? m)
@@ -41,9 +46,8 @@ const { stats: repoStats, error: statsError, fetchRepoStats } = useRepoStats();
 const waiting = computed(() => !repoStats.value && !statsError.value);
 
 const cardRefs = ref<HTMLElement[]>([]);
-// shown[i] turns true the first time card i scrolls into view
-const shown = ref<boolean[]>([]);
-let observer: IntersectionObserver | undefined;
+// The CountUp components; each one has a start() method that plays its count-up
+const countRefs = ref<{ start?: () => void }[]>([]);
 
 const statItems = computed(() => [
   {
@@ -53,7 +57,7 @@ const statItems = computed(() => [
     suffix: repoStats.value?.starsFormatted.suffix ?? "k",
     decimals: repoStats.value?.starsFormatted.decimals ?? 1,
     numeric: true,
-    l: "GitHub Stars",
+    l: t("stats.stars"),
   },
   {
     v: repoStats.value?.forksFormatted.display ?? "—",
@@ -62,7 +66,7 @@ const statItems = computed(() => [
     suffix: repoStats.value?.forksFormatted.suffix ?? "k",
     decimals: repoStats.value?.forksFormatted.decimals ?? 1,
     numeric: true,
-    l: "Forks",
+    l: t("stats.forks"),
   },
   {
     v: "300+",
@@ -71,37 +75,39 @@ const statItems = computed(() => [
     suffix: "+",
     decimals: 0,
     numeric: true,
-    l: "File Formats",
+    l: t("stats.formats"),
   },
   {
-    v: "Free",
+    v: t("stats.free"),
     loading: false,
     raw: 0,
     suffix: "",
     decimals: 0,
     numeric: false,
-    l: "Always & Forever",
+    l: t("stats.always"),
   },
 ]);
 
-onMounted(() => {
-  // Start the fade-in first, so the cards never wait for GitHub
-  observer = new IntersectionObserver(
+onMounted(async () => {
+  await fetchRepoStats();
+
+  const obs = new IntersectionObserver(
     (entries) =>
       entries.forEach((e) => {
-        if (!e.isIntersecting) return;
-        shown.value[cardRefs.value.indexOf(e.target as HTMLElement)] = true;
-        observer?.unobserve(e.target);
+        if (e.isIntersecting) {
+          e.target.classList.add("visible");
+          const idx = cardRefs.value.indexOf(e.target as HTMLElement);
+          if (idx !== -1) {
+            // small delay so CountUp has mounted before we call start
+            setTimeout(() => countRefs.value[idx]?.start?.(), 150);
+          }
+          obs.unobserve(e.target);
+        }
       }),
     { threshold: 0.3 },
   );
-  cardRefs.value.forEach((el) => el && observer!.observe(el));
-
-  // Not awaited: the GitHub numbers fill in when they arrive
-  fetchRepoStats();
+  cardRefs.value.forEach((el) => el && obs.observe(el));
 });
-
-onBeforeUnmount(() => observer?.disconnect());
 </script>
 
 <style scoped>

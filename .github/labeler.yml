@@ -9,6 +9,10 @@ documentation:
           - "CONTRIBUTING.md"
           - "file-structure.md"
 
+translations:
+  - changed-files:
+      - any-glob-to-any-file: "docs/.vitepress/locales/**"
+
 theme:
   - changed-files:
       - any-glob-to-any-file: "docs/.vitepress/theme/**"

@@ -3,14 +3,14 @@
     <div class="ql-card cta ql-reveal">
       <div class="cta-bg" aria-hidden="true"><i /><i /></div>
       <div class="cta-logo"><img :src="withBase('/logo.svg')" alt="" /></div>
-      <h2>Ready to speed up your workflow?</h2>
-      <p>Join thousands of developers and power users. Free, always.</p>
+      <h2>{{ t('cta.heading') }}</h2>
+      <p>{{ t('cta.text') }}</p>
       <div class="buttons">
         <DownloadButton class="btn ql-pri">
-          {{ release ? `Download ${release.tag}` : 'Download Free' }}
+          {{ release ? t('cta.downloadTag', { tag: release.tag }) : t('cta.download') }}
         </DownloadButton>
-        <a class="btn ghost" href="https://github.com/QL-Win/QuickLook/releases" target="_blank" rel="noopener">View on
-          GitHub</a>
+        <a class="btn ghost" href="https://github.com/QL-Win/QuickLook/releases" target="_blank"
+          rel="noopener">{{ t('cta.github') }}</a>
       </div>
     </div>
   </section>
@@ -20,7 +20,10 @@
 import { onMounted } from 'vue'
 import { withBase } from 'vitepress'
 import { useRelease } from '../../composables/useRelease'
+import { useT } from '../../composables/useT'
 import DownloadButton from '../DownloadButton.vue'
+
+const { t } = useT()
 
 // The button shows the latest version number once it is known
 const { release, fetchRelease } = useRelease()

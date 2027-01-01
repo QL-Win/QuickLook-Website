@@ -15,7 +15,7 @@ quicklook-website/
 ├── file-structure.md             # This file
 │
 ├── .github/
-│   ├── ISSUE_TEMPLATE/           # Bug report, feature request, UI improvement
+│   ├── ISSUE_TEMPLATE/           # Bug report, feature request, UI improvement, translation
 │   ├── workflows/lint.yml        # "Lint and build": runs lint + build on every PR and push to main
 │   ├── workflows/labeler.yml     # Adds labels to PRs automatically
 │   ├── labeler.yml               # Which changed files get which label
@@ -24,7 +24,10 @@ quicklook-website/
 │
 └── docs/
     │
-    ├── index.md                  # Home page text (hero, feature cards) — design is in components/home/
+    ├── home/                     # The home page of every language, one folder each
+    │   └── <code>/index.md       #   Two lines: `layout: home` and <HomeHero />. `rewrites` in config.ts serves
+    │                             #   home/en/ at / and every other home/<code>/ at /<code>/. The text is in
+    │                             #   .vitepress/locales/<code>/messages.json, the design in components/home/
     │
     ├── guide/                    # "Guide" sidebar section
     │   ├── introduction.md       # What QuickLook is and who it is for
@@ -51,12 +54,23 @@ quicklook-website/
     │   ├── site.webmanifest      # Web app manifest (name, colours, icons)
     │   ├── preview.webp          # The photo shown in the demo and cards
     │   ├── og-image.jpg          # Link preview image (1200x630)
+    │   ├── og-image-hd.jpg       # Same image at 2400x1260 for sharp previews
     │   ├── _headers              # Cloudflare headers: noindex on the workers.dev addresses
     │   └── robots.txt
     │
     └── .vitepress/
         ├── config.ts             # Site config: title, nav, sidebar, head tags (icons, manifest,
-        │                         #   theme-color), SEO, sitemap
+        │                         #   theme-color), SEO, sitemap. Builds its languages from locales/
+        │
+        ├── locales/              # Languages. One folder per language, all listed in index.ts
+        │   ├── index.ts          # THE LIST OF LANGUAGES. Add a new language here (steps are inside)
+        │   ├── README.md         # Short guide for translators (not a site page)
+        │   ├── types.ts          # What each language must provide (name, meta texts, nav words)
+        │   ├── shared.ts         # Builds each translated language's nav/footer from its words
+        │   ├── en/               # English (the root language, served at /; also the fallback)
+        │   │   ├── index.ts      #   Language name, page title and description, html lang codes
+        │   │   └── messages.json #   Every text on the home page and the 404 page
+        │   └── <code>/           # One folder per translated language (same two files as en/, plus nav and footer words)
         │
         └── theme/
             ├── index.ts          # Theme entry: registers components and page transitions
@@ -80,6 +94,7 @@ quicklook-website/
             │   ├── FeatureGrid.vue       # Features overview cards
             │   ├── FormatTable.vue       # File type groups
             │   ├── InstallTabs.vue       # Store / GitHub / WinGet tabs, copy button and toast
+            │   ├── LangSwitcher.vue      # Globe button and language list (nav bar), language row (phone menu)
             │   ├── NotFound.vue          # Custom 404 page (shown through the not-found slot)
             │   ├── LearnMore.vue         # Pill links used for "Learn more" / "Next steps" at the end of a docs page
             │   ├── PluginCard.vue        # Plugin cards
@@ -99,10 +114,11 @@ quicklook-website/
             │   ├── useHeaderScroll.ts    # Tighter header after scrolling
             │   ├── usePointerGlow.ts     # Soft highlight on cards under the pointer
             │   ├── useMenuDismiss.ts     # Phone menu closes on outside tap or Esc
+            │   ├── useT.ts               # t('key'): the text of a key in the page's language (English fallback)
             │   └── useThemeSwitch.ts     # Light/dark switch with the ring animation
             │
             └── data/             # Plain lists the components draw (edit wording here)
-                ├── home.ts       # Home page lists (formats, steps, keys, plugins)
+                ├── home.ts       # Home page lists (which formats, steps, keys, plugins; their text is in locales/)
                 ├── features.ts   # Features overview cards
                 ├── formats.ts    # File type groups
                 ├── plugins.ts    # Plugin cards
@@ -115,8 +131,10 @@ quicklook-website/
 | I want to change                                                | Edit                                                                                  |
 | --------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
 | Text on a docs page                                             | The `.md` file in `docs/guide`, `docs/features` or `docs/resources`                   |
-| Home page headline, tagline, feature card text                  | `docs/index.md`                                                                       |
-| Home page wording in other sections                             | `theme/data/home.ts`                                                                  |
+| Home page text (headline, cards, steps, buttons, 404 page)      | `docs/.vitepress/locales/<language>/messages.json`                                    |
+| Which steps, chips or cards the home page shows                 | `theme/data/home.ts` (the keys), then add their text to every `messages.json`         |
+| A translation, or add a new language                            | `docs/.vitepress/locales/` (see "Translating the site" in CONTRIBUTING.md)            |
+| Language switcher (globe button)                                | `theme/components/LangSwitcher.vue`                                                   |
 | Home page layout or design                                      | The matching file in `theme/components/home/`                                         |
 | Plugins, file types, shortcuts, install steps                   | The matching file in `theme/data/`                                                    |
 | Colours, corner radius, fonts, header, search, mobile menu      | `theme/custom.css`                                                                    |
@@ -136,5 +154,7 @@ quicklook-website/
 - **Components** draw things, **composables** hold behaviour, **data** holds text and lists.
 - Styles used by several components live in `custom.css`; styles for one component stay in its `<style scoped>`.
 - Corner radius always comes from the scale in `custom.css` (`--ql-r-xs` to `--ql-r-xl`, `--ql-r-pill`), not from pixel values.
-- `npm run lint` must report 0 problems before a PR; CI runs it with zero warnings allowed.
+- `npm run lint` must report 0 problems before a PR; CI runs it with zero warnings allowed. It also checks `docs/.vitepress/locales/`.
 - Home page shared styles are in `custom.css` section 10 and are scoped under `.ql-home`.
+- **No visible text in home components.** Use `t('some.key')` (from `useT.ts`) and add the key to every `messages.json`. A language that lacks a key shows the English text, so add the English one first.
+- Only the home page and the 404 page are translated. The documentation (`docs/guide`, `features`, `resources`) stays in English, and the translated nav links point to it.

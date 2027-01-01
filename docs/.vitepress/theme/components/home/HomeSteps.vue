@@ -1,8 +1,8 @@
 <template>
   <section class="wrap">
-    <h2>As simple as pressing Space</h2>
+    <h2>{{ t('steps.heading') }}</h2>
     <div class="steps">
-      <article v-for="(step, i) in howItWorksSteps" :key="step.title" class="ql-card step ql-reveal">
+      <article v-for="(step, i) in howItWorksSteps" :key="step" class="ql-card step ql-reveal">
         <div class="vis">
           <div v-if="i === 0" class="list">
             <div><s />notes.md</div>
@@ -12,8 +12,8 @@
           <span v-else-if="i === 1" class="ql-key big">Space</span>
           <img v-else draggable="false" :src="withBase('/preview.webp')" alt="" loading="lazy" />
         </div>
-        <h3>{{ step.title }}</h3>
-        <p>{{ step.desc }}</p>
+        <h3>{{ t(`steps.${step}.title`) }}</h3>
+        <p>{{ t(`steps.${step}.desc`) }}</p>
       </article>
     </div>
   </section>
@@ -21,7 +21,10 @@
 
 <script setup lang="ts">
 import { withBase } from 'vitepress'
+import { useT } from '../../composables/useT'
 import { howItWorksSteps } from '../../data/home'
+
+const { t } = useT()
 </script>
 
 <style scoped>

@@ -1,12 +1,24 @@
 <template>
   <Layout>
-    <template #not-found><NotFound /></template>
-    <template #layout-bottom><SiteFooter /></template>
+    <template #not-found>
+      <NotFound />
+    </template>
+    <!-- The language switcher: a globe in the nav bar (desktop) and a row of languages in the phone menu -->
+    <template #nav-bar-content-after>
+      <LangSwitcher variant="bar" />
+    </template>
+    <template #nav-screen-content-after>
+      <LangSwitcher variant="screen" />
+    </template>
+    <template #layout-bottom>
+      <SiteFooter />
+    </template>
   </Layout>
 </template>
 
 <script setup lang="ts">
 import DefaultTheme from 'vitepress/theme'
+import LangSwitcher from './components/LangSwitcher.vue'
 import NotFound from './components/NotFound.vue'
 import SiteFooter from './components/SiteFooter.vue'
 import { useHeaderScroll } from './composables/useHeaderScroll'

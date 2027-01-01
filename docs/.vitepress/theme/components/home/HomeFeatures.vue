@@ -1,9 +1,9 @@
 <template>
-  <!-- Titles and text come from index.md; the little picture on each card is chosen by its position -->
+  <!-- Titles and text come from the locales/*/messages.json files; the little picture on each card is chosen by its position -->
   <section class="wrap bento">
     <!-- Invisible heading so the page goes h1 -> h2 -> h3 without skipping a level -->
-    <h2 class="sr-only">Highlights</h2>
-    <article v-for="(f, i) in frontmatter.homeFeatures" :key="f.title" class="ql-card tile ql-reveal" :class="'t' + i">
+    <h2 class="sr-only">{{ t('features.heading') }}</h2>
+    <article v-for="(key, i) in featureKeys" :key="key" class="ql-card tile ql-reveal" :class="'t' + i">
       <div v-if="i === 0" class="vis rings">
         <i /><i /><i />
         <span class="ql-key cap">Space</span>
@@ -21,22 +21,24 @@
         </div>
       </div>
       <div v-else-if="i === 4" class="vis caps">
-        <div v-for="k in shortcutKeys" :key="k[0]"><span class="ql-key">{{ k[0] }}</span><small>{{ k[1] }}</small></div>
+        <div v-for="k in shortcutKeys" :key="k[0]"><span class="ql-key">{{ k[0] }}</span><small>{{ t(k[1]) }}</small>
+        </div>
       </div>
       <div v-else class="vis licence">GPL-3.0</div>
       <div class="txt">
-        <h3>{{ f.title }}</h3>
-        <p>{{ f.details }}</p>
+        <h3>{{ t(`features.${key}.title`) }}</h3>
+        <p>{{ t(`features.${key}.details`) }}</p>
       </div>
     </article>
   </section>
 </template>
 
 <script setup lang="ts">
-import { useData, withBase } from 'vitepress'
-import { featurePlugins, fileExtensions, shortcutKeys } from '../../data/home'
+import { withBase } from 'vitepress'
+import { useT } from '../../composables/useT'
+import { featureKeys, featurePlugins, fileExtensions, shortcutKeys } from '../../data/home'
 
-const { frontmatter } = useData()
+const { t } = useT()
 </script>
 
 <style scoped>

@@ -1,17 +1,20 @@
 <template>
   <section class="wrap">
-    <h2>Preview anything</h2>
-    <p class="sub">300+ formats natively, infinitely more with plugins.</p>
+    <h2>{{ t('formats.heading') }}</h2>
+    <p class="sub">{{ t('formats.sub') }}</p>
     <div class="chips">
       <span v-for="(f, i) in formatChips" :key="f" class="chip ql-reveal" :style="{ transitionDelay: i * 0.03 + 's' }">
-        <s :class="'c' + (i % 4)" />{{ f }}
+        <s :class="'c' + (i % 4)" />{{ t('formats.' + f) }}
       </span>
     </div>
   </section>
 </template>
 
 <script setup lang="ts">
+import { useT } from '../../composables/useT'
 import { formatChips } from '../../data/home'
+
+const { t } = useT()
 </script>
 
 <style scoped>

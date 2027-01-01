@@ -33,6 +33,7 @@
 - A one-click copy button with a toast on the install commands
 - A custom 404 page, a full icon set and a web app manifest
 - A layout that works from phone to desktop
+- A **multi-language home page** with a globe language switcher (the docs stay in English)
 
 ---
 
@@ -63,7 +64,15 @@ npm run lint
 
 The full map of every folder and file is in **[file-structure.md](file-structure.md)**.
 
-In short: page text is in `docs/*.md`, the design is in `docs/.vitepress/theme/`, and the site settings are in `docs/.vitepress/config.ts`.
+In short: docs page text is in `docs/*.md`, home page text is in `docs/.vitepress/locales/`, the design is in `docs/.vitepress/theme/`, and the site settings are in `docs/.vitepress/config.ts`.
+
+---
+
+## 🌍 Languages
+
+The home page comes in several languages. English is the default and lives at `/`; every other language has its own address (`/<code>/`, for example `/zh/`), so search engines can index each one. The list of languages is in `docs/.vitepress/locales/index.ts`, and each language has a folder next to it.
+
+Only the home page and the 404 page are translated; the documentation pages stay in English. Want to fix a translation or add a language? See **[Translating the site](CONTRIBUTING.md#-translating-the-site)** in CONTRIBUTING.md.
 
 ---
 
@@ -98,8 +107,9 @@ It shows a ✅ or ❌ on the PR with logs. It does not create a preview link; th
 
 Contributions are welcome! Read **[CONTRIBUTING.md](CONTRIBUTING.md)** first, then use the right issue template:
 
-| Type               | Link                                                                                                                 |
-| ------------------ | -------------------------------------------------------------------------------------------------------------------- |
+| Type               | Link                                                                                                          |
+| ------------------ | ------------------------------------------------------------------------------------------------------------- |
 | 🐛 Bug report      | [Report a bug](https://github.com/QL-Win/QuickLook-Website/issues/new?template=bug_report.md)                 |
 | 💡 Feature request | [Request a feature](https://github.com/QL-Win/QuickLook-Website/issues/new?template=feature_request.md)       |
 | 🎨 UI improvement  | [Suggest a UI improvement](https://github.com/QL-Win/QuickLook-Website/issues/new?template=ui_improvement.md) |
+| 🌍 Translation     | [Fix or add a translation](https://github.com/QL-Win/QuickLook-Website/issues/new?template=translation.md)    |

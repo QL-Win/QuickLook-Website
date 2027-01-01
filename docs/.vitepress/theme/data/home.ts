@@ -19,20 +19,20 @@ export const featurePlugins = [
   ['CADImport', '.dwg .dxf'],
 ]
 
-// "Keyboard first" feature tile: [key, what it does]
+// The six feature cards, in order. Their title and text are in the locales/*/messages.json files
+// (features.<key>.title and features.<key>.details); the little picture on each card is chosen by its position.
+export const featureKeys = ['instant', 'formats', 'plugins', 'theme', 'keyboard', 'open']
+
+// "Keyboard first" feature tile: [key on the keyboard, key of its label in the locales files]
 export const shortcutKeys = [
-  ['Space', 'Toggle preview'],
-  ['Esc', 'Close preview'],
-  ['F11', 'Full screen'],
-  ['Enter', 'Open with default app'],
+  ['Space', 'keys.toggle'],
+  ['Esc', 'keys.close'],
+  ['F11', 'keys.fullscreen'],
+  ['Enter', 'keys.open'],
 ]
 
-// "As simple as pressing Space" section
-export const howItWorksSteps = [
-  { title: 'Select a file', desc: 'Click any file in Windows Explorer — image, video, PDF, code, zip, or anything else.' },
-  { title: 'Press Space', desc: 'Hit the Spacebar. QuickLook intercepts it and instantly springs open a live preview.' },
-  { title: 'Preview & move on', desc: 'Full-resolution preview appears. Press Space or Esc to close. Zero friction.' },
-]
+// "As simple as pressing Space" section: the text is steps.<key>.title / steps.<key>.desc in the locales files
+export const howItWorksSteps = ['select', 'press', 'preview']
 
-// "Preview anything" section: the format chips
-export const formatChips = ['Images', 'Video', 'Audio', 'PDF', 'Code', 'Archives', 'Markdown', 'Fonts', '3D Models', 'Office', 'ePub', 'Plugins+']
+// "Preview anything" section: the chips, as formats.<key> in the locales files
+export const formatChips = ['images', 'video', 'audio', 'pdf', 'code', 'archives', 'markdown', 'fonts', 'models', 'office', 'epub', 'plugins']

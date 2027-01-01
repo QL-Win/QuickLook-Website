@@ -12,6 +12,7 @@ Fill in what applies and delete what does not. Screenshots are required for any 
 - [ ] UI / UX update
 - [ ] Bug fix
 - [ ] Content update (page, section, wording)
+- [ ] Translation (fix or new language)
 - [ ] New page added
 - [ ] Performance improvement
 - [ ] Accessibility improvement
@@ -44,6 +45,13 @@ Fill in what applies and delete what does not. Screenshots are required for any 
 - [ ] Keyboard focus (Tab) looks right on anything new
 - [ ] Uses the `--ql-*` colour variables and the radius scale (no hardcoded colours or pixel radii)
 - [ ] Links and navigation work
+
+**For translations or anything that shows text on the home page**
+
+- [ ] New text uses `t('key')` and the key exists in **every** `messages.json` (English first)
+- [ ] Checked the home page of every language you changed (`/` and `/<code>/`), on desktop and phone width
+- [ ] The language switcher lists and opens every language
+- [ ] Translation is reviewed by a native speaker, or marked below as unreviewed
 
 ## Screenshots / Recordings
 
